@@ -1,8 +1,12 @@
-# RTL Design and Verification: the labs
+<div align="center">
 
-[Checking the tools](#checking-the-tools) · [Running a lab](#running-a-lab) · [What a lab holds](#what-a-lab-holds) · [Layout](#layout) · [Licence](#licence)
+<a href="https://dranirbanchakraborty.com/learn/rtl-design-and-verification"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/anirbanchakraborty-dev/anirbanchakraborty-dev/output/repo-rtl-book-lab-banner-dark.svg"><img alt="rtl-book-lab, the companion code for RTL Design and Verification. Beside the description, the waveforms of a three-bit counter: its count is unknown until a clock edge finds the reset at 1, and then runs from 0 to 7." src="https://raw.githubusercontent.com/anirbanchakraborty-dev/anirbanchakraborty-dev/output/repo-rtl-book-lab-banner-light.svg" width="100%"></picture></a>
 
-This repository holds the code for *RTL Design and Verification*, the online book at [dranirbanchakraborty.com](https://dranirbanchakraborty.com). The book teaches SystemVerilog and VHDL side by side, so each design is written in both languages, tested by one shared testbench and, where a proof is practical, shown to behave identically in the two. Every tool is open source and runs on a Mac with Apple silicon or on Linux. The book is still being written, and each chapter's lab is added here as the chapter is finished.
+[The book](https://dranirbanchakraborty.com/learn/rtl-design-and-verification) · [Checking the tools](#checking-the-tools) · [Running a lab](#running-a-lab) · [Waveforms](#looking-at-the-waveforms) · [What a lab holds](#what-a-lab-holds) · [Layout](#layout) · [Licence](#licence)
+
+</div>
+
+This repository holds the code for *RTL Design and Verification*, the online book at [dranirbanchakraborty.com/learn/rtl-design-and-verification](https://dranirbanchakraborty.com/learn/rtl-design-and-verification). The book teaches SystemVerilog and VHDL side by side, so each design is written in both languages, tested by one shared testbench and, where a proof is practical, shown to behave identically in the two. Every tool is open source and runs on a Mac with Apple silicon or on Linux. The book is still being written, and each chapter's lab is added here as the chapter is finished.
 
 ```mermaid
 flowchart LR
