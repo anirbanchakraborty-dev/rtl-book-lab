@@ -1,0 +1,37 @@
+{
+  "files": {
+    "hdl/bugs/subtract-compare-shift/addsub8_no_carry.sv": "ac893771c0871718c5b6c3fcc51e38eb47aef2e57b3e4482164fc77f26de0689",
+    "hdl/bugs/subtract-compare-shift/addsub8_no_carry.vhd": "258bcab63528efac69b6a5c8a08b22a7e94c6e6dc0970e30adff01d8bad24db3",
+    "hdl/bugs/subtract-compare-shift/addsub8_overflow.sv": "5a7478cbad56197ce33a13487329f83effd1ab687acaaabcbf908854a8adc223",
+    "hdl/bugs/subtract-compare-shift/addsub8_overflow.vhd": "4b37d4c87bd9e2320c9df113dde21e3535823bea2f86ad9768df01c4cd473496",
+    "hdl/bugs/subtract-compare-shift/compare8.sv": "f4e8051760a17af229f10b671c7a783e8f524f386ab24419f0091db0dbe3dbf8",
+    "hdl/bugs/subtract-compare-shift/compare8.vhd": "c08c26957ae177e809b6498eff49823cc7faa8f84bc75331cd6ebb3493cb6951",
+    "hdl/bugs/subtract-compare-shift/compare8_sign.sv": "590eca8635a1e68fae05587a02c8919376640058c72539284c99123977ef9fe1",
+    "hdl/bugs/subtract-compare-shift/compare8_sign.vhd": "c3ea4da1fe10ee9a01a2d9ed7eab56f0211347f23728ef2b915c97585569c560",
+    "hdl/bugs/subtract-compare-shift/shift8.sv": "971d7c42d887e8ac3691ca3438cf38dafe47dfb3ad02f4a4179c0e3f825b2dac",
+    "hdl/bugs/subtract-compare-shift/shift8.vhd": "f5e297ffa546e1de08729465364e22d0b42e103b43a504ffc4ce68b214e8081c",
+    "hdl/bugs/subtract-compare-shift/shift8_stages.sv": "5cd7e067d706f464b3f1afecfcedf1809e4616e1fb3e2163f5a33f9b21e5fb22",
+    "hdl/bugs/subtract-compare-shift/shift8_stages.vhd": "54333db7075495d9e7c6425df9ad76175cd891a4fe1d0cdb47c68b903d71dc10",
+    "hdl/sv/subtract-compare-shift/addsub8.sv": "93219cf254adb35e94922e9aa74743001a3974199a0eed029559405d16972bcc",
+    "hdl/sv/subtract-compare-shift/compare8.sv": "ac0bcc8ea2b92504e9a1f58f5bf976113b2f248d28031d137ef4c98cfb58980a",
+    "hdl/sv/subtract-compare-shift/shift8.sv": "d40a418bff78fc98b6315c86c9c5ea6cf1756c4c3b8dac884f9bbc8b192d77ec",
+    "hdl/sv/subtract-compare-shift/shift8_stages.sv": "3161dc1b50da430c4925ed2fdb2c9d0b74f169bdecbb0db67714d36fd710c240",
+    "hdl/vhdl/subtract-compare-shift/addsub8.vhd": "32e1cbb9ae3935d377fe61f32322a1b0ac8bf0ebc21d2bc932eb15f92dd69973",
+    "hdl/vhdl/subtract-compare-shift/compare8.vhd": "3736a5bdccbf0867068bd26955b6cba7752321ed2fddcc45d46f07850ac09018",
+    "hdl/vhdl/subtract-compare-shift/shift8.vhd": "f03c4734143c74b6462168c3c14416fbf4e3045de2ba6224015618af04cbc250",
+    "hdl/vhdl/subtract-compare-shift/shift8_stages.vhd": "7598c137eb6fcd439740ddaec566292ed61a102cce791d923c531600bef5f9a3",
+    "labs/subtract-compare-shift/lab.toml": "79d0afeae07121143b9a0b23e08c5a5a7e84f4539c7a10b1eb56039cd1661527",
+    "tb/subtract-compare-shift/test_addsub8.py": "36c7f7ac3c284329e127e3a3e58b7de204ecc8a7453f9a48641beb3e39ae4aeb",
+    "tb/subtract-compare-shift/test_compare8.py": "6d4af8b07c86ff1abab27871af751e265b2ebac4e2533459738bf4c44a9e3d4c",
+    "tb/subtract-compare-shift/test_shift8.py": "1dda336ab7a5c186c6bdbca94ecfff8de6c8f6352167de9cddc1879884bd1894",
+    "tb/subtract-compare-shift/test_shift8_stages.py": "4cc6cc29c87b75c08f99b1ca6d50533b958bdc458ec3e87cf3d4b63d6510dd29"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

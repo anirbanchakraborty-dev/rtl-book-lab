@@ -1,0 +1,47 @@
+[[design]]
+top = "addsub8"
+sv = ["hdl/sv/subtract-compare-shift/addsub8.sv"]
+vhdl = ["hdl/vhdl/subtract-compare-shift/addsub8.vhd"]
+test = "tb/subtract-compare-shift/test_addsub8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/subtract-compare-shift/addsub8_no_carry.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/subtract-compare-shift/addsub8_no_carry.vhd"] },
+  { language = "sv", files = ["hdl/bugs/subtract-compare-shift/addsub8_overflow.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/subtract-compare-shift/addsub8_overflow.vhd"] },
+]
+
+[[design]]
+top = "compare8"
+sv = ["hdl/sv/subtract-compare-shift/compare8.sv"]
+vhdl = ["hdl/vhdl/subtract-compare-shift/compare8.vhd"]
+test = "tb/subtract-compare-shift/test_compare8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/subtract-compare-shift/compare8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/subtract-compare-shift/compare8.vhd"] },
+  { language = "sv", files = ["hdl/bugs/subtract-compare-shift/compare8_sign.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/subtract-compare-shift/compare8_sign.vhd"] },
+]
+
+[[design]]
+top = "shift8"
+sv = ["hdl/sv/subtract-compare-shift/shift8.sv"]
+vhdl = ["hdl/vhdl/subtract-compare-shift/shift8.vhd"]
+test = "tb/subtract-compare-shift/test_shift8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/subtract-compare-shift/shift8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/subtract-compare-shift/shift8.vhd"] },
+]
+
+[[design]]
+top = "shift8_stages"
+sv = ["hdl/sv/subtract-compare-shift/shift8_stages.sv"]
+vhdl = ["hdl/vhdl/subtract-compare-shift/shift8_stages.vhd"]
+test = "tb/subtract-compare-shift/test_shift8_stages.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/subtract-compare-shift/shift8_stages.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/subtract-compare-shift/shift8_stages.vhd"] },
+]
