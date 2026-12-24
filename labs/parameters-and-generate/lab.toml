@@ -1,0 +1,87 @@
+[[design]]
+top = "counter_n"
+sv = ["hdl/sv/parameters-and-generate/counter_n.sv"]
+vhdl = ["hdl/vhdl/parameters-and-generate/counter_n.vhd"]
+test = "tb/parameters-and-generate/test_counter_n.py"
+parameters = [{ WIDTH = 8 }, { WIDTH = 1 }, { WIDTH = 10 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/parameters-and-generate/counter_n.sv"], parameters = { WIDTH = 10 } },
+  { language = "vhdl", files = ["hdl/bugs/parameters-and-generate/counter_n.vhd"], parameters = { WIDTH = 10 } },
+]
+
+[[design]]
+top = "mod_counter"
+sv = ["hdl/sv/parameters-and-generate/mod_counter.sv"]
+vhdl = ["hdl/vhdl/parameters-and-generate/sizes.vhd", "hdl/vhdl/parameters-and-generate/mod_counter.vhd"]
+test = "tb/parameters-and-generate/test_mod_counter.py"
+parameters = [{ MODULUS = 10 }, { MODULUS = 2 }, { MODULUS = 16 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/parameters-and-generate/mod_counter.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/parameters-and-generate/sizes.vhd", "hdl/bugs/parameters-and-generate/mod_counter.vhd"] },
+]
+
+[[design]]
+top = "seconds60"
+sv = ["hdl/sv/parameters-and-generate/mod_counter.sv", "hdl/sv/parameters-and-generate/seconds60.sv"]
+vhdl = [
+  "hdl/vhdl/parameters-and-generate/sizes.vhd",
+  "hdl/vhdl/parameters-and-generate/mod_counter.vhd",
+  "hdl/vhdl/parameters-and-generate/seconds60.vhd",
+]
+test = "tb/parameters-and-generate/test_seconds60.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/parameters-and-generate/mod_counter.sv", "hdl/bugs/parameters-and-generate/seconds60.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/parameters-and-generate/sizes.vhd", "hdl/vhdl/parameters-and-generate/mod_counter.vhd", "hdl/bugs/parameters-and-generate/seconds60.vhd"] },
+]
+
+[[design]]
+top = "adder_n"
+sv = [
+  "hdl/sv/adders/half_adder.sv",
+  "hdl/sv/adders/full_adder.sv",
+  "hdl/sv/parameters-and-generate/adder_n.sv",
+]
+vhdl = [
+  "hdl/vhdl/adders/half_adder.vhd",
+  "hdl/vhdl/adders/full_adder.vhd",
+  "hdl/vhdl/parameters-and-generate/adder_n.vhd",
+]
+test = "tb/parameters-and-generate/test_adder_n.py"
+parameters = [{ WIDTH = 8 }, { WIDTH = 1 }, { WIDTH = 32 }]
+equivalence = true
+waivers = [
+  { check = "UNOPTFLAT", reason = "each carry comes from the bit below it, so there is no loop" },
+]
+bugs = [
+  { language = "sv", files = ["hdl/sv/adders/half_adder.sv", "hdl/sv/adders/full_adder.sv", "hdl/bugs/parameters-and-generate/adder_n.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/adders/half_adder.vhd", "hdl/vhdl/adders/full_adder.vhd", "hdl/bugs/parameters-and-generate/adder_n.vhd"] },
+]
+
+[[design]]
+top = "adder_out"
+sv = [
+  "hdl/sv/adders/half_adder.sv",
+  "hdl/sv/adders/full_adder.sv",
+  "hdl/sv/parameters-and-generate/adder_n.sv",
+  "hdl/sv/parameters-and-generate/adder_out.sv",
+]
+vhdl = [
+  "hdl/vhdl/adders/half_adder.vhd",
+  "hdl/vhdl/adders/full_adder.vhd",
+  "hdl/vhdl/parameters-and-generate/adder_n.vhd",
+  "hdl/vhdl/parameters-and-generate/adder_out.vhd",
+]
+test = "tb/parameters-and-generate/test_adder_out.py"
+parameters = [{ WIDTH = 8, OUTPUT_REG = 0 }, { WIDTH = 8, OUTPUT_REG = 1 }, { WIDTH = 16, OUTPUT_REG = 1 }]
+equivalence = true
+waivers = [
+  { check = "UNOPTFLAT", reason = "each carry comes from the bit below it, so there is no loop" },
+  { check = "UNUSEDSIGNAL", reason = "without the register, nothing uses the clock" },
+]
+bugs = [
+  { language = "sv", files = ["hdl/sv/adders/half_adder.sv", "hdl/sv/adders/full_adder.sv", "hdl/sv/parameters-and-generate/adder_n.sv", "hdl/bugs/parameters-and-generate/adder_out.sv"], parameters = { WIDTH = 8, OUTPUT_REG = 1 } },
+  { language = "vhdl", files = ["hdl/vhdl/adders/half_adder.vhd", "hdl/vhdl/adders/full_adder.vhd", "hdl/vhdl/parameters-and-generate/adder_n.vhd", "hdl/bugs/parameters-and-generate/adder_out.vhd"], parameters = { WIDTH = 8, OUTPUT_REG = 1 } },
+]

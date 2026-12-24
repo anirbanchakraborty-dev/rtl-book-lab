@@ -1,0 +1,43 @@
+{
+  "files": {
+    "hdl/bugs/parameters-and-generate/adder_n.sv": "88cca468d475368919fc0eb1afb30dae8af73d426da744d739933f0a1a49c8d7",
+    "hdl/bugs/parameters-and-generate/adder_n.vhd": "5e9683ff212c36f26b16143bcf7965657fe43cce5db9caa1fd8640b665b1f5e2",
+    "hdl/bugs/parameters-and-generate/adder_out.sv": "c0b79fd5565b41d9108aa6b51bdece081b05c12250ffe9ba7a5963722dea5e29",
+    "hdl/bugs/parameters-and-generate/adder_out.vhd": "19811b82def86c192cccb1bf0c6f18c4c6197d8e32eb01e331c78c58e70752c8",
+    "hdl/bugs/parameters-and-generate/counter_n.sv": "2ecdda3cd410c4b875043d7bb40e96d4d29e50d01043233b8c4617d85098a101",
+    "hdl/bugs/parameters-and-generate/counter_n.vhd": "c2cb3f3a64f7f4ed1b63eea4f11c36c5eb939d37547ccbc694f7b82b15ff0366",
+    "hdl/bugs/parameters-and-generate/mod_counter.sv": "f8cbacb8128ea16e55feac201d6a7c0def82fa1cb3dc31df836de482affe7084",
+    "hdl/bugs/parameters-and-generate/mod_counter.vhd": "d1b30cf38369f877d0031ba51427689008a22ac02c2062c05803180cde35459a",
+    "hdl/bugs/parameters-and-generate/seconds60.sv": "e30ce030910508ce3ea43ce66bf8b0fe78b04f6b9df3a0c723937a60f007a4ff",
+    "hdl/bugs/parameters-and-generate/seconds60.vhd": "281ec06ba0fae734c7d3f196da76785364c6f923b640754cfb5dd948fa7e8408",
+    "hdl/sv/adders/full_adder.sv": "7e5725a5254905932d75857deb81d40aca922dc0792a8810c903e0b5da086b9d",
+    "hdl/sv/adders/half_adder.sv": "8574cfaf64f985ae69fbd8204d81022de7a04a5d4acf1f14fc186bfce348c60c",
+    "hdl/sv/parameters-and-generate/adder_n.sv": "dbd9daaf063714435704f6ee17f2d948a5904c8ad1f36956643e141bbb8555ba",
+    "hdl/sv/parameters-and-generate/adder_out.sv": "1aef2fb6491c02ecc575dcf23fc4f47cde3c1cfd288348bb6338b61a5b0bddc4",
+    "hdl/sv/parameters-and-generate/counter_n.sv": "94187cd1cc3e598480b23512c5fc59c745d9b23a081f90814ede9cda5913e752",
+    "hdl/sv/parameters-and-generate/mod_counter.sv": "356cdf36c7cd1d36efcaa12c29b234842446b462f00871d289f867e3dfdbeeb7",
+    "hdl/sv/parameters-and-generate/seconds60.sv": "6f8deb80b9ec9fdd5d85c2e3547d8f06094a41b968ceb84030de314db7febd19",
+    "hdl/vhdl/adders/full_adder.vhd": "0a94218c9c71752e0ce3a1125ed2c8a0494e9d617cae935c0bd40e5b0fa4f241",
+    "hdl/vhdl/adders/half_adder.vhd": "0e7c53cd4a57e99382f2010a7e9e818c8934451f42a77b9294452d63a87a646d",
+    "hdl/vhdl/parameters-and-generate/adder_n.vhd": "c2fbc7f1996b9c234dd80acbf9b28813ccd3aadb20098e5058130eb56b9f312a",
+    "hdl/vhdl/parameters-and-generate/adder_out.vhd": "c87e0da968556c6fa91df9b459c8ca43985e593ac7c1b8cf6e9ec9076ff0c3f7",
+    "hdl/vhdl/parameters-and-generate/counter_n.vhd": "476db3e0801af2c6e7f808b34c6c990e1071a7a2b9e24b27200f4b17b0d98a16",
+    "hdl/vhdl/parameters-and-generate/mod_counter.vhd": "7c4557ddf9e559e51fc596ce65994cfd126d96f64f96024d6c20e719b3dc7c5a",
+    "hdl/vhdl/parameters-and-generate/seconds60.vhd": "3dd6b2ce6e92f32acd23ca36180cb700d4caf420764a2e2f02c13260b8086ecb",
+    "hdl/vhdl/parameters-and-generate/sizes.vhd": "a6939dcde700f8ff99786d7d0c319d24f7f30c2baab42072c837893ff1560d90",
+    "labs/parameters-and-generate/lab.toml": "ddd85db683d1ca3ff2ee5ded1adf715703101374b988df640a06ae76617212c9",
+    "tb/parameters-and-generate/test_adder_n.py": "1423cfdea6b3586c85e96de1f9c37921d47230388ac2079dbbfa1e9ec70c8239",
+    "tb/parameters-and-generate/test_adder_out.py": "4f5ad6e66acf920a72c407ef1cad26d9e90f4d5d321cb03b60e9f24d3bae4138",
+    "tb/parameters-and-generate/test_counter_n.py": "9ac008bc1b0c7608e80949bb69e60b81e93d52bd93e77f6f4b0c3bbf71c96431",
+    "tb/parameters-and-generate/test_mod_counter.py": "dc8392f5d23f31608dedb355379ed4aa905bb31bb307a85d7e4e8f30d33889af",
+    "tb/parameters-and-generate/test_seconds60.py": "f6b9b97a0d350fff247e4a0db6aa3f055ae881efb4ae1898849878159b741571"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
