@@ -17,9 +17,9 @@ Run everything with:
 uv run tools/run.py types-and-packages
 ```
 
-To look at the fields of the header in Surfer, record the waves first:
+To look at the fields of the header in Surfer, record the waves first. NVC and GHDL record each field of a record on its own, whereas Icarus and Verilator record the header as one number of 64 bits:
 
 ```bash
 WAVES=1 uv run tools/run.py types-and-packages --stage sim
-surfer build/types-and-packages/icmp_host/sim-icarus/icmp_host.fst
+surfer build/types-and-packages/icmp_host/sim-nvc/icmp_host.fst
 ```
