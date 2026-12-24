@@ -1,0 +1,16 @@
+# The faulty multiplier has to break the rule.
+[options]
+mode prove
+expect fail
+
+[engines]
+abc pdr
+
+[script]
+read -formal pipelined_multiplier.sv
+read -formal products.sv
+prep -top products
+
+[files]
+../../hdl/bugs/pipelining-datapath/pipelined_multiplier.sv
+products.sv

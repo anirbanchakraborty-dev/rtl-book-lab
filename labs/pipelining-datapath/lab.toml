@@ -1,0 +1,45 @@
+[[design]]
+top = "pipelined_multiplier"
+sv = ["hdl/sv/pipelining-datapath/pipelined_multiplier.sv"]
+vhdl = ["hdl/vhdl/pipelining-datapath/pipelined_multiplier.vhd"]
+test = "tb/pipelining-datapath/test_pipelined_multiplier.py"
+parameters = [{ WIDTH = 8, STAGES = 4 }, { WIDTH = 4, STAGES = 2 }, { WIDTH = 4, STAGES = 1 }]
+proof = [
+  "formal/pipelining-datapath/products.sby",
+  "formal/pipelining-datapath/bug_is_found.sby",
+]
+equivalence = true
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the last stage hands on its first number, and nothing reads it" },
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/pipelining-datapath/pipelined_multiplier.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/pipelining-datapath/pipelined_multiplier.vhd"] },
+]
+
+[[design]]
+top = "multiply_accumulate"
+sv = [
+  "hdl/sv/pipelining-datapath/pipelined_multiplier.sv",
+  "hdl/sv/pipelining-datapath/multiply_accumulate.sv",
+]
+vhdl = [
+  "hdl/vhdl/pipelining-datapath/pipelined_multiplier.vhd",
+  "hdl/vhdl/pipelining-datapath/multiply_accumulate.vhd",
+]
+test = "tb/pipelining-datapath/test_multiply_accumulate.py"
+parameters = [{ WIDTH = 8, STAGES = 4, SUM_WIDTH = 20 }, { WIDTH = 4, STAGES = 2, SUM_WIDTH = 12 }]
+equivalence = true
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the last stage hands on its first number, and nothing reads it" },
+]
+bugs = [
+  { language = "sv", files = [
+    "hdl/sv/pipelining-datapath/pipelined_multiplier.sv",
+    "hdl/bugs/pipelining-datapath/multiply_accumulate.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/vhdl/pipelining-datapath/pipelined_multiplier.vhd",
+    "hdl/bugs/pipelining-datapath/multiply_accumulate.vhd",
+  ] },
+]

@@ -1,0 +1,15 @@
+# Products leave the pipeline in order, and every one is right.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal pipelined_multiplier.sv
+read -formal products.sv
+prep -top products
+
+[files]
+../../hdl/sv/pipelining-datapath/pipelined_multiplier.sv
+products.sv

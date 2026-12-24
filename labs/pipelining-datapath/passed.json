@@ -1,0 +1,27 @@
+{
+  "files": {
+    "formal/pipelining-datapath/bug_is_found.sby": "592b7deaf15bf8a428a4d48eb9f9a2b67e492ace49db1408fd69c0b4b15f58b7",
+    "formal/pipelining-datapath/products.sby": "7703c22122e0d0853868258173f96275f746f9e6def309035a22e57eb609a03d",
+    "formal/pipelining-datapath/products.sv": "ff46ab2acdbad16aa9cbbedcf2b9eb87e8c2c7180a1c551bd1ec2dcc7af5fe64",
+    "hdl/bugs/pipelining-datapath/multiply_accumulate.sv": "84ca8879d6ba5589424854d3efdaff64be7647e1e06a08f263089c601840aa57",
+    "hdl/bugs/pipelining-datapath/multiply_accumulate.vhd": "02d7a2d27e96125f1c5c89d728866922decd0c8b3624dfecf94a1c3c42a3e59b",
+    "hdl/bugs/pipelining-datapath/pipelined_multiplier.sv": "ab9731fd0f3387665e1f5516011531df10173232a8b5f835f1c2a0c6d737b7b0",
+    "hdl/bugs/pipelining-datapath/pipelined_multiplier.vhd": "8b7700d92af6e7086424acf773b0eb0acfd79ff3b96de9b5632225dea1acfa25",
+    "hdl/sv/pipelining-datapath/multiply_accumulate.sv": "b98ed7e98bff9a32f4024e38b3229a8da8feccab93a84a9553c0dbd760de64e8",
+    "hdl/sv/pipelining-datapath/pipelined_multiplier.sv": "2683ab4068884739549c9484ed7b87cce8c39cbf1db1812747df6da60db25cd9",
+    "hdl/vhdl/pipelining-datapath/multiply_accumulate.vhd": "c96f16453e2de660de381fd1abe4bdb885de2edd09085c6909880313b3741097",
+    "hdl/vhdl/pipelining-datapath/pipelined_multiplier.vhd": "6eccb1d00b554dca8539c9177ec66afcaec53fb83fa8a396018f73677e9b3e3b",
+    "labs/pipelining-datapath/lab.toml": "54223b990178ae3b8321828b3ade653e8a5c5c22b9c35869cdef639f34773891",
+    "tb/pipelining-datapath/test_multiply_accumulate.py": "98fc8bfac642585fabf18e9343caffba3359e23e6b034f3acf670ee6e9109e1c",
+    "tb/pipelining-datapath/test_pipelined_multiplier.py": "f34fc55799e54645844abafd51eed1d23dfa3012664cf4dc22b7813ec526d0d8"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
