@@ -1,0 +1,43 @@
+[[design]]
+top = "turnstile"
+sv = ["hdl/sv/finite-state-machines/turnstile.sv"]
+vhdl = ["hdl/vhdl/finite-state-machines/turnstile.vhd"]
+test = "tb/finite-state-machines/test_turnstile.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/finite-state-machines/turnstile.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/finite-state-machines/turnstile.vhd"] },
+]
+
+[[design]]
+top = "detect101"
+sv = ["hdl/sv/finite-state-machines/detect101.sv"]
+vhdl = ["hdl/vhdl/finite-state-machines/detect101.vhd"]
+test = "tb/finite-state-machines/test_detect101.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/finite-state-machines/detect101.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/finite-state-machines/detect101.vhd"] },
+]
+
+[[design]]
+top = "detect101_mealy"
+sv = ["hdl/sv/finite-state-machines/detect101_mealy.sv"]
+vhdl = ["hdl/vhdl/finite-state-machines/detect101_mealy.vhd"]
+test = "tb/finite-state-machines/test_detect101_mealy.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/finite-state-machines/detect101_mealy.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/finite-state-machines/detect101_mealy.vhd"] },
+]
+
+[[design]]
+top = "send_fsm"
+sv = ["hdl/sv/finite-state-machines/send_fsm.sv"]
+vhdl = ["hdl/vhdl/finite-state-machines/send_fsm.vhd"]
+test = "tb/finite-state-machines/test_send_fsm.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/finite-state-machines/send_fsm.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/finite-state-machines/send_fsm.vhd"] },
+]

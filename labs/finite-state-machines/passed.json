@@ -1,0 +1,33 @@
+{
+  "files": {
+    "hdl/bugs/finite-state-machines/detect101.sv": "f6ba46d37f5a63dc9ebd26116a891908152444e25a0c4a5f26898d5d59e6eb17",
+    "hdl/bugs/finite-state-machines/detect101.vhd": "811ae8fba3073b36d81f20d39b54f94828113cdf45bd581d29b06c0b18e441b2",
+    "hdl/bugs/finite-state-machines/detect101_mealy.sv": "ae4c7df3fa6963e598688d87d5069797ca1737d9db96d08a160e7c8ce7ddabcb",
+    "hdl/bugs/finite-state-machines/detect101_mealy.vhd": "90c344806d4be3de5fd0ed6e5e959c3ce2d0124ed16905e11f6144d339140c63",
+    "hdl/bugs/finite-state-machines/send_fsm.sv": "2a86f42cd984dc6f2b28d4610edfd051705b8eb45fe02a8a4329181d3737f2fe",
+    "hdl/bugs/finite-state-machines/send_fsm.vhd": "12d7960fc41082ad89d58d7dac1e78e8a33c55de7412f6d2860912c472a06bda",
+    "hdl/bugs/finite-state-machines/turnstile.sv": "57ed86323a290c7aec934f673e006e54c73fab3b7e31763fccea2e1aec6cbf2d",
+    "hdl/bugs/finite-state-machines/turnstile.vhd": "ae648b7f48ff66307f34c06ae23e26884830eb07c119d3246f0c287a1d542a29",
+    "hdl/sv/finite-state-machines/detect101.sv": "5dde519286e46633253d3d8b172181e960d3c34c49ae68392a984e3273da4a14",
+    "hdl/sv/finite-state-machines/detect101_mealy.sv": "e6c8a36d1a23b5cf56472f92d86acea4488756316aef0ed3c0abf42332585ba8",
+    "hdl/sv/finite-state-machines/send_fsm.sv": "08ade8355c9061e944f0ff2eef2ceaf6ab41e3add387011deb4368e40e21d298",
+    "hdl/sv/finite-state-machines/turnstile.sv": "9a9a463ace155d42ac1b9796317e0bfad884b8134b5a17f881a23a526aa5dea2",
+    "hdl/vhdl/finite-state-machines/detect101.vhd": "f076ceac214e7a5562d930aaae0e13273e699ba0a9040f9cfde7cd9aa1845543",
+    "hdl/vhdl/finite-state-machines/detect101_mealy.vhd": "fa122bee4fef005185d5621811a9e2b767cbbefa00cc5761d9e9bacc5e39217f",
+    "hdl/vhdl/finite-state-machines/send_fsm.vhd": "c93f37d0faa5f164f7aa91409952820aa98f0046cd4437d8d13b24673bdafac9",
+    "hdl/vhdl/finite-state-machines/turnstile.vhd": "4075a917b1dcb05b8bf738efb1f2908ca100a26a6414f318260c3afa03484b41",
+    "labs/finite-state-machines/lab.toml": "da0995a83d2751b2b6993aca8416ed2da1063b0a01694ab9e00a0df0611a554a",
+    "tb/finite-state-machines/test_detect101.py": "dee5d4a894de33317bdae571689e0336e80ed06662ffcb497eba13470dd9268c",
+    "tb/finite-state-machines/test_detect101_mealy.py": "16bed4ceda451c32af6534e4a3ddc21a99141bf97a8543f57ecfe9976a6b4360",
+    "tb/finite-state-machines/test_send_fsm.py": "ea344c615e60a7f1ce107f401603a6a1dbf2ef93817f827939c121ac5a75db0a",
+    "tb/finite-state-machines/test_turnstile.py": "c7cb777f16c56fc895451589134e3c193f61d311db697295b9ec244fbc056ab0"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
