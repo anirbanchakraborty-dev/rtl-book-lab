@@ -27,7 +27,8 @@ async def carries_out_each_order(dut):
     await begin(dut)
     a, b = 0, 0
     for _ in range(2000):
-        a_in, b_in = random.choice([0, 1, 255, random.randrange(256)]), random.randrange(256)
+        a_in = random.choice([0, 1, 255, random.randrange(256)])
+        b_in = random.choice([a_in, random.randrange(256)])
         dut.a_in.value, dut.b_in.value = a_in, b_in
         name = random.choice(["load", "swap", "subtract", "none"])
         before = f"{name} with a {a} and b {b}"

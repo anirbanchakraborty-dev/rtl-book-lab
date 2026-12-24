@@ -18,7 +18,7 @@
     "hdl/vhdl/shift-registers-lfsr/send8.vhd": "11010b6f3a155b9b899f44261af8f23cfc69604edd2ba304cf0d02de21140f03",
     "labs/controller-and-datapath/lab.toml": "f00d0ebaba938ae34e894cae5acfc40bfe4ed26a70a15968eef23c6e1cc86d7c",
     "tb/controller-and-datapath/test_gcd.py": "fbb0ceca7304c44edf266c2069142b9ab7da8059ca802eb37f9e08e28905ae73",
-    "tb/controller-and-datapath/test_gcd_datapath.py": "98c6e2d5a89e3c459cf9ed6e8799a6fc2437db91ddfe437f941069da64789f99",
+    "tb/controller-and-datapath/test_gcd_datapath.py": "32bddfe624d7856a4e71044f8c036a243fa763a1d0495c20ab4c576b241090a7",
     "tb/controller-and-datapath/test_sender.py": "4f1608fb8b68f8af25b396d3ccc996a965999d63eaa8d3f2dcb6d0b0e70a9067"
   },
   "tools": {
