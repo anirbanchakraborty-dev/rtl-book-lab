@@ -51,3 +51,11 @@ jobs:
         run: |
           ${{ matrix.shell }} -l -c 'yosys -q -p "read_verilog -sv hdl/sv/rtl-tour/decade_counter.sv; prep -top decade_counter; show -format svg -viewer none -prefix counter decade_counter"'
           test -s counter.svg
+
+      # The chapter's exercise: hide a tool, and the check names it.
+      - name: Hide one tool and see the check name it
+        run: |
+          if ${{ matrix.shell }} -l -c 'brew unlink nvc; tools/check-env.sh --part I' > hidden.txt; then exit 1; fi
+          cat hidden.txt
+          grep -q 'missing  nvc .*install: brew install nvc' hidden.txt
+          ${{ matrix.shell }} -l -c 'brew link nvc && tools/check-env.sh --part I'
