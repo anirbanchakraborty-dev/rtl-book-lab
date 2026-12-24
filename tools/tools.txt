@@ -1,0 +1,18 @@
+# name, minimum version (- when the tool prints none), Parts, version command, how to install; separated by tabs
+verilator	5.054	all	verilator --version	brew install verilator
+iverilog	13.0	all	iverilog -V	brew install icarus-verilog
+nvc	1.23.1	all	nvc --version	brew install nvc
+ghdl	6.1.0	all	ghdl --version	download the macOS archive from https://github.com/ghdl/ghdl/releases
+yosys	0.72	all	yosys -V	brew install yosys
+sby	0.72	all	sby --version	brew install sby
+yices-smt2	2.8.0	all	yices-smt2 --version	brew install yices2
+bitwuzla	0.11.1	all	bitwuzla --version	brew install bitwuzla
+surfer	0.7.0	all	surfer --version	brew install surfer
+verible-verilog-lint	0.0-4163	all	verible-verilog-lint --version	download the macOS archive from https://github.com/chipsalliance/verible/releases
+uv	0.14.0	all	uv --version	brew install uv
+nextpnr-ice40	-	II,III,X	-	brew install nextpnr-ice40
+icepack	-	II,III,X	-	brew install icestorm
+sv2v	0.0.13	III,IV,V,VI,VII,VIII,IX,X,XI	sv2v --version	brew install sv2v
+z3	5.5.0	VI,XI	z3 --version	brew install z3
+gawk	5.4.2	XI	gawk --version	brew install gawk
+mcy	-	XI	-	build it from https://github.com/YosysHQ/mcy (commit 5a2cad0c)

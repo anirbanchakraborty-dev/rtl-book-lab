@@ -1,0 +1,12 @@
+.venv/
+build/
+sim_build/
+__pycache__/
+*.pyc
+.pytest_cache/
+results.xml
+*.vcd
+*.fst
+*.ghw
+.DS_Store
+tests/fixtures/*/passed.json

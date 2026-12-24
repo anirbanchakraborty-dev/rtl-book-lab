@@ -1,0 +1,60 @@
+# RTL Design and Verification: the labs
+
+[Checking the tools](#checking-the-tools) · [Running a lab](#running-a-lab) · [What a lab holds](#what-a-lab-holds) · [Layout](#layout) · [Licence](#licence)
+
+This repository holds the code for *RTL Design and Verification*, the online book at [dranirbanchakraborty.com](https://dranirbanchakraborty.com). The book teaches SystemVerilog and VHDL side by side, so each design is written in both languages, tested by one shared testbench and, where a proof is practical, shown to behave identically in the two. Every tool is open source and runs on a Mac with Apple silicon or on Linux. The book is still being written, and each chapter's lab is added here as the chapter is finished.
+
+```mermaid
+flowchart LR
+  sv["SystemVerilog"] --> sim["one cocotb test on four simulators"]
+  vhdl["VHDL"] --> sim
+  sim --> bug["the same test on a planted bug, which it must catch"]
+  sv --> synth["synthesis with Yosys"]
+  vhdl --> synth
+  synth --> equiv["proof that both languages agree"]
+  bug --> record["passed.json"]
+  equiv --> record
+```
+
+## Checking the tools
+
+Most of the tools come from Homebrew, while GHDL, Verible and MCY come from their own projects. The script below lists every tool that is missing or too old in one run, with the command or page that installs it.
+
+```bash
+tools/check-env.sh
+```
+
+A reader working through a single Part needs fewer tools, and `tools/check-env.sh --part I` checks only those. The Python packages are pinned in `uv.lock`, and `uv` installs them on the first run.
+
+## Running a lab
+
+```bash
+uv run tools/run.py <slug>
+```
+
+The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, synthesizes both languages, and then runs the proofs. A bug that the test does not catch is a failure, and so is a test file in which no test ran. Two options shorten the wait: `--fast` leaves out the proofs, and `--stage sim` runs one stage alone.
+
+When every stage has passed, the run writes `passed.json` beside the lab, with the hash of each file it used and the version of each tool. The book takes its listings only from files that match that record. A failed run removes it and leaves its logs in `build/`.
+
+## What a lab holds
+
+Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
+
+| Key | Meaning |
+| --- | --- |
+| `top` | name of the top module and entity |
+| `sv`, `vhdl` | source files, in the order they compile |
+| `test` | the cocotb test file |
+| `simulators` | any of `verilator`, `icarus`, `nvc`, `ghdl` (all four by default) |
+| `bugs` | versions with a planted bug, each with its language and files |
+| `equivalence` | whether to prove that the two languages agree |
+| `proof` | SymbiYosys files to run |
+| `waivers` | Verilator warnings to silence, each with its reason |
+
+## Layout
+
+The tools are in `tools/` and their own tests in `tests/`, which `uv run pytest` runs. Designs go in `hdl/sv/` and `hdl/vhdl/`, planted bugs in `hdl/bugs/`, cocotb tests in `tb/` and proofs in `formal/`, each with one folder per chapter.
+
+## Licence
+
+The code is released under the [MIT licence](LICENSE).
