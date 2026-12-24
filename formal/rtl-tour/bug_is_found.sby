@@ -1,0 +1,16 @@
+[options]
+mode bmc
+depth 20
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal decade_counter.sv
+read -formal decade_counter_props.sv
+prep -top decade_counter_props
+
+[files]
+../../hdl/bugs/rtl-tour/decade_counter.sv
+decade_counter_props.sv

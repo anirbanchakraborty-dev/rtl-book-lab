@@ -1,0 +1,22 @@
+{
+  "files": {
+    "formal/rtl-tour/bug_is_found.sby": "7e39bb7e8a0961359fa59ad3174082250adaa62721efa9cc359054ee3b3c916f",
+    "formal/rtl-tour/decade_counter_props.sv": "7a24b8ff0ff01283b04bab3fbfb8ed25ffab21c1bd8e8776b3ad8f12e111d9c1",
+    "formal/rtl-tour/never_past_nine.sby": "f2e0dffe71a49cb9bc638e184875fb8ee15e419a573c1389455b969e4a74debc",
+    "hdl/bugs/rtl-tour/decade_counter.sv": "1f8ada6f76cb32fcf53f64abfc8825f5bed11132d32dcde5edbcc0218fa95cf6",
+    "hdl/bugs/rtl-tour/decade_counter.vhd": "ddc23aa3babd7f5047c1329ac3c5d83ce13f45342e9f6926e19e82c03e7bd9f9",
+    "hdl/sv/rtl-tour/decade_counter.sv": "77fe0b2f158e3fcde9b967fb4843a3b7013b67464207e7de41c10ee005645f05",
+    "hdl/vhdl/rtl-tour/decade_counter.vhd": "27a24638dfb7f61205bec8defe6093abc69534acef6624efdff09a1848cc78ee",
+    "labs/rtl-tour/lab.toml": "6d4db98a0993d43a5c4add82a3c457b5857f4193f2431e1e6a24c1635c072ebe",
+    "tb/rtl-tour/test_decade_counter.py": "b69c697cdc051c7f69c9cd1dd709c38359d811b6a236d0b3ded6b5d1c7762569"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

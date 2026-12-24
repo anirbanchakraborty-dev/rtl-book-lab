@@ -1,0 +1,15 @@
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal decade_counter.sv
+read -formal decade_counter_props.sv
+prep -top decade_counter_props
+
+[files]
+../../hdl/sv/rtl-tour/decade_counter.sv
+decade_counter_props.sv

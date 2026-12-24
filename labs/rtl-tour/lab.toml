@@ -1,0 +1,14 @@
+[[design]]
+top = "decade_counter"
+sv = ["hdl/sv/rtl-tour/decade_counter.sv"]
+vhdl = ["hdl/vhdl/rtl-tour/decade_counter.vhd"]
+test = "tb/rtl-tour/test_decade_counter.py"
+equivalence = true
+proof = [
+  "formal/rtl-tour/never_past_nine.sby",
+  "formal/rtl-tour/bug_is_found.sby",
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/rtl-tour/decade_counter.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/rtl-tour/decade_counter.vhd"] },
+]

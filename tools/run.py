@@ -253,7 +253,8 @@ def proof(run, design):
             path = ROOT / name
             folder = run.workspace(design.top, f"proof-{path.stem}")
             passed, output = run.tool(["sby", "-f", "-d", folder / "work", path.name], folder, cwd=path.parent)
-            return passed, "proved" if passed else output
+            wanted = re.search(r"^expect\s+fail\b", path.read_text(), re.M)
+            return passed, ("a counterexample, as expected" if wanted else "proved") if passed else output
 
         yield f"{design.top} {Path(name).name}", job
 
