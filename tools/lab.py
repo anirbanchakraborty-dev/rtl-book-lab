@@ -28,6 +28,7 @@ class Design:
     equivalence: bool = False
     proof: list[str] = field(default_factory=list)
     waivers: list[dict] = field(default_factory=list)
+    data: list[str] = field(default_factory=list)
 
     def waived(self):
         """Verilator's options for the warnings this design is allowed."""
@@ -53,7 +54,7 @@ class Design:
         return [s for s in self.simulators if LANGUAGE[s] == language and self.sources(language)]
 
     def files(self):
-        names = [*self.sv, *self.vhdl, *self.proof]
+        names = [*self.sv, *self.vhdl, *self.proof, *self.data]
         names += [self.test] if self.test else []
         names += [name for bug in self.bugs for name in bug["files"]]
         for proof in self.proof:

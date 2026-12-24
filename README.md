@@ -71,6 +71,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `equivalence` | whether to prove that the two languages agree |
 | `proof` | SymbiYosys files to run |
 | `waivers` | Verilator warnings to silence, each with its reason |
+| `data` | files the test reads, so that a change in one of them asks for a new run |
 
 ## Layout
 

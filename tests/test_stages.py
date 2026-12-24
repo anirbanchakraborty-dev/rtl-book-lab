@@ -19,3 +19,7 @@ def test_simulation_only_design_skips_verilator_and_synthesis():
     )
     assert labels(run.lint, design) == ["demo nvc", "demo ghdl"]
     assert labels(run.synth, design) == []
+
+
+def test_a_file_the_test_reads_belongs_to_the_design():
+    assert "tb/demo/expected.txt" in Design("demo", data=["tb/demo/expected.txt"]).files()

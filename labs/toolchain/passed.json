@@ -4,7 +4,8 @@
     "hdl/bugs/rtl-tour/decade_counter.vhd": "ddc23aa3babd7f5047c1329ac3c5d83ce13f45342e9f6926e19e82c03e7bd9f9",
     "hdl/sv/rtl-tour/decade_counter.sv": "77fe0b2f158e3fcde9b967fb4843a3b7013b67464207e7de41c10ee005645f05",
     "hdl/vhdl/rtl-tour/decade_counter.vhd": "27a24638dfb7f61205bec8defe6093abc69534acef6624efdff09a1848cc78ee",
-    "labs/toolchain/lab.toml": "c7dc0335ff2cd668bb75ad55fa8671ec1fd77482668b74e6c40114ec1a864593",
+    "labs/toolchain/lab.toml": "12e164ac2af711f117fff9b25d091132da14b41f226e6297144d400c5206720e",
+    "tb/toolchain/expected_trace.txt": "9f6bce6e94053ab65f01896f7568d23471a5ba6a08bc8311de9b26a4c2ab3dab",
     "tb/toolchain/test_trace.py": "76d330ca8ab3d18b7b08ca6ee5047e52c8d99d17b074776f9f0a63010102535e"
   },
   "tools": {
@@ -14,5 +15,5 @@
     "verilator": "5.054",
     "yosys": "0.72"
   },
-  "date": "2026-12-23"
+  "date": "2026-12-24"
 }
