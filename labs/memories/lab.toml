@@ -1,0 +1,50 @@
+[[design]]
+top = "register_file"
+sv = ["hdl/sv/memories/register_file.sv"]
+vhdl = ["hdl/vhdl/memories/register_file.vhd"]
+test = "tb/memories/test_register_file.py"
+parameters = [{ ADDR_BITS = 3, WIDTH = 8 }, { ADDR_BITS = 5, WIDTH = 32 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/memories/register_file.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/memories/register_file.vhd"] },
+]
+
+[[design]]
+top = "ram"
+sv = ["hdl/sv/memories/ram.sv"]
+vhdl = ["hdl/vhdl/memories/ram.vhd"]
+test = "tb/memories/test_ram.py"
+parameters = [{ ADDR_BITS = 4, WIDTH = 8 }, { ADDR_BITS = 8, WIDTH = 8 }]
+equivalence = true
+block_rams = 1
+bugs = [
+  { language = "sv", files = ["hdl/bugs/memories/ram.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/memories/ram.vhd"] },
+]
+
+[[design]]
+top = "ram_bypass"
+sv = ["hdl/sv/memories/ram_bypass.sv"]
+vhdl = ["hdl/vhdl/memories/ram_bypass.vhd"]
+test = "tb/memories/test_ram_bypass.py"
+parameters = [{ ADDR_BITS = 4, WIDTH = 8 }]
+equivalence = true
+block_rams = 1
+bugs = [
+  { language = "sv", files = ["hdl/bugs/memories/ram_bypass.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/memories/ram_bypass.vhd"] },
+]
+
+[[design]]
+top = "sine_rom"
+sv = ["hdl/sv/memories/sine_rom.sv"]
+vhdl = ["hdl/vhdl/memories/sine_rom.vhd"]
+test = "tb/memories/test_sine_rom.py"
+equivalence = true
+block_rams = 1
+data = ["hdl/data/memories/sine.hex", "hdl/data/memories/make_sine.py"]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/memories/sine_rom.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/memories/sine_rom.vhd"] },
+]

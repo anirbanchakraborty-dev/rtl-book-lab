@@ -1,0 +1,35 @@
+{
+  "files": {
+    "hdl/bugs/memories/ram.sv": "aef1ab4533e2ca4660704119705c34b430d70925c4dbf369fa8e13990070d4b5",
+    "hdl/bugs/memories/ram.vhd": "57a3a512bc652621afdfa6a34b31274efa8990f451f7c6720209eb4e1ec5c3a4",
+    "hdl/bugs/memories/ram_bypass.sv": "f0c46a5e530fbecfe7c3b61b97bd7de70070cc27d07589f1b8c232d9aa34cc3d",
+    "hdl/bugs/memories/ram_bypass.vhd": "309e6a1925ef4df2b5e3b37448f8046691bddf32898b1393ef7c82b22fe5274a",
+    "hdl/bugs/memories/register_file.sv": "74295b568d751bf3430e834aca199cc13ebfe4fe4983677f93019db7c6f851a8",
+    "hdl/bugs/memories/register_file.vhd": "ae8e6c1aea45d35ea3572cd573a2679253b68304ef06f485d241338a2a14324b",
+    "hdl/bugs/memories/sine_rom.sv": "b1a919865a6734926d19ecc2f1c543e51e28bd275d157f54ffb0dc515cefa4dc",
+    "hdl/bugs/memories/sine_rom.vhd": "d2ac02e675a859c869a9dec425d6fa3edfa007c8c26e4c3812b620278cf7ae67",
+    "hdl/data/memories/make_sine.py": "49aa7ae85d2f53212ff54f39d67f1c4e6f64524668657f554ed571955618c836",
+    "hdl/data/memories/sine.hex": "51e791099d0e13e877a44dff7e8237f085c28f3d3acb9613b71786c0cdcb201a",
+    "hdl/sv/memories/ram.sv": "6da7ea9ca7d047d572d05c434546b0960fcf387603948ec48a28c547075f5f55",
+    "hdl/sv/memories/ram_bypass.sv": "484bf0b49d71b069361fb4d16b80fb72030bb6d56fda8dd2e8ff3a759e9b8c3f",
+    "hdl/sv/memories/register_file.sv": "da879e5d98f8522614324f4f77583a99a168069710780ea31deae5d6e7a9e7a5",
+    "hdl/sv/memories/sine_rom.sv": "be31e9c99eb414d36f1d413e29eed8d1c8e0103995648845626131d3de5bf4ce",
+    "hdl/vhdl/memories/ram.vhd": "0d836a20c62aff9b7e01ee29cdd7d2689fafccb51ac7fb560cfb9a8956bcf401",
+    "hdl/vhdl/memories/ram_bypass.vhd": "951a97fb667dcbc2f30fd309234375843d8d092b5ffc8ecb7822a71652b3c809",
+    "hdl/vhdl/memories/register_file.vhd": "1780a514e38d41fea59a6c830f1a33bb284b29ce23138e78f6224ec984dd478d",
+    "hdl/vhdl/memories/sine_rom.vhd": "c30ac9cabd3a18f314b5c344f9844483cee0b6a3b386ab69f5e82e26c421711f",
+    "labs/memories/lab.toml": "709acda61fd48a65a65d505f4ad739793d13a60ac4cf4cef4e6545bcbca07002",
+    "tb/memories/test_ram.py": "8c4dbfb7c6fb63c43fcde0ee91167f79af797543a8719c9303050a57e95c3584",
+    "tb/memories/test_ram_bypass.py": "ef59d48b8fc4c088f6fb27ca15fb26e21b26bbe32f8e0e62efbee8de9e99c45d",
+    "tb/memories/test_register_file.py": "46694cd4ec027e0d3b57a50ca210d15e9e603921fd1b44490017f6370dd2dc9b",
+    "tb/memories/test_sine_rom.py": "3b7345f5b5e647772931ed24f475db9cda57bd630d24e8c64db05dbad2856995"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
