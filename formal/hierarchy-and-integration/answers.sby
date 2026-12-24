@@ -1,0 +1,23 @@
+# Every answer is right and goes to the source that asked.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal round_robin.sv
+read -formal stream_arbiter.sv
+read -formal serial_divider.sv
+read -formal fifo.sv
+read -formal shared_divider.sv
+read -formal answers.sv
+prep -top answers
+
+[files]
+../../hdl/sv/arbiters/round_robin.sv
+../../hdl/sv/arbiters/stream_arbiter.sv
+../../hdl/sv/multiply-divide/serial_divider.sv
+../../hdl/sv/synchronous-fifo/fifo.sv
+../../hdl/sv/hierarchy-and-integration/shared_divider.sv
+answers.sv

@@ -1,0 +1,34 @@
+title = "Hierarchy and Integration"
+
+[[design]]
+top = "shared_divider"
+sv = [
+  "hdl/sv/arbiters/round_robin.sv",
+  "hdl/sv/arbiters/stream_arbiter.sv",
+  "hdl/sv/multiply-divide/serial_divider.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/hierarchy-and-integration/shared_divider.sv",
+]
+vhdl = [
+  "hdl/vhdl/arbiters/round_robin.vhd",
+  "hdl/vhdl/arbiters/stream_arbiter.vhd",
+  "hdl/vhdl/multiply-divide/serial_divider.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/hierarchy-and-integration/shared_divider.vhd",
+]
+test = "tb/hierarchy-and-integration/test_shared_divider.py"
+parameters = [
+  { SOURCE_BITS = 1, WIDTH = 8, ADDR_BITS = 2 },
+  { SOURCE_BITS = 2, WIDTH = 4, ADDR_BITS = 1 },
+]
+equivalence = true
+waivers = [{ check = "PINCONNECTEMPTY", reason = "the number of waiting answers is not needed here" }]
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv", "hdl/sv/multiply-divide/serial_divider.sv", "hdl/sv/synchronous-fifo/fifo.sv", "hdl/bugs/hierarchy-and-integration/shared_divider.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd", "hdl/vhdl/multiply-divide/serial_divider.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "hdl/bugs/hierarchy-and-integration/shared_divider.vhd"] },
+]
+clock = 100
+proof = [
+  "formal/hierarchy-and-integration/answers.sby",
+  "formal/hierarchy-and-integration/bug_is_found.sby",
+]

@@ -1,0 +1,25 @@
+# The same question about the design with the planted fault.
+[options]
+mode bmc
+depth 20
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal round_robin.sv
+read -formal stream_arbiter.sv
+read -formal serial_divider.sv
+read -formal fifo.sv
+read -formal shared_divider.sv
+read -formal answers.sv
+prep -top answers
+
+[files]
+../../hdl/sv/arbiters/round_robin.sv
+../../hdl/sv/arbiters/stream_arbiter.sv
+../../hdl/sv/multiply-divide/serial_divider.sv
+../../hdl/sv/synchronous-fifo/fifo.sv
+../../hdl/bugs/hierarchy-and-integration/shared_divider.sv
+answers.sv

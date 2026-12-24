@@ -1,0 +1,30 @@
+{
+  "files": {
+    "formal/hierarchy-and-integration/answers.sby": "8e9f30550db6c6eb33c1007ab84def4b00dc44425235c18f7cdab5514e51987f",
+    "formal/hierarchy-and-integration/answers.sv": "e514bdbbcee64dd19dbe8225928726cff1aa9e7aed80e7d4504554bc1f038195",
+    "formal/hierarchy-and-integration/bug_is_found.sby": "a146e88e8681bb3a0aff10643e70132a0f3111b0308a84a0bc61e77f0caf1512",
+    "hdl/bugs/hierarchy-and-integration/shared_divider.sv": "429a68aa59ebdcc0bc56d74d0bafed84b6fc2de6b2a922a3ddd8524144a33578",
+    "hdl/bugs/hierarchy-and-integration/shared_divider.vhd": "e3b60032cdafda6ce6032a1980573a485561bf3a71ccd7aab433607e6eedede9",
+    "hdl/sv/arbiters/round_robin.sv": "b024ca3d845375d2a3f0d68dbd876a187302a78e62fe8d6ed64c2592ea3f2752",
+    "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
+    "hdl/sv/hierarchy-and-integration/shared_divider.sv": "e3a98564ad8f183d4d03e309d2ea704d7111c0d6e9904db47a8219206a839bf3",
+    "hdl/sv/multiply-divide/serial_divider.sv": "c921f99200257d0d150dca034b93bcb35ca6276c5a0d31f63f615acd8c4a5b09",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/vhdl/arbiters/round_robin.vhd": "8bd7d96d867f21f6372f15f150c89edc417181673119bf8ee40a293a80790eb2",
+    "hdl/vhdl/arbiters/stream_arbiter.vhd": "c24782a63335768f9a91e4619c8bef81738c446a5f5b2c57d409c54626b7363e",
+    "hdl/vhdl/hierarchy-and-integration/shared_divider.vhd": "2e59143a9853915905623e3820c8cd340a3be6ca30caa1d8943579b3d8aacfcd",
+    "hdl/vhdl/multiply-divide/serial_divider.vhd": "d9a40858bff513a23f1a8bcd28afc18003be9f507e4655eca885543f549abb8f",
+    "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
+    "labs/hierarchy-and-integration/lab.toml": "ba0b8104b3b20f7f934bb89e1c521b7a2b8f0a0d6339c0611ac241367625759c",
+    "tb/hierarchy-and-integration/test_shared_divider.py": "c14712b72d8853b50da4c8d7f18674136a7c0aa00b326e0402e3e5e490c33c39"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
