@@ -25,10 +25,10 @@ jobs:
         include:
           - os: macos-15
             script: macos
-            shell: zsh
+            shell: zsh -l
           - os: ubuntu-24.04
             script: ubuntu
-            shell: bash
+            shell: bash -i
     steps:
       - uses: actions/checkout@v7
 
@@ -39,27 +39,27 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential procps curl file git
-          echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.profile
+          echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.bashrc
 
       - name: Run the installation steps
-        run: ${{ matrix.shell }} -l -e -o pipefail tools/install/${{ matrix.script }}.sh
+        run: ${{ matrix.shell }} -e -o pipefail tools/install/${{ matrix.script }}.sh
 
-      # A new login shell stands for the next terminal window the reader opens.
+      # A new shell of the kind a terminal starts stands for the next terminal window the reader opens.
       - name: Check every tool from a new terminal
-        run: ${{ matrix.shell }} -l -c 'tools/check-env.sh --part I'
+        run: ${{ matrix.shell }} -c 'tools/check-env.sh --part I'
 
       - name: Run the chapter's lab from a new terminal
-        run: ${{ matrix.shell }} -l -c 'uv run tools/run.py toolchain'
+        run: ${{ matrix.shell }} -c 'uv run tools/run.py toolchain'
 
       - name: Draw the chapter's schematic
         run: |
-          ${{ matrix.shell }} -l -c 'yosys -q -p "read_verilog -sv hdl/sv/rtl-tour/decade_counter.sv; prep -top decade_counter; show -format svg -viewer none -prefix counter decade_counter"'
+          ${{ matrix.shell }} -c 'yosys -q -p "read_verilog -sv hdl/sv/rtl-tour/decade_counter.sv; prep -top decade_counter; show -format svg -viewer none -prefix counter decade_counter"'
           test -s counter.svg
 
       # The chapter's exercise: hide a tool, and the check names it.
       - name: Hide one tool and see the check name it
         run: |
-          if ${{ matrix.shell }} -l -c 'brew unlink nvc; tools/check-env.sh --part I' > hidden.txt; then exit 1; fi
+          if ${{ matrix.shell }} -c 'brew unlink nvc; tools/check-env.sh --part I' > hidden.txt; then exit 1; fi
           cat hidden.txt
           grep -q 'missing  nvc .*install: brew install nvc' hidden.txt
-          ${{ matrix.shell }} -l -c 'brew link nvc && tools/check-env.sh --part I'
+          ${{ matrix.shell }} -c 'brew link nvc && tools/check-env.sh --part I'

@@ -12,5 +12,5 @@ echo "6e72cc16852b9ebd8b125d5350df29a69a9c28644c986218d87fecf01b8a32b6  ghdl-llv
 echo "ddb9c7ea1fe60146ce2fc9f2f2d7a6c0257d08bf51a98dc0ccb4b47b44161bd8  verible-v0.0-4163-g6cce8f19-linux-static-x86_64.tar.gz" | sha256sum -c - &&
   tar -xzf verible-v0.0-4163-g6cce8f19-linux-static-x86_64.tar.gz -C ~/.local/share/verible --strip-components 1
 
-echo 'export PATH="$PATH:$HOME/.local/share/ghdl/bin:$HOME/.local/share/verible/bin"' >> ~/.profile
-source ~/.profile
+echo 'export PATH="$PATH:$HOME/.local/share/ghdl/bin:$HOME/.local/share/verible/bin"' >> ~/.bashrc
+source ~/.bashrc
