@@ -1,0 +1,17 @@
+# With turns, at most three others are served before a waiting line.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal fixed_arbiter.sv
+read -formal round_robin.sv
+read -formal waiting.sv
+prep -top waiting
+
+[files]
+../../hdl/sv/arbiters/fixed_arbiter.sv
+../../hdl/sv/arbiters/round_robin.sv
+waiting.sv

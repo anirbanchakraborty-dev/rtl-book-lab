@@ -1,0 +1,33 @@
+{
+  "files": {
+    "formal/arbiters/bug_is_found.sby": "e744f5e0bfcbb1649718e0e9099d8d34109de703b489de1255a07bcb9c9aee23",
+    "formal/arbiters/fixed_can_starve.sby": "641cc51ad49bec73d53d75c905695fd2b0ac4d01f67cbaf081796119772105c3",
+    "formal/arbiters/nobody_waits_long.sby": "76ef0d28467b15c245c9a0678b1fbe2c4d21de112b0c594080a9458f1c52ba92",
+    "formal/arbiters/waiting.sv": "c3fbfcbeb7837fb0894a8ff38c49a801f9e8b0c110a408bd4c8e254dea10de82",
+    "hdl/bugs/arbiters/fixed_arbiter.sv": "47076ecc6d330fe2a0b2ff545f81f12e9da8cb4e081d6dd72a502b507a6c6f76",
+    "hdl/bugs/arbiters/fixed_arbiter.vhd": "1ca30ce556d4f6594deebb77eac66a5816d88ae4fe7d979118aeded0a628775d",
+    "hdl/bugs/arbiters/round_robin.sv": "41046d66df4d4c24c22c6cde5c7abbd0141e3366d02e1dd56a767e2257767147",
+    "hdl/bugs/arbiters/round_robin.vhd": "3baf19d58acafb60adcd73baeac7602959b4aeb742c999871b535352cac66280",
+    "hdl/bugs/arbiters/stream_arbiter.sv": "baf4eb98b9f6b74f7e94c205572a303f45e3ea3b544da7e85b10a06043e9338c",
+    "hdl/bugs/arbiters/stream_arbiter.vhd": "75a17780c3d9177a5e0125dad497f254e00ec8a3d9a0cdb8f2546d1c4424198e",
+    "hdl/sv/arbiters/fixed_arbiter.sv": "05614c795bc437a6c3b3b8ab8784952879982c81590a6e78c8dec25e51f99d37",
+    "hdl/sv/arbiters/round_robin.sv": "b024ca3d845375d2a3f0d68dbd876a187302a78e62fe8d6ed64c2592ea3f2752",
+    "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
+    "hdl/vhdl/arbiters/fixed_arbiter.vhd": "b484e1335c8e6958d297a54391404cc3117b85a4279481ead79df77cab322ddb",
+    "hdl/vhdl/arbiters/round_robin.vhd": "8bd7d96d867f21f6372f15f150c89edc417181673119bf8ee40a293a80790eb2",
+    "hdl/vhdl/arbiters/stream_arbiter.vhd": "c24782a63335768f9a91e4619c8bef81738c446a5f5b2c57d409c54626b7363e",
+    "labs/arbiters/lab.toml": "86404b96998feea490a76716dbd952d87b566d5c8b0c2decc24ead64f9cb4b58",
+    "tb/arbiters/test_fixed_arbiter.py": "1d60432a9dbba4d50547878bcf71d041663ee195ae772a180445983de8e8cd33",
+    "tb/arbiters/test_round_robin.py": "48debbf0a02d61f5ff4e3b14ab5bd3436d2cd28e6abfec186316b4877ba5b587",
+    "tb/arbiters/test_stream_arbiter.py": "c667ca69005739bc8e47f06467597f8374e6252da01c76fb76678e5a48da748d"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

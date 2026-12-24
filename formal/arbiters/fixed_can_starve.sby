@@ -1,0 +1,20 @@
+# With fixed priority a line can wait longer, and the tool shows how.
+[options]
+mode bmc
+depth 20
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal fixed_arbiter.sv
+read -formal round_robin.sv
+read -formal waiting.sv
+chparam -set FIXED 1 waiting
+prep -top waiting
+
+[files]
+../../hdl/sv/arbiters/fixed_arbiter.sv
+../../hdl/sv/arbiters/round_robin.sv
+waiting.sv

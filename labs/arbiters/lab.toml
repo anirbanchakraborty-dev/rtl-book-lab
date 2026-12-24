@@ -1,0 +1,39 @@
+[[design]]
+top = "fixed_arbiter"
+sv = ["hdl/sv/arbiters/fixed_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/fixed_arbiter.vhd"]
+test = "tb/arbiters/test_fixed_arbiter.py"
+parameters = [{ N = 4 }, { N = 7 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/arbiters/fixed_arbiter.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/arbiters/fixed_arbiter.vhd"] },
+]
+
+[[design]]
+top = "round_robin"
+sv = ["hdl/sv/arbiters/round_robin.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd"]
+test = "tb/arbiters/test_round_robin.py"
+parameters = [{ N = 4 }, { N = 5 }]
+proof = [
+  "formal/arbiters/nobody_waits_long.sby",
+  "formal/arbiters/fixed_can_starve.sby",
+  "formal/arbiters/bug_is_found.sby",
+]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/arbiters/round_robin.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/arbiters/round_robin.vhd"] },
+]
+
+[[design]]
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/arbiters/test_stream_arbiter.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/arbiters/stream_arbiter.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/arbiters/stream_arbiter.vhd"] },
+]
