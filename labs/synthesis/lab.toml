@@ -1,0 +1,35 @@
+[[design]]
+top = "tally"
+sv = ["hdl/sv/synthesis/tally.sv"]
+vhdl = ["hdl/vhdl/synthesis/tally.vhd"]
+test = "tb/synthesis/test_tally.py"
+gates = true
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/synthesis/tally.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/synthesis/tally.vhd"] },
+]
+
+[[design]]
+top = "pick_sum"
+sv = ["hdl/sv/synthesis/pick_sum.sv"]
+vhdl = ["hdl/vhdl/synthesis/pick_sum.vhd"]
+test = "tb/synthesis/test_pick_sum.py"
+gates = true
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/synthesis/pick_sum.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/synthesis/pick_sum.vhd"] },
+]
+
+[[design]]
+top = "decode3"
+sv = ["hdl/sv/synthesis/decode3.sv"]
+vhdl = ["hdl/vhdl/synthesis/decode3.vhd"]
+test = "tb/synthesis/test_decode3.py"
+gates = true
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/synthesis/decode3.sv"], found = "gates" },
+  { language = "vhdl", files = ["hdl/bugs/synthesis/decode3.vhd"] },
+]

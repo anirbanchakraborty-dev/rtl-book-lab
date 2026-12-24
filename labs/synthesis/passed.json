@@ -1,0 +1,28 @@
+{
+  "files": {
+    "hdl/bugs/synthesis/decode3.sv": "907c43a12751172a955cfccd096602eedfe991652ed936829400cc639975d2a2",
+    "hdl/bugs/synthesis/decode3.vhd": "17b345eeefcca9803a5e607d1cd25780c840088516bf4d02394fb3206e021c76",
+    "hdl/bugs/synthesis/pick_sum.sv": "0a2ebf4f9a3accf73ac214feb6d1c847522a8d636e8fd961e485b76710202f21",
+    "hdl/bugs/synthesis/pick_sum.vhd": "cf96840cb24d6394cae4003d3c0719c066f53a2cf8020ee2ecc220ea37c299af",
+    "hdl/bugs/synthesis/tally.sv": "9cd38d92195b60d60a2d5f0c3aa3f8a63438c1f6f907b9896f0408301f74b0ad",
+    "hdl/bugs/synthesis/tally.vhd": "bebce4b3298c51b64ed128abcf1dbcf809cc1a39bac0a3c68fbdd3d775c4273d",
+    "hdl/sv/synthesis/decode3.sv": "95eeca9444746fc34a1434b8e66521e237bf6a02cd9fa9eb77e859f60ed22dca",
+    "hdl/sv/synthesis/pick_sum.sv": "ed60ab0407f7452c4701fe31bc363644dc2e130352715885eca927dc45bbdbe2",
+    "hdl/sv/synthesis/tally.sv": "0d65a87371ae4048a87a8242e9578da183eab2bea8d11fd5599d0eded5d61c78",
+    "hdl/vhdl/synthesis/decode3.vhd": "ec0cea0bdee4601f4fc15f38a9369b15197fd3adf501773563ae67d8057958af",
+    "hdl/vhdl/synthesis/pick_sum.vhd": "6292cdd769b71ebf43c19ee105e2583559227b6daafd4a302bca88c2b9eeece6",
+    "hdl/vhdl/synthesis/tally.vhd": "0b728c04d8994727f7f2bccf80ee11dee91f8a8d7e9451148f71c7592e6e927e",
+    "labs/synthesis/lab.toml": "115985fa02a8fd892972965b3e4ed8b0293ca5fb408b312cb1cd70536fbc8b90",
+    "tb/synthesis/test_decode3.py": "e14c22efc2f861bf0dc9ce6476f9e49e08af8f8dc4f981ba79b1632f0d32241f",
+    "tb/synthesis/test_pick_sum.py": "7be5aaa5dbc488f8288b60fd30cd096ce80de09cb3df17191221695926da8e9c",
+    "tb/synthesis/test_tally.py": "1c3b1d2762dfcb5cf40889c833ccf202e16997172cde47347daa4dca2f093a59"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
