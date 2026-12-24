@@ -224,7 +224,10 @@ def synth(run, design):
             passed, output = netlist(run, design, language, folder)
             if not passed:
                 return False, output
-            script = f"read_rtlil {folder / 'design.il'}; synth -top {design.top}; check -assert; stat"
+            script = (
+                f"read_rtlil {folder / 'design.il'}; synth -top {design.top}; check -assert; "
+                "delete t:$scopeinfo; stat"  # records of module names, which are not gates
+            )
             passed, output = run.tool(["yosys", "-p", script], folder)
             cells = re.findall(r"^\s+(\d+)\s.*\bcells$", output, re.M)
             return passed, f"{cells[-1] if cells else 0} cells" if passed else output

@@ -81,3 +81,9 @@ def test_verilator_starts_registers_at_a_random_value():
 def test_a_latch_nobody_asked_for_is_a_failure():
     fails_with("latch", "FAIL  synth  line sv")
     fails_with("latch", "FAIL  synth  line_star sv")
+
+
+def test_only_gates_are_counted_when_modules_hold_modules():
+    r = run("nested")
+    assert "synth  all3 sv: 2 cells" in r.stdout, r.stdout + r.stderr
+    assert r.returncode == 0

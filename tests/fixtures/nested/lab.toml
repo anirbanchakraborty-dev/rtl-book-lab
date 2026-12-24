@@ -1,0 +1,5 @@
+[[design]]
+top = "all3"
+sv = ["tests/fixtures/nested/both.sv", "tests/fixtures/nested/all3.sv"]
+test = "tests/fixtures/nested/test_all3.py"
+simulators = ["verilator"]
