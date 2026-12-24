@@ -1,0 +1,18 @@
+{
+  "files": {
+    "hdl/bugs/rtl-tour/decade_counter.sv": "1f8ada6f76cb32fcf53f64abfc8825f5bed11132d32dcde5edbcc0218fa95cf6",
+    "hdl/bugs/rtl-tour/decade_counter.vhd": "ddc23aa3babd7f5047c1329ac3c5d83ce13f45342e9f6926e19e82c03e7bd9f9",
+    "hdl/sv/rtl-tour/decade_counter.sv": "77fe0b2f158e3fcde9b967fb4843a3b7013b67464207e7de41c10ee005645f05",
+    "hdl/vhdl/rtl-tour/decade_counter.vhd": "27a24638dfb7f61205bec8defe6093abc69534acef6624efdff09a1848cc78ee",
+    "labs/toolchain/lab.toml": "c7dc0335ff2cd668bb75ad55fa8671ec1fd77482668b74e6c40114ec1a864593",
+    "tb/toolchain/test_trace.py": "76d330ca8ab3d18b7b08ca6ee5047e52c8d99d17b074776f9f0a63010102535e"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

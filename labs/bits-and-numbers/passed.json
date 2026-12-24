@@ -1,0 +1,24 @@
+{
+  "files": {
+    "hdl/bugs/bits-and-numbers/widen.sv": "20d257ce57c267794f868131b60c14727b6991f594474867fd395d452bf8586b",
+    "hdl/bugs/bits-and-numbers/widen.vhd": "5b1edd284e669934de825227d66c4b76ed1565b8426f2a177668e4637f49b504",
+    "hdl/sv/bits-and-numbers/narrow.sv": "0900c070e4166a3c77875a41f949c9933e74b9b7d6d3e0155d9dc1e1eec2b015",
+    "hdl/sv/bits-and-numbers/two_drivers.sv": "d886d1e4850d3c5982de72aaec0fd22014508851638cc9dc35cb961adc55692c",
+    "hdl/sv/bits-and-numbers/widen.sv": "93e655aa633c3e7338144ab6c63525210c6c5bc25d9306bf76de2a0512cb8f32",
+    "hdl/vhdl/bits-and-numbers/narrow.vhd": "0e18ad104d82537c31e690c75919322e7b77ccc7528d2e76f48add41987a2230",
+    "hdl/vhdl/bits-and-numbers/two_drivers.vhd": "ce02d289af6f4b79e130ba6056f6575f81502cb1203121bc2720034190f4fa18",
+    "hdl/vhdl/bits-and-numbers/widen.vhd": "735914b57d9d977474ae97fa302949bfbfad546c9f27485c646af803df028858",
+    "labs/bits-and-numbers/lab.toml": "8d887bdcec285af782e484e52f8c6ecb5df719faa19d3561b9dfb9e704325ed7",
+    "tb/bits-and-numbers/test_narrow.py": "13c67497502c74254507e6b3a958449321645cf83d67566eb8b8e51eeb1ccb95",
+    "tb/bits-and-numbers/test_two_drivers.py": "2ad5d35d06a3772c338bc0949b53b49c277ad1049cee1cd5e93a39c69eb182d2",
+    "tb/bits-and-numbers/test_widen.py": "4ae98f0ff9f124f0361080f8e42de3ce88a5a0fa18b7b60fb406e7ac8a99a976"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

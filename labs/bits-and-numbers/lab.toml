@@ -1,0 +1,27 @@
+[[design]]
+top = "widen"
+sv = ["hdl/sv/bits-and-numbers/widen.sv"]
+vhdl = ["hdl/vhdl/bits-and-numbers/widen.vhd"]
+test = "tb/bits-and-numbers/test_widen.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/bits-and-numbers/widen.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/bits-and-numbers/widen.vhd"] },
+]
+
+[[design]]
+top = "narrow"
+sv = ["hdl/sv/bits-and-numbers/narrow.sv"]
+vhdl = ["hdl/vhdl/bits-and-numbers/narrow.vhd"]
+test = "tb/bits-and-numbers/test_narrow.py"
+equivalence = true
+
+# Two drivers on one wire are a mistake in a real circuit, so this design is
+# simulated only, and only where the simulator can show the unknown value.
+[[design]]
+top = "two_drivers"
+sv = ["hdl/sv/bits-and-numbers/two_drivers.sv"]
+vhdl = ["hdl/vhdl/bits-and-numbers/two_drivers.vhd"]
+test = "tb/bits-and-numbers/test_two_drivers.py"
+simulators = ["icarus", "nvc", "ghdl"]
+synthesis = false
