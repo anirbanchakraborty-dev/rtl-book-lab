@@ -16,5 +16,5 @@ The planted faults are the same in both languages. The faulty `direct_multiplier
 
 ```bash
 WAVES=1 uv run tools/run.py multiply-divide --stage sim
-surfer build/multiply-divide/serial_multiplier-WIDTH8/sim-icarus/serial_multiplier.fst
+surfer build/multiply-divide/serial_multiplier-WIDTH4/sim-icarus/serial_multiplier.fst
 ```
