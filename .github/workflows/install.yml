@@ -1,0 +1,53 @@
+# Runs the book's installation steps, exactly as the toolchain chapter prints
+# them, on a machine that has never seen the tools. Homebrew itself comes with
+# GitHub's images, so its own installer is the one step not covered here.
+name: install
+
+on:
+  push:
+    branches: [main]
+    paths: [tools/install/**, tools/tools.txt, .github/workflows/install.yml]
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  steps:
+    name: installation on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            script: macos
+            shell: zsh
+          - os: ubuntu-24.04
+            script: ubuntu
+            shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      # What the Homebrew installer asks a Linux user to do at its end.
+      - name: Put Homebrew on the PATH
+        if: runner.os == 'Linux'
+        run: echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.profile
+
+      - name: Run the installation steps
+        run: ${{ matrix.shell }} -l -e -o pipefail tools/install/${{ matrix.script }}.sh
+
+      # A new login shell stands for the next terminal window the reader opens.
+      - name: Check every tool from a new terminal
+        run: ${{ matrix.shell }} -l -c 'tools/check-env.sh --part I'
+
+      - name: Run the chapter's lab from a new terminal
+        run: ${{ matrix.shell }} -l -c 'uv run tools/run.py toolchain'
+
+      - name: Draw the chapter's schematic
+        run: |
+          ${{ matrix.shell }} -l -c 'yosys -q -p "read_verilog -sv hdl/sv/rtl-tour/decade_counter.sv; prep -top decade_counter; show -format svg -viewer none -prefix counter decade_counter"'
+          test -s counter.svg
