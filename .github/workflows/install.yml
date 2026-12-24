@@ -32,10 +32,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # What the Homebrew installer asks a Linux user to do at its end.
-      - name: Put Homebrew on the PATH
+      # The chapter's first Linux step, and what the Homebrew installer asks a
+      # Linux user to do at its end.
+      - name: Prepare Ubuntu and put Homebrew on the PATH
         if: runner.os == 'Linux'
-        run: echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.profile
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential procps curl file git
+          echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.profile
 
       - name: Run the installation steps
         run: ${{ matrix.shell }} -l -e -o pipefail tools/install/${{ matrix.script }}.sh
