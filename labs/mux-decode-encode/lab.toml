@@ -23,6 +23,17 @@ bugs = [
 ]
 
 [[design]]
+top = "encode4"
+sv = ["hdl/sv/mux-decode-encode/encode4.sv"]
+vhdl = ["hdl/vhdl/mux-decode-encode/encode4.vhd"]
+test = "tb/mux-decode-encode/test_encode4.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/mux-decode-encode/encode4.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/mux-decode-encode/encode4.vhd"] },
+]
+
+[[design]]
 top = "encode8"
 sv = ["hdl/sv/mux-decode-encode/encode8.sv"]
 vhdl = ["hdl/vhdl/mux-decode-encode/encode8.vhd"]
