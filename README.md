@@ -36,6 +36,22 @@ The name is that of the lab's folder in `labs/`. A full run checks the code with
 
 When every stage has passed, the run writes `passed.json` beside the lab, with the hash of each file it used and the version of each tool. The book takes its listings only from files that match that record. A failed run removes it and leaves its logs in `build/`.
 
+## Looking at the waveforms
+
+Setting `WAVES=1` makes each simulator record every signal, and Surfer opens the recordings.
+
+```bash
+WAVES=1 uv run tools/run.py rtl-tour --stage sim
+surfer build/rtl-tour/decade_counter/sim-icarus/decade_counter.fst
+```
+
+Verilator writes `dump.vcd`, Icarus Verilog and NVC write an `.fst` file, and GHDL writes a `.ghw` file, each in its own folder under `build/`. The book's waveform figures are drawn from such recordings by `tools/waves.py`, which takes the recording and the names of the signals to show.
+
+```bash
+uv run tools/waves.py build/rtl-tour/decade_counter/sim-icarus/decade_counter.fst \
+  --signals clk,rst,en,count --until 150 --title "The decade counter" > counter.svg
+```
+
 ## What a lab holds
 
 Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
@@ -54,7 +70,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 
 ## Layout
 
-The tools are in `tools/` and their own tests in `tests/`, which `uv run pytest` runs. Designs go in `hdl/sv/` and `hdl/vhdl/`, planted bugs in `hdl/bugs/`, cocotb tests in `tb/` and proofs in `formal/`, each with one folder per chapter.
+The tools are in `tools/` and their own tests in `tests/`, which `uv run pytest` runs. Designs go in `hdl/sv/` and `hdl/vhdl/`, planted bugs in `hdl/bugs/`, cocotb tests in `tb/` and proofs in `formal/`, each with one folder per chapter. The book's waveform figures are in `figures/`, and `trials/` holds small experiments that show what each tool can do for the later Parts.
 
 ## Licence
 
