@@ -1,0 +1,42 @@
+[options]
+size 20
+seed 1
+tags WEAK_KILL STRONG_KILL NOCHANGE CHANGED EQGAP
+
+[script]
+read -sv counter.sv
+prep -top counter
+
+[files]
+counter.sv
+
+[logic]
+weak_ok = result("test_weak") == "PASS"
+strong_ok = result("test_strong") == "PASS"
+same = result("test_eq") == "PASS"
+
+if same:
+    tag("NOCHANGE")
+    if not (weak_ok and strong_ok):
+        tag("EQGAP")
+else:
+    tag("CHANGED")
+    if not weak_ok:
+        tag("WEAK_KILL")
+    if not strong_ok:
+        tag("STRONG_KILL")
+
+[report]
+print("RESULT changed=%d weak=%d strong=%d same=%d gap=%d" % (tags("CHANGED"), tags("WEAK_KILL"), tags("STRONG_KILL"), tags("NOCHANGE"), tags("EQGAP")))
+
+[test test_weak]
+expect PASS FAIL
+run bash $PRJDIR/test_sim.sh tb_weak
+
+[test test_strong]
+expect PASS FAIL
+run bash $PRJDIR/test_sim.sh tb_strong
+
+[test test_eq]
+expect PASS FAIL
+run bash $PRJDIR/test_eq.sh

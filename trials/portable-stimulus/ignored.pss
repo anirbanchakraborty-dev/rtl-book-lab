@@ -1,0 +1,13 @@
+// Legal PSS that the runtime gets wrong: the inline constraint is dropped.
+component pss_top {
+    action drive_a {
+        rand bit[1] en;
+        rand bit[3] cycles;
+        constraint cycles >= 1 && cycles <= 4;
+    }
+    action run_a {
+        activity {
+            do drive_a with { cycles == 7; };
+        }
+    }
+}

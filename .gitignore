@@ -10,3 +10,5 @@ results.xml
 *.ghw
 .DS_Store
 tests/fixtures/*/passed.json
+.bsp/
+.scala-build/

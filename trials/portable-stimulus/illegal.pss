@@ -1,0 +1,16 @@
+// Planted illegal scenario: a step longer than the base action allows.
+component pss_top {
+    action drive_a {
+        rand bit[1] en;
+        rand bit[3] cycles;
+        constraint cycles >= 1 && cycles <= 4;
+    }
+    action long_a : drive_a {
+        constraint cycles == 7;
+    }
+    action run_a {
+        activity {
+            do long_a;
+        }
+    }
+}
