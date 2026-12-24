@@ -1,0 +1,10 @@
+[[design]]
+top = "squares"
+sv = ["tests/fixtures/table/squares.sv"]
+vhdl = ["tests/fixtures/table/squares.vhd"]
+test = "tests/fixtures/table/test_squares.py"
+data = ["tests/fixtures/table/squares.hex"]
+gates = true
+equivalence = true
+block_rams = 1
+clock = 50

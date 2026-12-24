@@ -198,3 +198,21 @@ def test_a_gates_bug_needs_the_gates_stage():
     r = run("gates_off")
     assert r.returncode == 2
     assert "third: a bug found in the gates needs gates = true" in r.stdout
+
+
+def test_a_table_read_from_a_file_becomes_a_block_ram():
+    r = run("table")
+    assert r.returncode == 0, r.stdout + r.stderr
+    for simulator in ("verilator", "icarus", "nvc", "ghdl"):
+        assert f"pass  sim    squares {simulator}" in r.stdout, r.stdout
+    assert "pass  ram    squares sv: 1 block RAM" in r.stdout, r.stdout
+    assert "pass  ram    squares vhdl: 1 block RAM" in r.stdout
+    for language in ("sv", "vhdl"):
+        assert f"pass  timing squares {language}: " in r.stdout, r.stdout
+        placed = ROOT / "build" / "table" / "squares" / f"timing-{language}" / "gates.json"
+        assert '"type": "SB_RAM40_4K"' in placed.read_text(), "the timing is that of flip-flops"
+
+
+def test_the_wrong_number_of_block_rams_fails():
+    fails_with("two_rams", "FAIL  ram    squares sv")
+    fails_with("two_rams", "1 block RAM, goal 2")

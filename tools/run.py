@@ -25,7 +25,7 @@ from pathlib import Path
 import lab
 
 ROOT = lab.ROOT
-STAGES = ["lint", "sim", "bug", "synth", "gates", "equiv", "proof", "timing"]
+STAGES = ["lint", "sim", "bug", "synth", "ram", "gates", "equiv", "proof", "timing"]
 SLOW = {"equiv", "proof", "timing"}
 LIMIT = 900  # seconds before one tool is given up on
 VERSION = {
@@ -123,6 +123,7 @@ def lint(run, design):
 def simulation(run, design, simulator, files, folder, warnings_stop=True):
     """One simulation: (did it build, its results, its output)."""
     run.used.add(simulator)
+    place_data(design, folder)
     job = {
         "simulator": simulator,
         "files": files,
@@ -184,14 +185,25 @@ def bug(run, design):
 PREPARE = "hierarchy -check -top {top}; proc; flatten; check -assert; memory_map; opt_clean"
 
 
-def netlist(run, design, language, folder):
-    """Read one language into Yosys and leave the prepared design in RTLIL."""
+def place_data(design, folder):
+    """Copy the files a design reads to the folder its tools run from."""
+    for path in absolute(design.data):
+        shutil.copy(path, folder)
+
+
+def netlist(run, design, language, folder, memories=False):
+    """Read one language into Yosys and leave the prepared design in RTLIL.
+
+    A memory becomes flip-flops here, unless `memories` asks to keep it whole.
+    """
+    place_data(design, folder)
+    prepare = PREPARE.replace("memory_map; ", "") if memories else PREPARE
     source = folder / "source.v"
     chosen = "".join(f"chparam -set {name} {value} {design.top}; " for name, value in design.parameters.items())
-    script = "{read}; " + PREPARE.format(top=design.top) + f"; write_rtlil {folder / 'design.il'}"
+    script = "{read}; " + prepare.format(top=design.top) + f"; write_rtlil {folder / 'design.il'}"
     if language == "vhdl":
         passed, output = run.tool(
-            ["ghdl", "-a", "--std=08", f"--workdir={folder}", *absolute(design.vhdl)], folder
+            ["ghdl", "-a", "--std=08", f"--workdir={folder}", *absolute(design.vhdl)], folder, cwd=folder
         )
         if passed:
             # GHDL writes the Verilog to standard output and its notes to standard error.
@@ -200,6 +212,7 @@ def netlist(run, design, language, folder):
                     subprocess.run(
                         ["ghdl", "synth", "--std=08", f"--workdir={folder}", "--out=verilog"]
                         + [*options("-g", design), design.top],
+                        cwd=folder,
                         stdout=verilog,
                         stderr=notes,
                         timeout=LIMIT,
@@ -209,19 +222,19 @@ def netlist(run, design, language, folder):
             output = (folder / "ghdl-notes.txt").read_text()
         if not passed:
             return False, output
-        return run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder)
+        return run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder, cwd=folder)
     files = " ".join(str(path) for path in absolute(design.sv))
-    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog -sv {files}; {chosen}")], folder)
+    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog -sv {files}; {chosen}")], folder, cwd=folder)
     # sv2v would turn always_comb into always @*, for which Yosys only warns of a latch.
     if "Latch inferred" in output:
         return False, output
     if passed:
         return passed, output
     # Yosys reads part of SystemVerilog. sv2v rewrites the rest as Verilog.
-    converted, notes = run.tool(["sv2v", f"--write={source}", *absolute(design.sv)], folder)
+    converted, notes = run.tool(["sv2v", f"--write={source}", *absolute(design.sv)], folder, cwd=folder)
     if not converted:
         return False, output + notes
-    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}; {chosen}")], folder)
+    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}; {chosen}")], folder, cwd=folder)
     return passed and "Latch inferred" not in output, output
 
 
@@ -242,6 +255,32 @@ def synth(run, design):
             passed, output = run.tool(["yosys", "-p", script], folder)
             cells = re.findall(r"^\s+(\d+)\s.*\bcells$", output, re.M)
             return passed, f"{cells[-1] if cells else 0} cells" if passed else output
+
+        yield f"{design.label} {language}", job
+
+
+def ram(run, design):
+    """Count the block RAMs that an iCE40 needs for the design's memories."""
+    for language in ("sv", "vhdl"):
+        if not design.block_rams or not design.sources(language):
+            continue
+
+        def job(language=language):
+            folder = run.workspace(design.folder, f"ram-{language}")
+            passed, output = netlist(run, design, language, folder, memories=True)
+            if not passed:
+                return False, output
+            script = f"read_rtlil {folder / 'design.il'}; synth_ice40 -top {design.top}; stat"
+            passed, output = run.tool(["yosys", "-p", script], folder)
+            if not passed:
+                return False, output
+            report = output[output.rindex("Printing statistics") :]
+            found = re.search(r"^\s+(\d+)\s+SB_RAM40_4K$", report, re.M)
+            count = int(found[1]) if found else 0
+            message = f"{count} block RAM{'' if count == 1 else 's'}"
+            if count != design.block_rams:
+                return False, f"{message}, goal {design.block_rams}\n"
+            return True, message
 
         yield f"{design.label} {language}", job
 
@@ -356,7 +395,7 @@ def timing(run, design):
 
         def job(language=language):
             folder = run.workspace(design.folder, f"timing-{language}")
-            passed, output = netlist(run, design, language, folder)
+            passed, output = netlist(run, design, language, folder, memories=True)
             if not passed:
                 return False, output
             gates = folder / "gates.json"

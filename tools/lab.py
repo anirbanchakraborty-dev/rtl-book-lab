@@ -28,6 +28,7 @@ class Design:
     gates: bool = False  # run the test again on the gates Yosys makes
     equivalence: bool = False
     proof: list[str] = field(default_factory=list)
+    block_rams: int = 0  # how many block RAMs the memories must fill on an iCE40, 0 for no check
     clock: float = 0  # the goal in MHz for the timing stage, 0 for none
     waivers: list[dict] = field(default_factory=list)
     data: list[str] = field(default_factory=list)
