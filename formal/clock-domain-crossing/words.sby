@@ -1,0 +1,18 @@
+# Every word arrives once and unchanged, for any two clocks.
+[options]
+mode prove
+multiclock on
+
+[engines]
+abc pdr
+
+[script]
+read -formal synchronizer.sv
+read -formal word_crossing.sv
+read -formal words.sv
+prep -top words
+
+[files]
+../../hdl/sv/clock-domain-crossing/synchronizer.sv
+../../hdl/sv/clock-domain-crossing/word_crossing.sv
+words.sv

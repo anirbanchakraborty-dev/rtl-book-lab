@@ -1,0 +1,19 @@
+# The faulty crossing has to break the rule.
+[options]
+mode prove
+multiclock on
+expect fail
+
+[engines]
+abc pdr
+
+[script]
+read -formal synchronizer.sv
+read -formal word_crossing.sv
+read -formal words.sv
+prep -top words
+
+[files]
+../../hdl/sv/clock-domain-crossing/synchronizer.sv
+../../hdl/bugs/clock-domain-crossing/word_crossing.sv
+words.sv

@@ -1,0 +1,63 @@
+[[design]]
+top = "synchronizer"
+sv = ["hdl/sv/clock-domain-crossing/synchronizer.sv"]
+vhdl = ["hdl/vhdl/clock-domain-crossing/synchronizer.vhd"]
+test = "tb/clock-domain-crossing/test_synchronizer.py"
+parameters = [{ STAGES = 2 }, { STAGES = 3 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/clock-domain-crossing/synchronizer.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/clock-domain-crossing/synchronizer.vhd"] },
+]
+
+[[design]]
+top = "bitwise_crossing"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+]
+test = "tb/clock-domain-crossing/test_bitwise_crossing.py"
+equivalence = true
+
+[[design]]
+top = "pulse_crossing"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/pulse_crossing.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/pulse_crossing.vhd",
+]
+test = "tb/clock-domain-crossing/test_pulse_crossing.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/clock-domain-crossing/synchronizer.sv", "hdl/bugs/clock-domain-crossing/pulse_crossing.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/clock-domain-crossing/synchronizer.vhd", "hdl/bugs/clock-domain-crossing/pulse_crossing.vhd"] },
+]
+
+[[design]]
+top = "word_crossing"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/word_crossing.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/word_crossing.vhd",
+]
+test = "tb/clock-domain-crossing/test_word_crossing.py"
+parameters = [{ WIDTH = 8, STAGES = 2 }, { WIDTH = 4, STAGES = 3 }]
+proof = [
+  "formal/clock-domain-crossing/words.sby",
+  "formal/clock-domain-crossing/bug_is_found.sby",
+]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/clock-domain-crossing/synchronizer.sv", "hdl/bugs/clock-domain-crossing/word_crossing.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/clock-domain-crossing/synchronizer.vhd", "hdl/bugs/clock-domain-crossing/word_crossing.vhd"] },
+]

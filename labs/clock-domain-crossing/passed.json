@@ -1,0 +1,35 @@
+{
+  "files": {
+    "formal/clock-domain-crossing/bug_is_found.sby": "6be2ed7d0b2ef3aff1b05329ade49a32b92ca086ae6c5c156a348f6fb553dc96",
+    "formal/clock-domain-crossing/words.sby": "07ff9fc87377e18afca9a6c738c450b53cbc3314b9d2e0a9ff890e6e567e1cc9",
+    "formal/clock-domain-crossing/words.sv": "c910630c0b96124b35921c85ab7d263f89bced6ae82ab6f64cea2329d5809dcf",
+    "hdl/bugs/clock-domain-crossing/pulse_crossing.sv": "6066d4e4e3216a8b0857fa79e3324660f492007a57a5743cfc2b23c0022ce49a",
+    "hdl/bugs/clock-domain-crossing/pulse_crossing.vhd": "fa53c5b45620b810522c86d0d78eeb8d6630a20ad5b6dd52d0028bf1174ab507",
+    "hdl/bugs/clock-domain-crossing/synchronizer.sv": "a1e2cae9247f63d4d890b5c03d5acf4a38b21a6bba847ad3b0dfd6c11f229835",
+    "hdl/bugs/clock-domain-crossing/synchronizer.vhd": "c9497b8808a9164c0fbbf32906deba44d0ef4c14257e1931f23ca95820ef71cd",
+    "hdl/bugs/clock-domain-crossing/word_crossing.sv": "2b4d2c18673141884295cdeef32d621a0383fe30b0de389317b80505bd0e5e66",
+    "hdl/bugs/clock-domain-crossing/word_crossing.vhd": "4edd08435a8b54a1586a4f0c9f3173a1aa370b5d2761b682820261409e3b4ec1",
+    "hdl/sv/clock-domain-crossing/bitwise_crossing.sv": "1e7c7c3eb4adc66dfe8da25a537bd700dd05c0d7651a9b925a037eb1f2247f45",
+    "hdl/sv/clock-domain-crossing/pulse_crossing.sv": "718ce01b6950991e013be13a2aa8e30fe8940750e91343183a50276a6b6b3cb6",
+    "hdl/sv/clock-domain-crossing/synchronizer.sv": "0250a0ca0e45316175f0c56eba36655575f39b82b235e26bce07a5a1e718e596",
+    "hdl/sv/clock-domain-crossing/word_crossing.sv": "efa4b4a18370b951f0f21a23ec3d693794d7ca5bdee4e3b85b888cc2c1e8ecf6",
+    "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd": "c5a2ab508d6cd66c3eccb864a52ddfe5ff04b0070993bb7d51e1867af6f0b023",
+    "hdl/vhdl/clock-domain-crossing/pulse_crossing.vhd": "9f3a8a78e2f8bfd05c5d75e12257184b49ae9a2380aca391959e93d73e54a9a4",
+    "hdl/vhdl/clock-domain-crossing/synchronizer.vhd": "a27c030106ec242de8f7fbbf0f036253ebb8e90d2f287c3589eb4cacb032fcab",
+    "hdl/vhdl/clock-domain-crossing/word_crossing.vhd": "572438a7a7ed00790186305816587e96c81d0790608b1c38f9e538bbc42b644a",
+    "labs/clock-domain-crossing/lab.toml": "b7c1f511b83996fe530d9ea42dbc3259968a13805b9194ee2735013ab840f5bc",
+    "tb/clock-domain-crossing/test_bitwise_crossing.py": "0c850e59adb12b69962ed63129af00f6b809b67b07d22ae0e84f2deebaebdec6",
+    "tb/clock-domain-crossing/test_pulse_crossing.py": "0489ffbe033583f5c9e9fd9e39940d08d7aaf795f94f53e8e19bf39394eb6cc4",
+    "tb/clock-domain-crossing/test_synchronizer.py": "d56b8d34b3b5884da371be3d5a4f0b6ad097829122220bc64a12f3dae6cad860",
+    "tb/clock-domain-crossing/test_word_crossing.py": "fa504055ec2654b04042729f935df3dc02056d1836064434bf39d316090d3902"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
