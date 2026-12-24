@@ -22,6 +22,7 @@ class DecadeCounterModel:
 # end:model
 
 
+# listing:reset
 async def reset(dut):
     """Hold reset for two falling edges, so that a full rising edge sees it."""
     Clock(dut.clk, 10, unit="ns").start(start_high=False)
@@ -31,6 +32,7 @@ async def reset(dut):
     await FallingEdge(dut.clk)
     assert dut.count.value == 0, "reset did not clear the count"
     dut.rst.value = 0
+# end:reset
 
 
 # The enable and the count of the chapter's trace table, edge by edge.
