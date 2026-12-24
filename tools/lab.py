@@ -27,6 +27,7 @@ class Design:
     synthesis: bool = True
     equivalence: bool = False
     proof: list[str] = field(default_factory=list)
+    clock: float = 0  # the goal in MHz for the timing stage, 0 for none
     waivers: list[dict] = field(default_factory=list)
     data: list[str] = field(default_factory=list)
 

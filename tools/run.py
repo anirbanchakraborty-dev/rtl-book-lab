@@ -1,7 +1,7 @@
 """Run a lab through its checks, and record what passed.
 
     uv run tools/run.py <slug>                 every stage, then the record
-    uv run tools/run.py <slug> --fast          leave out equiv and proof
+    uv run tools/run.py <slug> --fast          leave out equiv, proof and timing
     uv run tools/run.py <slug> --stage lint    one stage only
 
 A lab is a folder in labs/ holding a lab.toml; a path to such a folder works
@@ -24,8 +24,8 @@ from pathlib import Path
 import lab
 
 ROOT = lab.ROOT
-STAGES = ["lint", "sim", "bug", "synth", "equiv", "proof"]
-SLOW = {"equiv", "proof"}
+STAGES = ["lint", "sim", "bug", "synth", "equiv", "proof", "timing"]
+SLOW = {"equiv", "proof", "timing"}
 LIMIT = 900  # seconds before one tool is given up on
 VERSION = {
     "verilator": ["verilator", "--version"],
@@ -274,6 +274,36 @@ def proof(run, design):
         yield f"{design.top} {Path(name).name}", job
 
 
+def timing(run, design):
+    """Place and route the design in an iCE40 HX8K, and hold it to its clock goal in MHz."""
+    for language in ("sv", "vhdl"):
+        if not design.clock or not design.sources(language):
+            continue
+
+        def job(language=language):
+            folder = run.workspace(design.top, f"timing-{language}")
+            passed, output = netlist(run, design, language, folder)
+            if not passed:
+                return False, output
+            gates = folder / "gates.json"
+            script = f"read_rtlil {folder / 'design.il'}; synth_ice40 -top {design.top} -json {gates}"
+            passed, output = run.tool(["yosys", "-q", "-p", script], folder)
+            if not passed:
+                return False, output
+            # The seed is fixed because another placement gives another frequency.
+            command = ["nextpnr-ice40", "--hx8k", "--package", "ct256", "--seed", "1"]
+            command += ["--freq", str(design.clock), "--json", gates, "--report", folder / "report.json"]
+            passed, output = run.tool(command, folder)
+            found = re.findall(r"Max frequency for clock.*?: ([\d.]+) MHz", output)
+            if not found:
+                return False, output + "\nno clock frequency in the report"
+            result = f"{found[-1]} MHz, goal {design.clock} MHz"
+            missed = float(found[-1]) < design.clock
+            return passed, result if passed or missed else output
+
+        yield f"{design.top} {language}", job
+
+
 def hashes(run):
     """The hash of every file the lab names."""
     names = {str((run.folder / "lab.toml").relative_to(ROOT))}
@@ -303,7 +333,7 @@ def record(run, files):
 def main():
     parser = argparse.ArgumentParser(description="Run a lab through its checks.")
     parser.add_argument("lab", help="a lab's name in labs/, or the path of its folder")
-    parser.add_argument("--fast", action="store_true", help="leave out equiv and proof")
+    parser.add_argument("--fast", action="store_true", help="leave out equiv, proof and timing")
     parser.add_argument("--stage", choices=STAGES, help="run one stage only")
     options = parser.parse_args()
 

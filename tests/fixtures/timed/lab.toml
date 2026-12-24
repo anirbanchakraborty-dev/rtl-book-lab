@@ -1,0 +1,5 @@
+[[design]]
+top = "counter"
+sv = ["tests/fixtures/good/counter.sv"]
+vhdl = ["tests/fixtures/good/counter.vhd"]
+clock = 100

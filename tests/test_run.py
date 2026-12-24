@@ -127,3 +127,16 @@ def test_a_waived_warning_does_not_stop_the_simulation():
     r = run("waived")
     assert "pass  sim    keeper verilator" in r.stdout, r.stdout + r.stderr
     assert r.returncode == 0
+
+
+def test_a_design_that_meets_its_clock_passes():
+    r = run("timed")
+    assert "pass  timing counter sv: " in r.stdout, r.stdout + r.stderr
+    assert "pass  timing counter vhdl: " in r.stdout
+    assert r.returncode == 0
+
+
+def test_a_design_that_misses_its_clock_fails():
+    fails_with("slow", "FAIL  timing counter sv")
+    fails_with("slow", "FAIL  timing counter vhdl")
+    fails_with("slow", " MHz, goal 2000 MHz")
