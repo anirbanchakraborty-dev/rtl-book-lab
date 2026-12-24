@@ -1,0 +1,15 @@
+# Quotient and remainder are right for every divisor except 0.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal serial_divider.sv
+read -formal quotient.sv
+prep -top quotient
+
+[files]
+../../hdl/sv/multiply-divide/serial_divider.sv
+quotient.sv

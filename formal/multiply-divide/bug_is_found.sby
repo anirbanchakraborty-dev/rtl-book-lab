@@ -1,0 +1,16 @@
+# The faulty divider has to break the rule.
+[options]
+mode prove
+expect fail
+
+[engines]
+abc pdr
+
+[script]
+read -formal serial_divider.sv
+read -formal quotient.sv
+prep -top quotient
+
+[files]
+../../hdl/bugs/multiply-divide/serial_divider.sv
+quotient.sv

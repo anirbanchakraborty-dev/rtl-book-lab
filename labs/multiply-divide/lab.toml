@@ -1,0 +1,42 @@
+[[design]]
+top = "direct_multiplier"
+sv = ["hdl/sv/multiply-divide/direct_multiplier.sv"]
+vhdl = ["hdl/vhdl/multiply-divide/direct_multiplier.vhd"]
+test = "tb/multiply-divide/test_multiplier.py"
+parameters = [{ WIDTH = 8 }, { WIDTH = 4 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/multiply-divide/direct_multiplier.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/multiply-divide/direct_multiplier.vhd"] },
+]
+
+[[design]]
+top = "serial_multiplier"
+sv = ["hdl/sv/multiply-divide/serial_multiplier.sv"]
+vhdl = ["hdl/vhdl/multiply-divide/serial_multiplier.vhd"]
+test = "tb/multiply-divide/test_multiplier.py"
+parameters = [{ WIDTH = 8 }, { WIDTH = 4 }]
+proof = [
+  "formal/multiply-divide/product.sby",
+]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/multiply-divide/serial_multiplier.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/multiply-divide/serial_multiplier.vhd"] },
+]
+
+[[design]]
+top = "serial_divider"
+sv = ["hdl/sv/multiply-divide/serial_divider.sv"]
+vhdl = ["hdl/vhdl/multiply-divide/serial_divider.vhd"]
+test = "tb/multiply-divide/test_divider.py"
+parameters = [{ WIDTH = 8 }, { WIDTH = 4 }]
+proof = [
+  "formal/multiply-divide/quotient.sby",
+  "formal/multiply-divide/bug_is_found.sby",
+]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/multiply-divide/serial_divider.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/multiply-divide/serial_divider.vhd"] },
+]

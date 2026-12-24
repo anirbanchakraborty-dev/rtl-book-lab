@@ -1,0 +1,15 @@
+# Every product of the serial multiplier is right.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal serial_multiplier.sv
+read -formal product.sv
+prep -top product
+
+[files]
+../../hdl/sv/multiply-divide/serial_multiplier.sv
+product.sv
