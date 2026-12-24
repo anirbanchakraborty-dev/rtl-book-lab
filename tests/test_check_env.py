@@ -61,3 +61,10 @@ def test_part_checks_only_its_own_tools(tmp_path):
 def test_unknown_part_is_a_usage_error(tmp_path):
     good_stubs(tmp_path)
     assert run(tmp_path, "--part", "XII").returncode == 2
+
+
+def test_an_old_homebrew_tool_is_told_to_refresh_the_list_first(tmp_path):
+    good_stubs(tmp_path)
+    stub(tmp_path, "verilator", "Verilator 5.010 2023-04-30")
+    r = run(tmp_path)
+    assert "install: brew update && brew install verilator" in r.stdout

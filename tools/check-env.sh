@@ -62,6 +62,8 @@ while IFS=$'\t' read -r name minimum parts command install; do
     found="unknown"
     [[ "$($command 2>&1 </dev/null)" =~ $version ]] && found="${BASH_REMATCH[0]}"
     if [ "$found" = unknown ] || older "$found" "$minimum"; then
+        # Homebrew installs the version in its own list, so an old list gives an old tool.
+        case "$install" in 'brew install '*) install="brew update && $install" ;; esac
         printf 'too old  %-20s found %s, needs %s, install: %s\n' "$name" "$found" "$minimum" "$install"
         bad=$((bad + 1))
     else

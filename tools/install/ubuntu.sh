@@ -1,6 +1,6 @@
-# The installation of the book's Part I tools on Ubuntu 24.04, as the chapter prints
-# it. The automated checks run this file on a fresh machine.
+# The installation of the book's Part I tools on Ubuntu 24.04, as the chapter prints it.
 sudo apt-get install -y libgnat-13
+brew update
 brew install uv verilator icarus-verilog nvc yosys sby yices2 bitwuzla surfer graphviz
 
 mkdir -p ~/.local/share/ghdl ~/.local/share/verible ~/rtl-downloads
