@@ -34,9 +34,8 @@ async def send(dut, in_period, out_period, shift):
     rng = random.Random(2026)
     found = [0]
     cocotb.start_soon(count_pulses(dut, found))
-    gap = out_period // in_period + 1
+    gap = out_period // in_period + 1  # the shortest way from start to start
     for _ in range(100):
-        await FallingEdge(dut.in_clk)
         dut.in_pulse.value = 1
         await FallingEdge(dut.in_clk)
         dut.in_pulse.value = 0

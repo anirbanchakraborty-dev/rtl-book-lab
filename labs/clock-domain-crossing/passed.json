@@ -19,7 +19,7 @@
     "hdl/vhdl/clock-domain-crossing/word_crossing.vhd": "572438a7a7ed00790186305816587e96c81d0790608b1c38f9e538bbc42b644a",
     "labs/clock-domain-crossing/lab.toml": "b7c1f511b83996fe530d9ea42dbc3259968a13805b9194ee2735013ab840f5bc",
     "tb/clock-domain-crossing/test_bitwise_crossing.py": "0c850e59adb12b69962ed63129af00f6b809b67b07d22ae0e84f2deebaebdec6",
-    "tb/clock-domain-crossing/test_pulse_crossing.py": "0489ffbe033583f5c9e9fd9e39940d08d7aaf795f94f53e8e19bf39394eb6cc4",
+    "tb/clock-domain-crossing/test_pulse_crossing.py": "e254270814d73c7fa6a1314f11cd225486d57ad2555caeca654c32c464244033",
     "tb/clock-domain-crossing/test_synchronizer.py": "d56b8d34b3b5884da371be3d5a4f0b6ad097829122220bc64a12f3dae6cad860",
     "tb/clock-domain-crossing/test_word_crossing.py": "fa504055ec2654b04042729f935df3dc02056d1836064434bf39d316090d3902"
   },
