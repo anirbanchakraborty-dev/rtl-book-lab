@@ -1,0 +1,42 @@
+[[design]]
+top = "gray_counter"
+sv = ["hdl/sv/asynchronous-fifo/gray_counter.sv"]
+vhdl = ["hdl/vhdl/asynchronous-fifo/gray_counter.vhd"]
+test = "tb/asynchronous-fifo/test_gray_counter.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/asynchronous-fifo/gray_counter.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/asynchronous-fifo/gray_counter.vhd"] },
+]
+
+[[design]]
+top = "async_fifo"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/asynchronous-fifo/async_fifo.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/asynchronous-fifo/async_fifo.vhd",
+]
+test = "tb/asynchronous-fifo/test_async_fifo.py"
+parameters = [
+  { ADDR_BITS = 3, WIDTH = 8, STAGES = 2 },
+  { ADDR_BITS = 2, WIDTH = 4, STAGES = 3 },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the top bit of each pointer is used only in its Gray code" },
+]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/clock-domain-crossing/synchronizer.sv", "hdl/sv/clock-domain-crossing/bitwise_crossing.sv", "hdl/sv/asynchronous-fifo/gray_counter.sv", "hdl/bugs/asynchronous-fifo/async_fifo.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/clock-domain-crossing/synchronizer.vhd", "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd", "hdl/vhdl/asynchronous-fifo/gray_counter.vhd", "hdl/bugs/asynchronous-fifo/async_fifo.vhd"] },
+]
+proof = [
+  "formal/asynchronous-fifo/order.sby",
+  "formal/asynchronous-fifo/bug_is_found.sby",
+]

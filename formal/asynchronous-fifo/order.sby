@@ -1,0 +1,22 @@
+# Every word comes out once, unchanged and in order, for any two clocks.
+[options]
+mode prove
+multiclock on
+
+[engines]
+abc pdr
+
+[script]
+read -formal synchronizer.sv
+read -formal bitwise_crossing.sv
+read -formal gray_counter.sv
+read -formal async_fifo.sv
+read -formal order.sv
+prep -top order
+
+[files]
+../../hdl/sv/clock-domain-crossing/synchronizer.sv
+../../hdl/sv/clock-domain-crossing/bitwise_crossing.sv
+../../hdl/sv/asynchronous-fifo/gray_counter.sv
+../../hdl/sv/asynchronous-fifo/async_fifo.sv
+order.sv

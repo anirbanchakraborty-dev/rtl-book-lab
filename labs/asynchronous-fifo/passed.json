@@ -1,0 +1,31 @@
+{
+  "files": {
+    "formal/asynchronous-fifo/bug_is_found.sby": "c45ed68a6f37e47d5f637ca5a7fa5909ad571f3486a4e1486d46bb62e7d8b71f",
+    "formal/asynchronous-fifo/order.sby": "486d28704d783dc385ea8f05ed27af02880c9c5821f506f42c7f182c5f9de97f",
+    "formal/asynchronous-fifo/order.sv": "0fb8daed7b18afd48f6466ed06e4cf308a1f07d54b7a0c3317973a0c9aba62b9",
+    "hdl/bugs/asynchronous-fifo/async_fifo.sv": "5f31f14a10778ed4a850539bff8cadea71db59fd870b85b965f82b8d36f92b63",
+    "hdl/bugs/asynchronous-fifo/async_fifo.vhd": "53137c004856237681936c8243891c2d2e31d6e89975ed8bdcfa1941c6c85b0c",
+    "hdl/bugs/asynchronous-fifo/gray_counter.sv": "3da501c645e5e3ff1c1c5e232ac9e5857accb500a96483c970f55afdffd05562",
+    "hdl/bugs/asynchronous-fifo/gray_counter.vhd": "98824ea29c73e97902c6b305b10c50fe4ad1daa0aa011cf6eae6b159b83f7523",
+    "hdl/sv/asynchronous-fifo/async_fifo.sv": "7d6d2e6b1f1ace288a8aa51e21da3711fded200aa0ac647e610fc9d6efb6093f",
+    "hdl/sv/asynchronous-fifo/gray_counter.sv": "1a9472c968cf4885f3312d0041351d9a4d563d603697d60406b3db188e248d37",
+    "hdl/sv/clock-domain-crossing/bitwise_crossing.sv": "1e7c7c3eb4adc66dfe8da25a537bd700dd05c0d7651a9b925a037eb1f2247f45",
+    "hdl/sv/clock-domain-crossing/synchronizer.sv": "0250a0ca0e45316175f0c56eba36655575f39b82b235e26bce07a5a1e718e596",
+    "hdl/vhdl/asynchronous-fifo/async_fifo.vhd": "87825becb7a6fac853b7b5f6e1af238027193a800f411daa17891cb3de9d3893",
+    "hdl/vhdl/asynchronous-fifo/gray_counter.vhd": "b59a2a5c7a68ddafc4f8c530e8a76fa099fce75772a13500c915405949b2d14e",
+    "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd": "c5a2ab508d6cd66c3eccb864a52ddfe5ff04b0070993bb7d51e1867af6f0b023",
+    "hdl/vhdl/clock-domain-crossing/synchronizer.vhd": "a27c030106ec242de8f7fbbf0f036253ebb8e90d2f287c3589eb4cacb032fcab",
+    "labs/asynchronous-fifo/lab.toml": "5b82afbbd2ec3f67c058b8eb20527aef990e90368cd6837f136cd4124902c0a7",
+    "tb/asynchronous-fifo/test_async_fifo.py": "f206c7b24f37108c0536864b65199ee992787ac2e859dd2dcb2e03c95af61d2e",
+    "tb/asynchronous-fifo/test_gray_counter.py": "6fbb69c6e1ee373c8b4fbf7b0c5981c7764bd074c4cfefd80fc65eb1e1bc5fd5"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
