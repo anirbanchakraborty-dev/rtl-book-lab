@@ -5,7 +5,7 @@ description = "Labs for the book RTL Design and Verification"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.15"
-dependencies = ["cocotb==2.1.0", "pyuvm==5.0.0"]
+dependencies = ["click==8.5.1", "cocotb==2.1.0", "pyuvm==5.0.0"]
 
 [dependency-groups]
 dev = ["pytest>=8", "pywellen==0.25.7"]
