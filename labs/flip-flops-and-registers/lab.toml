@@ -1,0 +1,57 @@
+[[design]]
+top = "sr_latch"
+sv = ["hdl/sv/flip-flops-and-registers/sr_latch.sv"]
+vhdl = ["hdl/vhdl/flip-flops-and-registers/sr_latch.vhd"]
+test = "tb/flip-flops-and-registers/test_sr_latch.py"
+# The loop is the memory. Yosys reports any loop of gates as a fault, so the
+# latch is simulated and linted but not synthesized.
+synthesis = false
+waivers = [ { check = "UNOPTFLAT", reason = "the loop through the two gates is what stores the bit" } ]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/flip-flops-and-registers/sr_latch.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/flip-flops-and-registers/sr_latch.vhd"] },
+]
+
+[[design]]
+top = "dff"
+sv = ["hdl/sv/flip-flops-and-registers/dff.sv"]
+vhdl = ["hdl/vhdl/flip-flops-and-registers/dff.vhd"]
+test = "tb/flip-flops-and-registers/test_dff.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/flip-flops-and-registers/dff.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/flip-flops-and-registers/dff.vhd"] },
+]
+
+[[design]]
+top = "dff_en"
+sv = ["hdl/sv/flip-flops-and-registers/dff_en.sv"]
+vhdl = ["hdl/vhdl/flip-flops-and-registers/dff_en.vhd"]
+test = "tb/flip-flops-and-registers/test_dff_en.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/flip-flops-and-registers/dff_en.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/flip-flops-and-registers/dff_en.vhd"] },
+]
+
+[[design]]
+top = "register8"
+sv = ["hdl/sv/flip-flops-and-registers/register8.sv"]
+vhdl = ["hdl/vhdl/flip-flops-and-registers/register8.vhd"]
+test = "tb/flip-flops-and-registers/test_register8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/flip-flops-and-registers/register8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/flip-flops-and-registers/register8.vhd"] },
+]
+
+[[design]]
+top = "swap_pair"
+sv = ["hdl/sv/flip-flops-and-registers/swap_pair.sv"]
+vhdl = ["hdl/vhdl/flip-flops-and-registers/swap_pair.vhd"]
+test = "tb/flip-flops-and-registers/test_swap_pair.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/flip-flops-and-registers/swap_pair.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/flip-flops-and-registers/swap_pair.vhd"] },
+]

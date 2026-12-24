@@ -1,0 +1,38 @@
+{
+  "files": {
+    "hdl/bugs/flip-flops-and-registers/dff.sv": "092c6e3c254b8da1aaaea82693b701c211ee33fc782b220e00a1a0a1ce48e820",
+    "hdl/bugs/flip-flops-and-registers/dff.vhd": "fb75c264b8ffa34acf4410f949eb4e4b96ce40aa1634c7a8ef6eb33cadfd0964",
+    "hdl/bugs/flip-flops-and-registers/dff_en.sv": "6839d84188995a1334bc2c47b7c7228b553b15a53fa3e4711401b2009d4b6c4c",
+    "hdl/bugs/flip-flops-and-registers/dff_en.vhd": "a4c1944cc53144db36552fbca7af7ebd0e0d0bf227f76e9bc8dfed886129513a",
+    "hdl/bugs/flip-flops-and-registers/register8.sv": "05b01e62046b0e4ccf3a940fa47fe4b3309b13bb9886fc8abb9a02443121bdcc",
+    "hdl/bugs/flip-flops-and-registers/register8.vhd": "65b9f1f02eec98b49bbf3c5dee88d119fdb3f99df173c8330789c61c5aee2896",
+    "hdl/bugs/flip-flops-and-registers/sr_latch.sv": "29701f63daf8615abff07adc77df36b88cb448765899bcb21e4a9705908ffc1a",
+    "hdl/bugs/flip-flops-and-registers/sr_latch.vhd": "1d65d3f3e7ca021a7f5521ffae8f3a386f3ddc3d27e7203ec93fb9de6acb6874",
+    "hdl/bugs/flip-flops-and-registers/swap_pair.sv": "6ddf4b12628aac926cf1448af4700a8e6ab81b4483fcef84b09a412cde1c54cc",
+    "hdl/bugs/flip-flops-and-registers/swap_pair.vhd": "56588743d207b0b48cd4a2ba4ab168d3041d3fee1c2ec82b093b271c66c0c3d9",
+    "hdl/sv/flip-flops-and-registers/dff.sv": "17d0d68f85e8e203edbde1a0e2b4adca2b7bc5e813960a35e00933f1d76101a2",
+    "hdl/sv/flip-flops-and-registers/dff_en.sv": "0af71e3d74dbc100fa3c3f758a037dffdb888aa79753378a881d29be5cd0733b",
+    "hdl/sv/flip-flops-and-registers/register8.sv": "45b1e90ffd3361f00d8467c6dbe78abf4258732915eff70016f3c4ce1d5cba4f",
+    "hdl/sv/flip-flops-and-registers/sr_latch.sv": "116c4ee75a2bd3940e3fa1aa906b0ac2615358a2c8c39934d70a76256be5e874",
+    "hdl/sv/flip-flops-and-registers/swap_pair.sv": "db78ef7205aa4f224dd1987e6bc0e08fc79f297572894c28558799db38a6eaef",
+    "hdl/vhdl/flip-flops-and-registers/dff.vhd": "11d1a53bd528f16797e9a535f1584ea9a81a2ee98bfcef21135386bb962042f9",
+    "hdl/vhdl/flip-flops-and-registers/dff_en.vhd": "a3458d0759b3b1f8dadcda9d7b5ca159212cab0ae1dc7de8f1dc5d046bb2c607",
+    "hdl/vhdl/flip-flops-and-registers/register8.vhd": "1646cd0ca3ff55582c2bc4abd7d54781613e15853647104207eb2ad5d45ebe43",
+    "hdl/vhdl/flip-flops-and-registers/sr_latch.vhd": "5fb7edeb11af54ce3668ceab1baccbe10564ee308de2fb001255aa9191a94d8b",
+    "hdl/vhdl/flip-flops-and-registers/swap_pair.vhd": "19c18354afd4e9a04f711397136284ade84092c0ca711c8e6238b266fc76fd0e",
+    "labs/flip-flops-and-registers/lab.toml": "18bbd46292bc3209b8d6e282949ef3199ab02fdde739703684b80d076ff4f798",
+    "tb/flip-flops-and-registers/test_dff.py": "7c2143c1acd2f8c134d60b4f4aa1d1efd91a2aa55b1e4fca9a45555bdd7f1612",
+    "tb/flip-flops-and-registers/test_dff_en.py": "865b8f0a49ce830fc38598a4cdcf63023a88a0b710c87da4842208e190d690b8",
+    "tb/flip-flops-and-registers/test_register8.py": "116529b87eee7b3e76e284b11b46dcb15703aabfdb3f1050ed9da3440728d2a7",
+    "tb/flip-flops-and-registers/test_sr_latch.py": "353a0cc016acb8af951aa3c38883f0b308bfe53eaf21634f91d08a94d72922b4",
+    "tb/flip-flops-and-registers/test_swap_pair.py": "df6cf86f209e1d71cab5a5e4961c97b3d30e1e1d1b48f3dc3a379207e8474b48"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}
