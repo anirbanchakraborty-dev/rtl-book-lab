@@ -60,3 +60,8 @@ def test_languages_that_differ_are_not_equivalent():
 
 def test_languages_that_use_different_clock_edges_are_not_equivalent():
     fails_with("edge", "unproven $equiv")
+
+
+def test_verilator_starts_registers_at_a_random_value():
+    r = run("unset")
+    assert r.returncode == 0, r.stdout + r.stderr

@@ -1,0 +1,5 @@
+[[design]]
+top = "unset"
+sv = ["tests/fixtures/unset/unset.sv"]
+test = "tests/fixtures/unset/test_unset.py"
+simulators = ["verilator"]

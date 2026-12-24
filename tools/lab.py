@@ -122,7 +122,8 @@ def simulate(job):
     test = ROOT / job["test"]
     sys.path.insert(0, str(test.parent))
     settings = {
-        "verilator": {"timescale": ("1ns", "1ps")},
+        # A register nothing has set starts at a random value, as a real one does.
+        "verilator": {"timescale": ("1ns", "1ps"), "build_args": ["--x-initial", "unique"]},
         "icarus": {"timescale": ("1ns", "1ps")},
         "nvc": {"build_args": ["--std=2008"]},
         "ghdl": {"build_args": ["--std=08"]},
@@ -136,7 +137,10 @@ def simulate(job):
         **settings,
     )
     (build / "built").touch()
+    # The seed is fixed, so that a failure can be run again.
+    random_start = ["+verilator+rand+reset+2", "+verilator+seed+7"]
     runner.test(
+        plusargs=random_start if job["simulator"] == "verilator" else [],
         hdl_toplevel=job["top"],
         test_module=test.stem,
         build_dir=build,
