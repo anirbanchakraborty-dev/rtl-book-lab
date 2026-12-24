@@ -1,0 +1,28 @@
+{
+  "files": {
+    "hdl/bugs/reset-and-x/counter3.sv": "584b2ce1d9e89ca165236bb114a48b4db7d597597aa11abca174d1760862616d",
+    "hdl/bugs/reset-and-x/counter3.vhd": "6c8e654aad9fbcdc788ee96d0f098ae2c14dda5a3d926d0da948299c7e5f2ba9",
+    "hdl/bugs/reset-and-x/register8_async.sv": "86f156fd6150829c1a5974f78fd207b8aa1dbfa3c0126f033a80e488e641de1a",
+    "hdl/bugs/reset-and-x/register8_async.vhd": "c0f99d5c58ee19abe971245b9bb7e0eb49cce8eac694bc505f3bfe997485d102",
+    "hdl/bugs/reset-and-x/register8_sync.sv": "0ba6ebee0ad42584ba691e08c1f00742d87d3d739603b6ea941ab983b14d239c",
+    "hdl/bugs/reset-and-x/register8_sync.vhd": "74f597b6de3b8bbbc2bc5857c2833ab58f6a06eafe6c9840c83d6177e8df4b17",
+    "hdl/sv/reset-and-x/counter3.sv": "fab32d528e98c7eba305d300cb48c94ee18f8f8c5ffb57525a88143820ad313a",
+    "hdl/sv/reset-and-x/register8_async.sv": "fc856214de93051c2f104627b91134e182b77edecdcc9c34e8d068123aaba3a2",
+    "hdl/sv/reset-and-x/register8_sync.sv": "06defb9d75f8b205ddbb43d50d61f4b942099a20b096738e693227c72eb6ede2",
+    "hdl/vhdl/reset-and-x/counter3.vhd": "c7da308b576438c6608040bdc528d0c1c613bc017ac11b63fbe389805bfcdf06",
+    "hdl/vhdl/reset-and-x/register8_async.vhd": "7bb4709533178bf1aa755f2021df1cfe6c102be9ca41459dc40e5ca5b4250c7b",
+    "hdl/vhdl/reset-and-x/register8_sync.vhd": "6f595ad0c13efaeb463d0a19b1efd28e67314d78f522eb7680da4ba5458b4c45",
+    "labs/reset-and-x/lab.toml": "501920e3783a91f10e757489ddc2758f22b40bccc4f863b70416ca26d7f5c6c9",
+    "tb/reset-and-x/test_counter3.py": "f0a0af1790dfd8425785b8fd6362b2a89282fc70d4f426b39784cc4e7edcc67b",
+    "tb/reset-and-x/test_register8_async.py": "f59e1cafa872f86778a88b21d168d6bb1f6674bc561206babe2dcdef91685637",
+    "tb/reset-and-x/test_register8_sync.py": "b9484a90dfd479a86b63ab68efcad74166b6d6137ec0840e93052e897ac32924"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

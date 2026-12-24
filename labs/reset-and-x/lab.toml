@@ -1,0 +1,32 @@
+[[design]]
+top = "register8_sync"
+sv = ["hdl/sv/reset-and-x/register8_sync.sv"]
+vhdl = ["hdl/vhdl/reset-and-x/register8_sync.vhd"]
+test = "tb/reset-and-x/test_register8_sync.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/reset-and-x/register8_sync.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/reset-and-x/register8_sync.vhd"] },
+]
+
+[[design]]
+top = "register8_async"
+sv = ["hdl/sv/reset-and-x/register8_async.sv"]
+vhdl = ["hdl/vhdl/reset-and-x/register8_async.vhd"]
+test = "tb/reset-and-x/test_register8_async.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/reset-and-x/register8_async.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/reset-and-x/register8_async.vhd"] },
+]
+
+[[design]]
+top = "counter3"
+sv = ["hdl/sv/reset-and-x/counter3.sv"]
+vhdl = ["hdl/vhdl/reset-and-x/counter3.vhd"]
+test = "tb/reset-and-x/test_counter3.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/reset-and-x/counter3.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/reset-and-x/counter3.vhd"] },
+]
