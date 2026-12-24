@@ -1,0 +1,32 @@
+[[design]]
+top = "sender"
+sv = ["hdl/sv/shift-registers-lfsr/send8.sv", "hdl/sv/finite-state-machines/send_fsm.sv", "hdl/sv/controller-and-datapath/sender.sv"]
+vhdl = ["hdl/vhdl/shift-registers-lfsr/send8.vhd", "hdl/vhdl/finite-state-machines/send_fsm.vhd", "hdl/vhdl/controller-and-datapath/sender.vhd"]
+test = "tb/controller-and-datapath/test_sender.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/shift-registers-lfsr/send8.sv", "hdl/sv/finite-state-machines/send_fsm.sv", "hdl/bugs/controller-and-datapath/sender.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/shift-registers-lfsr/send8.vhd", "hdl/vhdl/finite-state-machines/send_fsm.vhd", "hdl/bugs/controller-and-datapath/sender.vhd"] },
+]
+
+[[design]]
+top = "gcd_datapath"
+sv = ["hdl/sv/controller-and-datapath/gcd_datapath.sv"]
+vhdl = ["hdl/vhdl/controller-and-datapath/gcd_datapath.vhd"]
+test = "tb/controller-and-datapath/test_gcd_datapath.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/controller-and-datapath/gcd_datapath.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/controller-and-datapath/gcd_datapath.vhd"] },
+]
+
+[[design]]
+top = "gcd"
+sv = ["hdl/sv/controller-and-datapath/gcd_datapath.sv", "hdl/sv/controller-and-datapath/gcd_control.sv", "hdl/sv/controller-and-datapath/gcd.sv"]
+vhdl = ["hdl/vhdl/controller-and-datapath/gcd_datapath.vhd", "hdl/vhdl/controller-and-datapath/gcd_control.vhd", "hdl/vhdl/controller-and-datapath/gcd.vhd"]
+test = "tb/controller-and-datapath/test_gcd.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/controller-and-datapath/gcd_datapath.sv", "hdl/sv/controller-and-datapath/gcd_control.sv", "hdl/sv/controller-and-datapath/gcd.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/controller-and-datapath/gcd_datapath.vhd", "hdl/vhdl/controller-and-datapath/gcd_control.vhd", "hdl/vhdl/controller-and-datapath/gcd.vhd"] },
+]

@@ -1,0 +1,32 @@
+{
+  "files": {
+    "hdl/bugs/controller-and-datapath/gcd_datapath.sv": "6cca12ad0c55498b19f3963fb7033b00cca410df6eb7826bc2e457951cbedb5b",
+    "hdl/bugs/controller-and-datapath/gcd_datapath.vhd": "1456f3fd119a3e3b1e583bdb7d2009cff25ab8d67dc72f7d905c114a28a4b341",
+    "hdl/bugs/controller-and-datapath/sender.sv": "3bd450b09898c82e42f2046df517d0545e1bac542590a1f641e0f35c6d4a571d",
+    "hdl/bugs/controller-and-datapath/sender.vhd": "33f720eb008468c81cf8be7715933b21019de80b46615380eaf6b4e9d0b3230e",
+    "hdl/sv/controller-and-datapath/gcd.sv": "b0a7865686d0ada1cb165a16576e53d6d622b5d354ad38f5721ac7a88ddf06e8",
+    "hdl/sv/controller-and-datapath/gcd_control.sv": "577e7a3878f2257cf09e1f513262981cf141a854377e82e3d65bc840955e0b75",
+    "hdl/sv/controller-and-datapath/gcd_datapath.sv": "ec773a5e682cd4143fa21424fa9dc74a979979795b3998f9c3d08febd4b8a1f2",
+    "hdl/sv/controller-and-datapath/sender.sv": "f7960383ccb1cb2da9c06da6d97d2626e11ae5ed8b95d34266b117e856b940ae",
+    "hdl/sv/finite-state-machines/send_fsm.sv": "08ade8355c9061e944f0ff2eef2ceaf6ab41e3add387011deb4368e40e21d298",
+    "hdl/sv/shift-registers-lfsr/send8.sv": "80f9e0178277594799f44dbad0f5982c19eb1e1c6adea54972e72d827ce5baf0",
+    "hdl/vhdl/controller-and-datapath/gcd.vhd": "305262b440dded117891c06c8c5958ea2bb4f3725091696b62da6c8ce05b2413",
+    "hdl/vhdl/controller-and-datapath/gcd_control.vhd": "9d83d034742c7b72f47b285c02c447851285af60933216afaf754a3cd02e972a",
+    "hdl/vhdl/controller-and-datapath/gcd_datapath.vhd": "56c934a435a4c2a0f5fc0ab1426550cd4eb5753a2b81ce735dc8c2ee10c6da85",
+    "hdl/vhdl/controller-and-datapath/sender.vhd": "fbb2ade043d4bf20bd44e0b68930539e8900fd9da7de16bbc31b1cd36cfd8875",
+    "hdl/vhdl/finite-state-machines/send_fsm.vhd": "c93f37d0faa5f164f7aa91409952820aa98f0046cd4437d8d13b24673bdafac9",
+    "hdl/vhdl/shift-registers-lfsr/send8.vhd": "11010b6f3a155b9b899f44261af8f23cfc69604edd2ba304cf0d02de21140f03",
+    "labs/controller-and-datapath/lab.toml": "f00d0ebaba938ae34e894cae5acfc40bfe4ed26a70a15968eef23c6e1cc86d7c",
+    "tb/controller-and-datapath/test_gcd.py": "fbb0ceca7304c44edf266c2069142b9ab7da8059ca802eb37f9e08e28905ae73",
+    "tb/controller-and-datapath/test_gcd_datapath.py": "98c6e2d5a89e3c459cf9ed6e8799a6fc2437db91ddfe437f941069da64789f99",
+    "tb/controller-and-datapath/test_sender.py": "4f1608fb8b68f8af25b396d3ccc996a965999d63eaa8d3f2dcb6d0b0e70a9067"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
