@@ -1,0 +1,33 @@
+{
+  "files": {
+    "hdl/bugs/shift-registers-lfsr/lfsr4.sv": "9a39711e6d1589404ac599cb938dfa17dffc1295e743a6dadfb0f826dd943646",
+    "hdl/bugs/shift-registers-lfsr/lfsr4.vhd": "d5936c09bb52214bd45d0e266809953d3f4a0153ea019d9f403138de247650f8",
+    "hdl/bugs/shift-registers-lfsr/lfsr8.sv": "2e0fc4bb0f2bd1c45550af6f0196907c2378eacfec8eedf76de4948405440692",
+    "hdl/bugs/shift-registers-lfsr/lfsr8.vhd": "6a0bd2bf8591ba6620c82c69a93bfb2a6b004393858803588a3485030d3281a7",
+    "hdl/bugs/shift-registers-lfsr/send8.sv": "d2b2e8a13936843035f7f5a1f980e051a1140818c61c018a11bf4c3d39d1e4d8",
+    "hdl/bugs/shift-registers-lfsr/send8.vhd": "1b9b7516f285ce156d1075c3905d84ba8c4deab292d46b6bd108e7e948ccaa37",
+    "hdl/bugs/shift-registers-lfsr/shift8.sv": "7e8b1890679f03d61100520b342b52b3934bb5d6c75f74e391b388a7ce1aaab1",
+    "hdl/bugs/shift-registers-lfsr/shift8.vhd": "efb0ec98cac58333e259bb02f38b99358837e9312347e3a627bb14c7c9c2e619",
+    "hdl/sv/shift-registers-lfsr/lfsr4.sv": "fc534ba5d83cab05e1c77596d6f15d0916cd1b581e60c7a01e38695419438da8",
+    "hdl/sv/shift-registers-lfsr/lfsr8.sv": "6dadb59d6ad71de3cebb6be29cfc097e1ea2b874f5b2237b49f370e18bd1861b",
+    "hdl/sv/shift-registers-lfsr/send8.sv": "80f9e0178277594799f44dbad0f5982c19eb1e1c6adea54972e72d827ce5baf0",
+    "hdl/sv/shift-registers-lfsr/shift8.sv": "14525c3a2fcffdec58c53a26e29cb3f1f15a23b477c63290f5a60f9890eceb0e",
+    "hdl/vhdl/shift-registers-lfsr/lfsr4.vhd": "ad0bec577801b20ef028557ee73b14e82c257075e9587feba5a33c66dc50ef03",
+    "hdl/vhdl/shift-registers-lfsr/lfsr8.vhd": "77b096f15a7ee9b9df3bd68b1d3a7649147f81f2d7414356e07eb3443517f09e",
+    "hdl/vhdl/shift-registers-lfsr/send8.vhd": "11010b6f3a155b9b899f44261af8f23cfc69604edd2ba304cf0d02de21140f03",
+    "hdl/vhdl/shift-registers-lfsr/shift8.vhd": "fbd66fe36e981fe6d2dec693ab724083bbd8a9923e6ec7d30788f63678c14956",
+    "labs/shift-registers-lfsr/lab.toml": "acd64ddd084440d6bce3082865375ab660ea32bfb302e9a732af20b05dc55b85",
+    "tb/shift-registers-lfsr/test_lfsr4.py": "c1634db9abe702319fd70af344880a7a45f7110de281bbeba4f99196d4a71cb8",
+    "tb/shift-registers-lfsr/test_lfsr8.py": "f51efd94069b9d6cb62611ad258323f4b276aad0cd38e733bf9e1d77c58caa69",
+    "tb/shift-registers-lfsr/test_send8.py": "0ec5297eb8ac0cd0fadbe66890b7efe9f8c9186ccd9b4b17b0e705fee79b3f0d",
+    "tb/shift-registers-lfsr/test_shift8.py": "339ee1ec806008cb72e7a1a50d1973f8c272b32ea931b0e9d5a9789d3aa35a49"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
