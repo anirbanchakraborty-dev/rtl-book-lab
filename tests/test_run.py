@@ -56,3 +56,7 @@ def test_failure_leaves_no_record():
 
 def test_languages_that_differ_are_not_equivalent():
     fails_with("differ", "unproven $equiv")
+
+
+def test_languages_that_use_different_clock_edges_are_not_equivalent():
+    fails_with("edge", "unproven $equiv")

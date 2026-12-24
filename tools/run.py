@@ -236,8 +236,10 @@ def equiv(run, design):
             if not passed:
                 return False, output
             read.append(f"read_rtlil {side / 'design.il'}; rename {design.top} {name}")
+        # equiv_* does not look at clocks, so clk2fflogic first turns each one
+        # into ordinary logic that the comparison can see.
         script = "; ".join(read) + (
-            "; equiv_make gold gate equiv; hierarchy -top equiv; opt_clean"
+            "; clk2fflogic; equiv_make gold gate equiv; hierarchy -top equiv; opt_clean"
             "; equiv_simple -undef; equiv_induct -undef; equiv_status -assert"
         )
         passed, output = run.tool(["yosys", "-p", script], folder)
