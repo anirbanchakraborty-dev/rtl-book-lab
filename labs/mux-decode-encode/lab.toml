@@ -1,0 +1,34 @@
+[[design]]
+top = "mux4"
+sv = ["hdl/sv/mux-decode-encode/mux4.sv"]
+vhdl = ["hdl/vhdl/mux-decode-encode/mux4.vhd"]
+test = "tb/mux-decode-encode/test_mux4.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/mux-decode-encode/mux4.sv"] },
+  { language = "sv", files = ["hdl/bugs/mux-decode-encode/mux4_comb.sv"] },
+  { language = "sv", files = ["hdl/bugs/mux-decode-encode/mux4_unique.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/mux-decode-encode/mux4.vhd"] },
+]
+
+[[design]]
+top = "decode8"
+sv = ["hdl/sv/mux-decode-encode/decode8.sv"]
+vhdl = ["hdl/vhdl/mux-decode-encode/decode8.vhd"]
+test = "tb/mux-decode-encode/test_decode8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/mux-decode-encode/decode8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/mux-decode-encode/decode8.vhd"] },
+]
+
+[[design]]
+top = "encode8"
+sv = ["hdl/sv/mux-decode-encode/encode8.sv"]
+vhdl = ["hdl/vhdl/mux-decode-encode/encode8.vhd"]
+test = "tb/mux-decode-encode/test_encode8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/mux-decode-encode/encode8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/mux-decode-encode/encode8.vhd"] },
+]
