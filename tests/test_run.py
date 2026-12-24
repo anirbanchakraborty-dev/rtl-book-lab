@@ -76,3 +76,8 @@ def test_languages_that_use_different_clock_edges_are_not_equivalent():
 def test_verilator_starts_registers_at_a_random_value():
     r = run("unset")
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_a_latch_nobody_asked_for_is_a_failure():
+    fails_with("latch", "FAIL  synth  line sv")
+    fails_with("latch", "FAIL  synth  line_star sv")

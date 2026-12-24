@@ -1,0 +1,11 @@
+[[design]]
+top = "line"
+sv = ["tests/fixtures/latch/line.sv"]
+test = "tests/fixtures/latch/test_line.py"
+simulators = ["verilator"]
+
+[[design]]
+top = "line_star"
+sv = ["tests/fixtures/latch/line_star.sv"]
+test = "tests/fixtures/latch/test_line.py"
+simulators = ["verilator"]

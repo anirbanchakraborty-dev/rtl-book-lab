@@ -201,13 +201,17 @@ def netlist(run, design, language, folder):
         return run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder)
     files = " ".join(str(path) for path in absolute(design.sv))
     passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog -sv {files}")], folder)
+    # sv2v would turn always_comb into always @*, for which Yosys only warns of a latch.
+    if "Latch inferred" in output:
+        return False, output
     if passed:
         return passed, output
     # Yosys reads part of SystemVerilog. sv2v rewrites the rest as Verilog.
     converted, notes = run.tool(["sv2v", f"--write={source}", *absolute(design.sv)], folder)
     if not converted:
         return False, output + notes
-    return run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder)
+    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder)
+    return passed and "Latch inferred" not in output, output
 
 
 def synth(run, design):
