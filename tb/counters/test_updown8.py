@@ -15,7 +15,8 @@ async def follows_the_order_of_its_inputs(dut):
     for step in range(2000):
         rst = int(step < 2 or rng.random() < 0.02)
         load = int(rng.random() < 0.05)
-        en, down, start = rng.randrange(2), rng.randrange(2), rng.randrange(256)
+        en, down = rng.randrange(2), rng.randrange(2)
+        start = rng.choice([0, 1, 254, 255, rng.randrange(256)])
         dut.rst.value = rst
         dut.load.value = load
         dut.en.value = en

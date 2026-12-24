@@ -18,7 +18,7 @@
     "tb/counters/test_counter4.py": "3c457abb758b687b0f81657df66ee3bce18b1bf19fe70b02796c070352bc1888",
     "tb/counters/test_counter8.py": "4202fe43ab35ef5b9fbae345953a3af00b4630471f45fdba0e43f2077c9881e4",
     "tb/counters/test_tick10.py": "3d816dfc91c91dc59ccc8093e71c09d17307360fb33f69de46e4a372245944c1",
-    "tb/counters/test_updown8.py": "31f2fe756b5c484b64fa05d86b98b242b8205361aeec042b7998f89952f6435f"
+    "tb/counters/test_updown8.py": "6962e93a00019c589d137721eec64c2d4f8134e21343f59dba22c626e5c69d1a"
   },
   "tools": {
     "ghdl": "6.1.0",
