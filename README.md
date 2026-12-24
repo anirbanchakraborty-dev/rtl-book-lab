@@ -34,7 +34,7 @@ uv run tools/run.py <slug>
 
 The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, synthesizes both languages, and then runs the proofs. A bug that the test does not catch is a failure, and so is a test file in which no test ran. Two options shorten the wait: `--fast` leaves out the proofs, and `--stage sim` runs one stage alone.
 
-When every stage has passed, the run writes `passed.json` beside the lab, with the hash of each file it used and the version of each tool. The book takes its listings only from files that match that record. A failed run removes it and leaves its logs in `build/`.
+When every stage has passed, the run writes `passed.json` beside the lab, with the hash of each file it used and the version of each tool. The book takes its listings only from files that match that record. The hashes are taken before the first stage, and a file that changes while the run is under way fails it. A failed run removes the record and leaves its logs in `build/`.
 
 ## Looking at the waveforms
 

@@ -2,6 +2,7 @@
 
 import functools
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -63,6 +64,30 @@ def test_failure_leaves_no_record():
     run.cache_clear()
     assert run("blind").returncode == 1
     assert not record.exists()
+
+
+def test_a_file_edited_during_the_run_is_not_recorded():
+    lab = ROOT / "build" / "edited-lab"
+    shutil.rmtree(lab, ignore_errors=True)
+    lab.mkdir(parents=True)
+    for name in ("counter.sv", "counter.vhd", "test_counter.py"):
+        shutil.copy(FIX / "good" / name, lab)
+    (lab / "lab.toml").write_text(
+        """[[design]]
+top = "counter"
+sv = ["build/edited-lab/counter.sv"]
+vhdl = ["build/edited-lab/counter.vhd"]
+test = "build/edited-lab/test_counter.py"
+simulators = ["icarus"]
+"""
+    )
+    edit = f"with open({str(lab / 'counter.sv')!r}, 'a') as design:\n    design.write('// edited\\n')\n"
+    with open(lab / "test_counter.py", "a") as test:
+        test.write("\n" + edit)
+    r = run(lab)
+    assert "changed during the run: build/edited-lab/counter.sv" in r.stdout, r.stdout + r.stderr
+    assert r.returncode == 1
+    assert not (lab / "passed.json").exists()
 
 
 def test_languages_that_differ_are_not_equivalent():

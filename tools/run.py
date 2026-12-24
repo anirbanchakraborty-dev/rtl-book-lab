@@ -273,18 +273,27 @@ def proof(run, design):
         yield f"{design.top} {Path(name).name}", job
 
 
-def record(run):
-    """The hash of every file the lab names, and the version of every tool it used."""
+def hashes(run):
+    """The hash of every file the lab names."""
     names = {str((run.folder / "lab.toml").relative_to(ROOT))}
     for design in run.designs:
         names.update(design.files())
+    found = {}
+    for name in sorted(names):
+        path = ROOT / name
+        found[name] = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "missing"
+    return found
+
+
+def record(run, files):
+    """The files that passed, and the version of every tool the lab used."""
     tools = {}
     for name in sorted(run.used & set(VERSION)):
         output = subprocess.run(VERSION[name], capture_output=True, text=True)
         found = re.search(r"\d+(\.\d+)+", output.stdout + output.stderr)
         tools[name] = found.group() if found else "unknown"
     return {
-        "files": {n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest() for n in sorted(names)},
+        "files": files,
         "tools": tools,
         "date": datetime.date.today().isoformat(),
     }
@@ -308,6 +317,8 @@ def main():
 
     stages = [options.stage] if options.stage else [s for s in STAGES if not (options.fast and s in SLOW)]
     failed = 0
+    # Hashed before the first stage, so the record names the files the tools read.
+    before = hashes(run)
     with ThreadPoolExecutor(max_workers=4) as pool:
         waiting = [
             (stage, label, pool.submit(job))
@@ -323,13 +334,19 @@ def main():
                 print(tail(detail))
                 failed += 1
 
+    after = hashes(run)
+    for name in before:
+        if after[name] != before[name]:
+            print(f"FAIL  changed during the run: {name}")
+            failed += 1
+
     passed_file = folder / "passed.json"
     if failed:
         passed_file.unlink(missing_ok=True)
         print(f"{failed} failed; the logs are in {run.build.relative_to(ROOT)}/")
         return 1
     if stages == STAGES:
-        passed_file.write_text(json.dumps(record(run), indent=2) + "\n")
+        passed_file.write_text(json.dumps(record(run, before), indent=2) + "\n")
     return 0
 
 
