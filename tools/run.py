@@ -91,9 +91,8 @@ def lint(run, design):
     if design.sv and "verilator" in design.simulators:
 
         def verilator():
-            waived = [f"-Wno-{w['check']}" for w in design.waivers]
             return run.tool(
-                ["verilator", "--lint-only", "-Wall", "--timing", *waived]
+                ["verilator", "--lint-only", "-Wall", "--timing", *design.waived()]
                 + ["--top-module", design.top, *absolute(design.sv)],
                 run.workspace(design.top, "lint-verilator"),
             )
@@ -125,6 +124,7 @@ def simulation(run, design, simulator, files, folder, warnings_stop=True):
         "test": design.test,
         "build": str(folder),
         "warnings_stop": warnings_stop,
+        "waived": design.waived(),
     }
     _, output = run.tool([sys.executable, ROOT / "tools" / "lab.py", json.dumps(job)], folder)
     return (folder / "built").exists(), lab.read_results(folder / "results.xml"), output

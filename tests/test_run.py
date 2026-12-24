@@ -112,3 +112,9 @@ def test_only_gates_are_counted_when_modules_hold_modules():
     r = run("nested")
     assert "synth  all3 sv: 2 cells" in r.stdout, r.stdout + r.stderr
     assert r.returncode == 0
+
+
+def test_a_waived_warning_does_not_stop_the_simulation():
+    r = run("waived")
+    assert "pass  sim    keeper verilator" in r.stdout, r.stdout + r.stderr
+    assert r.returncode == 0

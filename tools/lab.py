@@ -29,6 +29,10 @@ class Design:
     proof: list[str] = field(default_factory=list)
     waivers: list[dict] = field(default_factory=list)
 
+    def waived(self):
+        """Verilator's options for the warnings this design is allowed."""
+        return [f"-Wno-{waiver['check']}" for waiver in self.waivers]
+
     def __post_init__(self):
         unknown = set(self.simulators) - set(LANGUAGE)
         if unknown:
@@ -128,6 +132,8 @@ def simulate(job):
         "nvc": {"build_args": ["--std=2008"]},
         "ghdl": {"build_args": ["--std=08"]},
     }[job["simulator"]]
+    if job["simulator"] == "verilator":
+        settings["build_args"] += job["waived"]
     if job["simulator"] == "verilator" and not job["warnings_stop"]:
         # A planted bug may also earn a warning. The question here is whether the test finds it.
         settings["build_args"].append("-Wno-fatal")

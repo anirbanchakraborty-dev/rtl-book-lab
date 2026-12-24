@@ -1,0 +1,7 @@
+[[design]]
+top = "keeper"
+sv = ["tests/fixtures/waived/keeper.sv"]
+test = "tests/fixtures/waived/test_keeper.py"
+simulators = ["verilator"]
+synthesis = false
+waivers = [ { check = "UNOPTFLAT", reason = "the loop is the memory" } ]
