@@ -20,10 +20,12 @@ entity chain is
 end entity;
 
 architecture rtl of chain is
+  -- listing:signals
   type words_t is array (STAGES downto 0) of std_logic_vector(WIDTH - 1 downto 0);
   signal valid : std_logic_vector(STAGES downto 0);
   signal ready : std_logic_vector(STAGES downto 0);
   signal data  : words_t;
+  -- end:signals
 begin
 
   -- listing:body

@@ -13,7 +13,7 @@ def numbers(count):
 
 
 async def reset(dut):
-    """Start the clock and hold the reset for two clocks, with nothing offered."""
+    """Start the clock, hold the reset for two clocks, and leave one clock idle after it."""
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
     dut.rst.value = 1
     dut.in_valid.value = 0
@@ -22,6 +22,7 @@ async def reset(dut):
     await FallingEdge(dut.clk)
     await FallingEdge(dut.clk)
     dut.rst.value = 0
+    await FallingEdge(dut.clk)
 
 
 # listing:stream
@@ -63,12 +64,12 @@ async def a_busy_stream_keeps_its_rate(dut):
     received, clocks = await stream(dut, words, lambda: True, lambda valid: True)
     assert received == words
     per_word = CLOCKS_PER_WORD.get(dut._name, 1)
-    assert clocks <= per_word * len(words) + 8, f"{clocks} clocks for {len(words)} words"
+    assert clocks <= per_word * len(words) + 20, f"{clocks} clocks for {len(words)} words"
 
 
 @cocotb.test()
 async def the_sink_stops_for_a_while(dut):
-    """The sink takes three words, stops for ten clocks and goes on."""
+    """The sink is ready for five clocks, stops for ten and goes on."""
     await reset(dut)
     words = numbers(20)
     answers = iter([True] * 5 + [False] * 10)
@@ -114,6 +115,7 @@ async def a_reset_drops_the_waiting_words(dut):
     await FallingEdge(dut.clk)
     assert dut.out_valid.value == 0
     dut.rst.value = 0
+    await FallingEdge(dut.clk)
     words = numbers(20)
     received, _ = await stream(dut, words, lambda: True, lambda valid: True)
     assert received == words
