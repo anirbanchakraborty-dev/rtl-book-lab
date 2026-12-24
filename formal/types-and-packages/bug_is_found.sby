@@ -1,0 +1,17 @@
+# The same question about a package that loses the carry.
+[options]
+mode bmc
+depth 1
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+exec -- sv2v --exclude=Assert --write=proof.v icmp_lost_carry.sv still_valid.sv
+read -formal proof.v
+prep -top still_valid
+
+[files]
+../../hdl/bugs/types-and-packages/icmp_lost_carry.sv
+still_valid.sv

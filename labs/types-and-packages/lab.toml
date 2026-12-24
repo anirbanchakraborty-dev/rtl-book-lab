@@ -1,0 +1,28 @@
+title = "Types, Records and Packages"
+
+[[design]]
+top = "icmp_host"
+sv = [
+  "hdl/sv/types-and-packages/icmp.sv",
+  "hdl/sv/types-and-packages/header_unpacker.sv",
+  "hdl/sv/types-and-packages/header_packer.sv",
+  "hdl/sv/types-and-packages/icmp_host.sv",
+]
+vhdl = [
+  "hdl/vhdl/types-and-packages/icmp.vhd",
+  "hdl/vhdl/types-and-packages/header_unpacker.vhd",
+  "hdl/vhdl/types-and-packages/header_packer.vhd",
+  "hdl/vhdl/types-and-packages/icmp_host.vhd",
+]
+test = "tb/types-and-packages/test_icmp_host.py"
+equivalence = true
+clock = 100
+proof = [
+  "formal/types-and-packages/still_valid.sby",
+  "formal/types-and-packages/can_happen.sby",
+  "formal/types-and-packages/bug_is_found.sby",
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/types-and-packages/icmp.sv", "hdl/sv/types-and-packages/header_unpacker.sv", "hdl/sv/types-and-packages/header_packer.sv", "hdl/sv/types-and-packages/icmp_host.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/types-and-packages/icmp.vhd", "hdl/vhdl/types-and-packages/header_unpacker.vhd", "hdl/vhdl/types-and-packages/header_packer.vhd", "hdl/vhdl/types-and-packages/icmp_host.vhd"] },
+]

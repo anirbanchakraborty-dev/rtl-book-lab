@@ -1,0 +1,31 @@
+{
+  "files": {
+    "formal/types-and-packages/bug_is_found.sby": "fc6e1f185c8117b99e77841a162c14ba858b855fbed7b9fd3f74c9cb1175d2e9",
+    "formal/types-and-packages/can_happen.sby": "591903ead22af13b4e2857304703e0bd4b56a42825b3f142cad2354351d35200",
+    "formal/types-and-packages/still_valid.sby": "b4aee1080213fb17e34f56d9a1d5c22bd10e347754c94c222f6b1bd49d4c8c6a",
+    "formal/types-and-packages/still_valid.sv": "5bb696a08fabbf69740b1561640cb49c46fd753a7d4d14e8fe5b009c640755cc",
+    "hdl/bugs/types-and-packages/icmp.sv": "dab12389ba89aeefbeb5a6486527eb368901b11a47c760cd50ae2d3d6bacfbbb",
+    "hdl/bugs/types-and-packages/icmp.vhd": "0ec1ce69657bf315882e66b2b1b37bb5d86f2a277c2cf765c9b0c048429bbcb8",
+    "hdl/bugs/types-and-packages/icmp_lost_carry.sv": "a4bc98bb4bd9445f6cd03b522e06ed3dea607f3e683227d0847bb2593c936cac",
+    "hdl/sv/types-and-packages/header_packer.sv": "267072113f4f54d5bb0f112a0b6a9767813666c3d629a61c847983a6f8aa245b",
+    "hdl/sv/types-and-packages/header_unpacker.sv": "cddd234fe3af80be6c7a0df97f38419f2c4385abf739ebf6277577c9e2cdeab3",
+    "hdl/sv/types-and-packages/icmp.sv": "6989ad3531a559551b29acf11f58616b358b14f9e5fa7aa24dd56284b5066ab8",
+    "hdl/sv/types-and-packages/icmp_host.sv": "39ffc4dda3c0e26976384eef23a1dae530c8ab230da36670b6c4ec0366000ee8",
+    "hdl/vhdl/types-and-packages/header_packer.vhd": "27cfbc798cc21b319022187aadbcc548ee39f9f6a6492346221ddef5c471486a",
+    "hdl/vhdl/types-and-packages/header_unpacker.vhd": "d0305cceb8edee9bf8e4adc9d2ef1d4e48b1530ae071c913a18f3b2fdafde71d",
+    "hdl/vhdl/types-and-packages/icmp.vhd": "f4da269081b2a42b1710f00bd563f101427b809a392b5fc2ae60007d387f671c",
+    "hdl/vhdl/types-and-packages/icmp_host.vhd": "2c523988f652ca917848d6340436e6c240051c30d3035ab08fb5ab0e43d7084b",
+    "labs/types-and-packages/lab.toml": "508f446e21d913885821ed38a6fd1d68a3d574d31d3f85969d4c870bbe920094",
+    "tb/types-and-packages/test_icmp_host.py": "2336be5d4a66935631acb2256938b121c916b029d1880389f8a10312689572cc"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "sv2v": "0.0.13",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

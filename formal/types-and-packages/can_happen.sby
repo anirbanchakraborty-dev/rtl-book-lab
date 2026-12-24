@@ -1,0 +1,16 @@
+# A valid request exists, so that the proof is about something.
+[options]
+mode cover
+depth 1
+
+[engines]
+smtbmc yices
+
+[script]
+exec -- sv2v --exclude=Assert --write=proof.v icmp.sv still_valid.sv
+read -formal proof.v
+prep -top still_valid
+
+[files]
+../../hdl/sv/types-and-packages/icmp.sv
+still_valid.sv

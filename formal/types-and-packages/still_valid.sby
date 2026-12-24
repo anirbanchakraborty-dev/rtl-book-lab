@@ -1,0 +1,15 @@
+# The answer to a valid request is a valid message.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+exec -- sv2v --exclude=Assert --write=proof.v icmp.sv still_valid.sv
+read -formal proof.v
+prep -top still_valid
+
+[files]
+../../hdl/sv/types-and-packages/icmp.sv
+still_valid.sv
