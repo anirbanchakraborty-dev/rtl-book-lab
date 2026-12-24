@@ -1,0 +1,9 @@
+[[design]]
+top = "choose"
+sv = ["tests/fixtures/warns/choose.sv"]
+test = "tests/fixtures/warns/test_choose.py"
+simulators = ["verilator"]
+bugs = [
+  { language = "sv", files = ["tests/fixtures/warns/choose_bug.sv"] },
+  { language = "sv", files = ["tests/fixtures/warns/choose_unique.sv"] },
+]

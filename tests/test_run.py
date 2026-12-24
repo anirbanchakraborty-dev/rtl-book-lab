@@ -42,6 +42,17 @@ def test_bug_that_does_not_compile():
     fails_with("broken", "bug did not run")
 
 
+def test_bug_that_only_warns_still_runs():
+    r = run("warns")
+    assert "choose_bug.sv: caught" in r.stdout, r.stdout + r.stderr
+
+
+def test_bug_that_a_check_in_the_design_stops():
+    r = run("warns")
+    assert "choose_unique.sv: caught by a check in the design" in r.stdout, r.stdout + r.stderr
+    assert r.returncode == 0
+
+
 def test_zero_tests_is_a_failure():
     fails_with("empty", "no tests ran")
 

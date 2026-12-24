@@ -115,7 +115,7 @@ def lint(run, design):
         yield f"{design.top} ghdl", ghdl
 
 
-def simulation(run, design, simulator, files, folder):
+def simulation(run, design, simulator, files, folder, warnings_stop=True):
     """One simulation: (did it build, its results, its output)."""
     run.used.add(simulator)
     job = {
@@ -124,6 +124,7 @@ def simulation(run, design, simulator, files, folder):
         "top": design.top,
         "test": design.test,
         "build": str(folder),
+        "warnings_stop": warnings_stop,
     }
     _, output = run.tool([sys.executable, ROOT / "tools" / "lab.py", json.dumps(job)], folder)
     return (folder / "built").exists(), lab.read_results(folder / "results.xml"), output
@@ -155,11 +156,15 @@ def bug(run, design):
 
             def job(entry=entry, simulator=simulator, index=index):
                 folder = run.workspace(design.top, f"bug-{index}-{simulator}")
-                built, results, output = simulation(run, design, simulator, entry["files"], folder)
+                built, results, output = simulation(
+                    run, design, simulator, entry["files"], folder, warnings_stop=False
+                )
                 if not built or results.ran == 0:
                     return False, output + "\nbug did not run"
                 if results.failed == 0:
                     return False, "bug not caught"
+                if results.assertion_failures == 0 and "Assertion failed in" in output:
+                    return True, "caught by a check in the design"
                 if results.assertion_failures == 0:
                     return False, output + "\nthe test broke on the bug without an assertion failing"
                 return True, "caught"

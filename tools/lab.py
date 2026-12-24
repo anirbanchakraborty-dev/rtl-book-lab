@@ -128,6 +128,9 @@ def simulate(job):
         "nvc": {"build_args": ["--std=2008"]},
         "ghdl": {"build_args": ["--std=08"]},
     }[job["simulator"]]
+    if job["simulator"] == "verilator" and not job["warnings_stop"]:
+        # A planted bug may also earn a warning. The question here is whether the test finds it.
+        settings["build_args"].append("-Wno-fatal")
     runner = get_runner(job["simulator"])
     runner.build(
         sources=[ROOT / name for name in job["files"]],
