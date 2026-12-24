@@ -1,0 +1,23 @@
+{
+  "files": {
+    "hdl/bugs/cocotb-testbenches/popcount64.sv": "24c0659e91537384fd8b5304d6da83013c753fc3dee5e0fa5dd0f34d4a40cded",
+    "hdl/bugs/cocotb-testbenches/popcount64.vhd": "1b0f87f760ab6b63ef8b05a6eab73332980dddec37ff69ab4390353be650de34",
+    "hdl/bugs/cocotb-testbenches/popcount8.sv": "b3aab1116a760273512db7eea22f2d9a63a7736d908a0eeb1ed718318ec88646",
+    "hdl/bugs/cocotb-testbenches/popcount8.vhd": "9c0866893cdc424738ecbd44e0167a9d45d68ab204320d3ab8d0276dab4cd5cb",
+    "hdl/sv/cocotb-testbenches/popcount64.sv": "ad47c302ce230a653dc0b5ecec16fb511ccb3dfe166982cbb555008854496b4b",
+    "hdl/sv/cocotb-testbenches/popcount8.sv": "d6eab1f959478441eacf41bdcc0d6123ee292321f252810909dff2e1d3e97b6a",
+    "hdl/vhdl/cocotb-testbenches/popcount64.vhd": "5dd185aca1075ce0817c649eeed7f990dacd9ce5ca8dc5040af8c3b07409c915",
+    "hdl/vhdl/cocotb-testbenches/popcount8.vhd": "6fb585d9c3ad84d03f46a40e26c13b023807032a7aada09dc0d57a8e176f450a",
+    "labs/cocotb-testbenches/lab.toml": "a153d9df618cbb9cbb817ec6bf4088187e46afb53820a6315c12c251297fa6f2",
+    "tb/cocotb-testbenches/test_popcount64.py": "09d256e8539d8418fa8a9bbb133c36e9c306e735750b9fb07e32cf9b44fb7c2f",
+    "tb/cocotb-testbenches/test_popcount8.py": "f836f1096ad1ee67f3aea973abb8ddc4f631031673717a2bb3b62350b1c06b84"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

@@ -1,0 +1,21 @@
+[[design]]
+top = "popcount8"
+sv = ["hdl/sv/cocotb-testbenches/popcount8.sv"]
+vhdl = ["hdl/vhdl/cocotb-testbenches/popcount8.vhd"]
+test = "tb/cocotb-testbenches/test_popcount8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/cocotb-testbenches/popcount8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/cocotb-testbenches/popcount8.vhd"] },
+]
+
+[[design]]
+top = "popcount64"
+sv = ["hdl/sv/cocotb-testbenches/popcount64.sv"]
+vhdl = ["hdl/vhdl/cocotb-testbenches/popcount64.vhd"]
+test = "tb/cocotb-testbenches/test_popcount64.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/cocotb-testbenches/popcount64.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/cocotb-testbenches/popcount64.vhd"] },
+]
