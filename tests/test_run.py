@@ -98,6 +98,15 @@ def test_languages_that_use_different_clock_edges_are_not_equivalent():
     fails_with("edge", "unproven $equiv")
 
 
+def test_a_register_inside_the_design_is_compared():
+    r = run("chain")
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_a_register_inside_the_design_on_another_edge_is_caught():
+    fails_with("chain_edge", "unproven $equiv")
+
+
 def test_verilator_starts_registers_at_a_random_value():
     r = run("unset")
     assert r.returncode == 0, r.stdout + r.stderr

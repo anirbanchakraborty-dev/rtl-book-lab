@@ -1,0 +1,6 @@
+# The register inside the SystemVerilog design waits for the falling edge.
+[[design]]
+top = "delay2"
+sv = ["tests/fixtures/chain_edge/delay2.sv"]
+vhdl = ["tests/fixtures/chain/delay2.vhd"]
+equivalence = true

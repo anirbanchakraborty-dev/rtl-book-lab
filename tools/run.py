@@ -249,9 +249,10 @@ def equiv(run, design):
                 return False, output
             read.append(f"read_rtlil {side / 'design.il'}; rename {design.top} {name}")
         # equiv_* does not look at clocks, so clk2fflogic first turns each one
-        # into ordinary logic that the comparison can see.
+        # into ordinary logic that the comparison can see. opt_clean must not run
+        # after equiv_make: it drops the match between two registers inside the design.
         script = "; ".join(read) + (
-            "; clk2fflogic; equiv_make gold gate equiv; hierarchy -top equiv; opt_clean"
+            "; clk2fflogic; equiv_make gold gate equiv; hierarchy -top equiv"
             "; equiv_simple -undef; equiv_induct -undef; equiv_status -assert"
         )
         passed, output = run.tool(["yosys", "-p", script], folder)

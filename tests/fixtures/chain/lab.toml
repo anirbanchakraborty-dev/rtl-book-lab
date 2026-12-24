@@ -1,0 +1,6 @@
+# Two registers in a row. The first one is inside the design, so no port shows it.
+[[design]]
+top = "delay2"
+sv = ["tests/fixtures/chain/delay2.sv"]
+vhdl = ["tests/fixtures/chain/delay2.vhd"]
+equivalence = true
