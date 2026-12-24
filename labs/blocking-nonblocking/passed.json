@@ -1,0 +1,27 @@
+{
+  "files": {
+    "hdl/bugs/blocking-nonblocking/delay2.sv": "70dbeb27af0c40ed6df7b9d5782b8ff44f61b5a6030f435e562fc29c2e0d928b",
+    "hdl/bugs/blocking-nonblocking/delay3.sv": "2d9becfbe2f2776b9c70b103891a6387f4744d433d999424143156dbc923af67",
+    "hdl/bugs/blocking-nonblocking/delay3.vhd": "66e55bc35de0b47ce69e008907302afe596ddca8e01fb38ef5c50ead56c73741",
+    "hdl/bugs/blocking-nonblocking/sum3.sv": "3ed31a71b8ad4a6394d19dcd3577f37987bf85314b00ee8149b760023263e365",
+    "hdl/bugs/blocking-nonblocking/sum3.vhd": "c1b4e808f47bcc972aafffa00d43a7e3b8cf91f97c9071ad4dab698122cc9847",
+    "hdl/sv/blocking-nonblocking/delay2.sv": "da8a64d30e86e3f1539a3721cf9914c40a3c9a209abe8296527811c8bc787acb",
+    "hdl/sv/blocking-nonblocking/delay3.sv": "7d2331b7b698795c4fbe4b39b6f264a5a1425ce5770251faea3d686463bdd062",
+    "hdl/sv/blocking-nonblocking/sum3.sv": "cf1da4dbd62f2a8b6906747be3cd62019ba846dd5f2efaf9168c094e06b80212",
+    "hdl/vhdl/blocking-nonblocking/delay2.vhd": "b934deab33e767cba34422b90a3286e5b603ccf2d4503a61a069ee0a46d6b0e3",
+    "hdl/vhdl/blocking-nonblocking/delay3.vhd": "b23806f20fed6b9ee591edbb44d06b44959b9a7df9186a5706c44d36cc120f37",
+    "hdl/vhdl/blocking-nonblocking/sum3.vhd": "e4878915531518546dfc895f3fe2306040d5add5465afdd2b8209c2aa805d080",
+    "labs/blocking-nonblocking/lab.toml": "ca838fa3e6cbd77d2c877803db00baea5b64bcb7914dc31fb8559dac74072924",
+    "tb/blocking-nonblocking/test_delay2.py": "3b451abb3e3eafb15545f013220d4e3cad207c539ccdd68657616aec70aa4b66",
+    "tb/blocking-nonblocking/test_delay3.py": "184a1f606fac8b8379e0ebfadf2ec0529342f6b8c4658e2c022bd63ac9499002",
+    "tb/blocking-nonblocking/test_sum3.py": "79b6173841736b112fe2327bede34e1db27937fa3593e78b2903c9c67d428635"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

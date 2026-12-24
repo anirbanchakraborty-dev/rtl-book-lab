@@ -1,0 +1,31 @@
+[[design]]
+top = "delay3"
+sv = ["hdl/sv/blocking-nonblocking/delay3.sv"]
+vhdl = ["hdl/vhdl/blocking-nonblocking/delay3.vhd"]
+test = "tb/blocking-nonblocking/test_delay3.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/blocking-nonblocking/delay3.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/blocking-nonblocking/delay3.vhd"] },
+]
+
+[[design]]
+top = "delay2"
+sv = ["hdl/sv/blocking-nonblocking/delay2.sv"]
+vhdl = ["hdl/vhdl/blocking-nonblocking/delay2.vhd"]
+test = "tb/blocking-nonblocking/test_delay2.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/blocking-nonblocking/delay2.sv"] },
+]
+
+[[design]]
+top = "sum3"
+sv = ["hdl/sv/blocking-nonblocking/sum3.sv"]
+vhdl = ["hdl/vhdl/blocking-nonblocking/sum3.vhd"]
+test = "tb/blocking-nonblocking/test_sum3.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/blocking-nonblocking/sum3.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/blocking-nonblocking/sum3.vhd"] },
+]
