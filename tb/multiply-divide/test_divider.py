@@ -77,7 +77,7 @@ async def a_division_by_zero_has_a_fixed_answer(dut):
     """The quotient is all ones and the remainder is the dividend."""
     top = 2 ** len(dut.in_a) - 1
     await reset(dut)
-    for a in (0, 1, 9, top):
+    for a in range(top + 1):
         result, _ = await calculate(dut, a, 0)
         assert result == (top, a), f"{a} / 0 gave {result}"
 # end:tests

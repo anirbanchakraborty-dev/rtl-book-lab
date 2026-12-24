@@ -46,7 +46,7 @@ module quotient #(
   always_comb begin
     if (!started) assume (rst);
     if (started && out_valid && b != 0) begin
-      assert (q * b + {{WIDTH{1'b0}}, r} == {{WIDTH{1'b0}}, a});
+      assert ((2 * WIDTH)'(q) * b + r == a);
       assert (r < b);
     end
   end

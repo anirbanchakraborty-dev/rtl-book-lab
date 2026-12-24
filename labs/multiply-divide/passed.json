@@ -4,7 +4,7 @@
     "formal/multiply-divide/product.sby": "201d3a1d817ac336e3b79dc5459cd856e65b56fb515f52b16b223e2030869f04",
     "formal/multiply-divide/product.sv": "f57a5225a9ff8b49c76d0b64b84987b5dd3fc6bc1b9474f6dc5b7c6739d97bf7",
     "formal/multiply-divide/quotient.sby": "32f4a3c28d8ec2690476ef1d84d645648e772c981a42a649343d6df4f21c3d14",
-    "formal/multiply-divide/quotient.sv": "729fee355d2532c91f48f32a3ed2dcb6a92c3a3610ce394ac425b3cfdd414731",
+    "formal/multiply-divide/quotient.sv": "cbe2f27c4895bc1c1592f08f0261c0a629e422f64af3c291e3bce11ea8c4e834",
     "hdl/bugs/multiply-divide/direct_multiplier.sv": "fbf85ae18c22a53d5431a667baa84a7787ed432697f7684031681398faa004ba",
     "hdl/bugs/multiply-divide/direct_multiplier.vhd": "f6de93f53f490b0e646c22b68a9d8cddf8663505c7a9022013d6fee1c200738b",
     "hdl/bugs/multiply-divide/serial_divider.sv": "164816199688b50398d77eeb3897a7af8acdd611da22b21898e53aa0048f4e8b",
@@ -18,7 +18,7 @@
     "hdl/vhdl/multiply-divide/serial_divider.vhd": "d9a40858bff513a23f1a8bcd28afc18003be9f507e4655eca885543f549abb8f",
     "hdl/vhdl/multiply-divide/serial_multiplier.vhd": "82f84460b31ac022423b3d0c8da89cba080f3eb4afa5a3aee8c57ae0fb0b4b95",
     "labs/multiply-divide/lab.toml": "4d466a0b3641524dda58ef85bfc54029843ba9a741a24a3f8e3f10e5391b1c87",
-    "tb/multiply-divide/test_divider.py": "ea9e8c4e218b9ba0b59e1911fbac673d45623934d22d011f902b37d481fd84fe",
+    "tb/multiply-divide/test_divider.py": "33ff27ddd8b1e1209e746352befb77c07156ea4e983d20e173a7d5e7b49fce3c",
     "tb/multiply-divide/test_multiplier.py": "4045d1d8d04d67fc1ec5c0e25a86875d10217289102007f722e3c6d505f31241"
   },
   "tools": {
