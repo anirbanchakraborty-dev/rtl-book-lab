@@ -1,0 +1,43 @@
+[[design]]
+top = "counter4"
+sv = ["hdl/sv/counters/counter4.sv"]
+vhdl = ["hdl/vhdl/counters/counter4.vhd"]
+test = "tb/counters/test_counter4.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/counters/counter4.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/counters/counter4.vhd"] },
+]
+
+[[design]]
+top = "counter8"
+sv = ["hdl/sv/counters/counter4.sv", "hdl/sv/counters/counter8.sv"]
+vhdl = ["hdl/vhdl/counters/counter4.vhd", "hdl/vhdl/counters/counter8.vhd"]
+test = "tb/counters/test_counter8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/counters/counter4.sv", "hdl/sv/counters/counter8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/counters/counter4.vhd", "hdl/vhdl/counters/counter8.vhd"] },
+]
+
+[[design]]
+top = "updown8"
+sv = ["hdl/sv/counters/updown8.sv"]
+vhdl = ["hdl/vhdl/counters/updown8.vhd"]
+test = "tb/counters/test_updown8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/counters/updown8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/counters/updown8.vhd"] },
+]
+
+[[design]]
+top = "tick10"
+sv = ["hdl/sv/counters/tick10.sv"]
+vhdl = ["hdl/vhdl/counters/tick10.vhd"]
+test = "tb/counters/test_tick10.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/counters/tick10.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/counters/tick10.vhd"] },
+]
