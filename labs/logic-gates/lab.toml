@@ -1,0 +1,21 @@
+[[design]]
+top = "majority_sop"
+sv = ["hdl/sv/logic-gates/majority_sop.sv"]
+vhdl = ["hdl/vhdl/logic-gates/majority_sop.vhd"]
+test = "tb/logic-gates/test_majority.py"
+equivalence = true
+
+[[design]]
+top = "majority_nand"
+sv = ["hdl/sv/logic-gates/majority_nand.sv"]
+vhdl = ["hdl/vhdl/logic-gates/majority_nand.vhd"]
+test = "tb/logic-gates/test_majority.py"
+equivalence = true
+proof = [
+  "formal/logic-gates/same_function.sby",
+  "formal/logic-gates/bug_is_found.sby",
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/logic-gates/majority_nand.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/logic-gates/majority_nand.vhd"] },
+]

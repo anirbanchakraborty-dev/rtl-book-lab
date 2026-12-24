@@ -1,0 +1,24 @@
+{
+  "files": {
+    "formal/logic-gates/bug_is_found.sby": "53cee0b54afa7b8461023cbb1edf1e6b0da9932c981fc4b5b36827b1abf629df",
+    "formal/logic-gates/same_function.sby": "8d212d1972a37de8abf64cf858befd795ce9d9ac257982d5670625e2027b4cb0",
+    "formal/logic-gates/same_function.sv": "31344f7f507f3f125e25b7ad8e702535ea77928a71d47d8610e029f4eff9b8f3",
+    "hdl/bugs/logic-gates/majority_nand.sv": "752da93cdd501bc23b6fbd14e633e348b0359165e79ba697187daa6f0c2dbe01",
+    "hdl/bugs/logic-gates/majority_nand.vhd": "ac02fb6f22406411d57089a4d21db588efaf63afd12bae72f25e79e713b4c183",
+    "hdl/sv/logic-gates/majority_nand.sv": "a5908d9c05fc999d9b5932c3e395084b802b2caf8f6fb0ffa4dc3dded87e54e9",
+    "hdl/sv/logic-gates/majority_sop.sv": "58109642a3f3da94d317707b970352e650dd10ffcdd43734331f9bfb08bff6b1",
+    "hdl/vhdl/logic-gates/majority_nand.vhd": "bbd43b2c2608969128c517f5d28e95453b3f134793d7b9b6eafc79abafbf8b9f",
+    "hdl/vhdl/logic-gates/majority_sop.vhd": "26f0b9fbccc74346a064d6d62d42de0187b88fd95931737d3846b17dbd0aa72c",
+    "labs/logic-gates/lab.toml": "30fd5865ebed9734b43f6f9f55e14901728c5436345a98e8c8916236388c50b7",
+    "tb/logic-gates/test_majority.py": "d5087685b64433fd1ff463cb522942d0fc0b2cd9c709b3f02ee98a028d883430"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "hdl/bugs/two-languages/majority.sv": "31bca3530da9dd32cdff4bd2b6e6e1747475847798ed4715bb0aa7498d41e709",
+    "hdl/bugs/two-languages/majority.vhd": "2dbef12d016095aeb8f8f87969bfe1e71eff9a0bf0eaabcf1d1ac3778217d314",
+    "hdl/sv/two-languages/majority.sv": "43745192ac3ca339ad6d55002df93576e3ea66e0a97e761f19900ca5542ea983",
+    "hdl/vhdl/two-languages/majority.vhd": "8e0146200d83fc5e662879b67e4f0f96ec374d109c04e4ae3223d6c10197daf3",
+    "labs/two-languages/lab.toml": "bf5f458351f66eadbda44a17e45673273b270d8907ba703d4f410b9a1da343b1",
+    "tb/two-languages/test_majority.py": "6af9ce460dbc246dd76808ad251517d0fe2c7ebfc1497985b237650809545c1f"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

@@ -1,0 +1,17 @@
+[options]
+mode prove
+depth 1
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal majority_sop.sv
+read -formal majority_nand.sv
+read -formal same_function.sv
+prep -top same_function
+
+[files]
+../../hdl/sv/logic-gates/majority_sop.sv
+../../hdl/sv/logic-gates/majority_nand.sv
+same_function.sv

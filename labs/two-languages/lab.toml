@@ -1,0 +1,10 @@
+[[design]]
+top = "majority"
+sv = ["hdl/sv/two-languages/majority.sv"]
+vhdl = ["hdl/vhdl/two-languages/majority.vhd"]
+test = "tb/two-languages/test_majority.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/two-languages/majority.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/two-languages/majority.vhd"] },
+]
