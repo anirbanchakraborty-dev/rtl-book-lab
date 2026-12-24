@@ -8,6 +8,6 @@ One test serves both units. It first tries 2,000 random inputs, which finds most
 uv run tools/run.py alu
 ```
 
-The lab takes about two and a half minutes on an Apple M5 Pro, because the full test is run in four simulators for each unit and again for each planted fault.
+The lab takes about two minutes on an Apple M5 Pro, because the full test is run in four simulators for each unit and again for each planted fault.
 
 The faulty `alu8_separate` uses all eight bits of `b` as the distance of a left shift instead of the lowest three. The first faulty `alu8` takes the lowest bit of the code as its subtract signal. This is right for the subtraction and for the unsigned comparison, but the code of the signed comparison ends in 0, so the unit adds there. The second negates `b` in eight bits before the adder instead of using the carry in, so the carry is wrong when `b` is 0 and the overflow is wrong when `b` is -128.
