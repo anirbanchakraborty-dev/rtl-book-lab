@@ -11,6 +11,7 @@ build/. Times are in nanoseconds.
 import argparse
 import sys
 from html import escape
+from pathlib import Path
 
 import pywellen
 
@@ -107,6 +108,9 @@ def main():
     parser.add_argument("--title", required=True)
     options = parser.parse_args()
 
+    if not Path(options.recording).is_file():
+        print(f"no recording at {options.recording}; run the lab with WAVES=1 to make one", file=sys.stderr)
+        return 2
     waveform = pywellen.Waveform(options.recording)
     scale = waveform.timescale.factor * NANOSECONDS[str(waveform.timescale.unit)]
     recorded = {}

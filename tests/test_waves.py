@@ -42,3 +42,10 @@ def test_a_signal_that_was_not_recorded_is_named(tmp_path):
     result = draw(tmp_path, "--signals", "clk,cuont", "--until", "10")
     assert result.returncode == 2
     assert "cuont" in result.stderr
+
+
+def test_a_missing_recording_is_named():
+    command = [sys.executable, ROOT / "tools" / "waves.py", "absent.fst", "--signals", "clk", "--until", "10", "--title", "t"]
+    result = subprocess.run(command, capture_output=True, text=True)
+    assert result.returncode == 2
+    assert "absent.fst" in result.stderr and "WAVES=1" in result.stderr
