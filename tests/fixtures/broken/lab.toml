@@ -1,0 +1,6 @@
+[[design]]
+top = "counter"
+sv = ["tests/fixtures/good/counter.sv"]
+test = "tests/fixtures/good/test_counter.py"
+simulators = ["icarus"]
+bugs = [{ language = "sv", files = ["tests/fixtures/broken/counter_bug.sv"] }]

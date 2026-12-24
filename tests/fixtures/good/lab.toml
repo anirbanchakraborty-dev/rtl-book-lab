@@ -1,0 +1,12 @@
+[[design]]
+top = "counter"
+sv = ["tests/fixtures/good/counter.sv"]
+vhdl = ["tests/fixtures/good/counter.vhd"]
+test = "tests/fixtures/good/test_counter.py"
+simulators = ["verilator", "icarus", "nvc", "ghdl"]
+equivalence = true
+proof = ["tests/fixtures/good/counter.sby"]
+bugs = [
+  { language = "sv", files = ["tests/fixtures/good/counter_bug.sv"] },
+  { language = "vhdl", files = ["tests/fixtures/good/counter_bug.vhd"] },
+]

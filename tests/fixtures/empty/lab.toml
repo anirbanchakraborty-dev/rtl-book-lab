@@ -1,0 +1,5 @@
+[[design]]
+top = "counter"
+sv = ["tests/fixtures/good/counter.sv"]
+test = "tests/fixtures/empty/test_empty.py"
+simulators = ["icarus"]

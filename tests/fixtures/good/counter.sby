@@ -1,0 +1,15 @@
+[options]
+mode prove
+depth 4
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal counter.sv
+read -formal counter_props.sv
+prep -top counter_props
+
+[files]
+counter.sv
+counter_props.sv

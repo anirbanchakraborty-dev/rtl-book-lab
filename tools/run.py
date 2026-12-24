@@ -1,0 +1,322 @@
+"""Run a lab through its checks, and record what passed.
+
+    uv run tools/run.py <slug>                 every stage, then the record
+    uv run tools/run.py <slug> --fast          leave out equiv and proof
+    uv run tools/run.py <slug> --stage lint    one stage only
+
+A lab is a folder in labs/ holding a lab.toml; a path to such a folder works
+too. Exit 0 only when every stage run has passed, 1 when one failed, 2 when the
+lab itself cannot be read. Only a complete run writes passed.json, and any
+failure removes it.
+"""
+
+import argparse
+import datetime
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import lab
+
+ROOT = lab.ROOT
+STAGES = ["lint", "sim", "bug", "synth", "equiv", "proof"]
+SLOW = {"equiv", "proof"}
+LIMIT = 900  # seconds before one tool is given up on
+VERSION = {
+    "verilator": ["verilator", "--version"],
+    "icarus": ["iverilog", "-V"],
+    "nvc": ["nvc", "--version"],
+    "ghdl": ["ghdl", "--version"],
+    "yosys": ["yosys", "-V"],
+    "sv2v": ["sv2v", "--version"],
+    "sby": ["sby", "--version"],
+}
+
+
+class Lab:
+    def __init__(self, folder):
+        self.folder = folder
+        self.designs = lab.load(folder)
+        self.build = ROOT / "build" / folder.name
+        self.used = set()
+
+    def workspace(self, *names):
+        """An empty build folder, so that nothing old can look like a result."""
+        path = self.build.joinpath(*names)
+        shutil.rmtree(path, ignore_errors=True)
+        path.mkdir(parents=True)
+        return path
+
+    def tool(self, command, folder, cwd=ROOT):
+        """Run one command, keep its output, and return (passed, output)."""
+        self.used.add(command[0])
+        try:
+            done = subprocess.run(
+                [str(part) for part in command],
+                cwd=cwd,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                errors="replace",
+                timeout=LIMIT,
+            )
+            passed, output = done.returncode == 0, done.stdout
+        except FileNotFoundError:
+            passed, output = False, f"{command[0]} is not installed\n"
+        except subprocess.TimeoutExpired:
+            passed, output = False, f"{command[0]} ran for more than {LIMIT} s\n"
+        with open(folder / "log.txt", "a") as log:
+            log.write("$ " + " ".join(str(part) for part in command) + "\n" + output)
+        return passed, output
+
+
+def absolute(names):
+    return [ROOT / name for name in names]
+
+
+def tail(output, lines=12):
+    return "\n".join("      " + line for line in output.strip().splitlines()[-lines:])
+
+
+# Each stage yields jobs: a label, and a function returning (passed, detail).
+
+
+def lint(run, design):
+    if design.sv:
+
+        def verilator():
+            waived = [f"-Wno-{w['check']}" for w in design.waivers]
+            return run.tool(
+                ["verilator", "--lint-only", "-Wall", "--timing", *waived]
+                + ["--top-module", design.top, *absolute(design.sv)],
+                run.workspace(design.top, "lint-verilator"),
+            )
+
+        yield f"{design.top} verilator", verilator
+    if design.vhdl:
+
+        def nvc():
+            folder = run.workspace(design.top, "lint-nvc")
+            return run.tool(
+                ["nvc", "--std=2008", f"--work=work:{folder / 'work'}", "-a", *absolute(design.vhdl)], folder
+            )
+
+        def ghdl():
+            folder = run.workspace(design.top, "lint-ghdl")
+            return run.tool(["ghdl", "-a", "--std=08", f"--workdir={folder}", *absolute(design.vhdl)], folder)
+
+        yield f"{design.top} nvc", nvc
+        yield f"{design.top} ghdl", ghdl
+
+
+def simulation(run, design, simulator, files, folder):
+    """One simulation: (did it build, its results, its output)."""
+    run.used.add(simulator)
+    job = {
+        "simulator": simulator,
+        "files": files,
+        "top": design.top,
+        "test": design.test,
+        "build": str(folder),
+    }
+    _, output = run.tool([sys.executable, ROOT / "tools" / "lab.py", json.dumps(job)], folder)
+    return (folder / "built").exists(), lab.read_results(folder / "results.xml"), output
+
+
+def sim(run, design):
+    if not design.test:
+        return
+    for language in ("sv", "vhdl"):
+        for simulator in design.simulators_for(language):
+
+            def job(language=language, simulator=simulator):
+                folder = run.workspace(design.top, f"sim-{simulator}")
+                built, results, output = simulation(run, design, simulator, design.sources(language), folder)
+                if not built:
+                    return False, "did not build\n" + output
+                if results.ran == 0:
+                    return False, output + "\nno tests ran"
+                return results.failed == 0, f"{results.passed} of {results.ran} tests passed\n" + (
+                    output if results.failed else ""
+                )
+
+            yield f"{design.top} {simulator}", job
+
+
+def bug(run, design):
+    for index, entry in enumerate(design.bugs):
+        for simulator in design.simulators_for(entry["language"]):
+
+            def job(entry=entry, simulator=simulator, index=index):
+                folder = run.workspace(design.top, f"bug-{index}-{simulator}")
+                built, results, output = simulation(run, design, simulator, entry["files"], folder)
+                if not built or results.ran == 0:
+                    return False, output + "\nbug did not run"
+                if results.failed == 0:
+                    return False, "bug not caught"
+                if results.assertion_failures == 0:
+                    return False, output + "\nthe test broke on the bug without an assertion failing"
+                return True, "caught"
+
+            yield f"{design.top} {simulator} {Path(entry['files'][0]).name}", job
+
+
+PREPARE = "hierarchy -check -top {top}; proc; flatten; check -assert; memory_map; opt_clean"
+
+
+def netlist(run, design, language, folder):
+    """Read one language into Yosys and leave the prepared design in RTLIL."""
+    source = folder / "source.v"
+    script = "{read}; " + PREPARE.format(top=design.top) + f"; write_rtlil {folder / 'design.il'}"
+    if language == "vhdl":
+        passed, output = run.tool(
+            ["ghdl", "-a", "--std=08", f"--workdir={folder}", *absolute(design.vhdl)], folder
+        )
+        if passed:
+            # GHDL writes the Verilog to standard output and its notes to standard error.
+            with open(source, "w") as verilog, open(folder / "ghdl-notes.txt", "w") as notes:
+                passed = (
+                    subprocess.run(
+                        ["ghdl", "synth", "--std=08", f"--workdir={folder}", "--out=verilog", design.top],
+                        stdout=verilog,
+                        stderr=notes,
+                        timeout=LIMIT,
+                    ).returncode
+                    == 0
+                )
+            output = (folder / "ghdl-notes.txt").read_text()
+        if not passed:
+            return False, output
+        return run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder)
+    files = " ".join(str(path) for path in absolute(design.sv))
+    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog -sv {files}")], folder)
+    if passed:
+        return passed, output
+    # Yosys reads part of SystemVerilog. sv2v rewrites the rest as Verilog.
+    converted, notes = run.tool(["sv2v", f"--write={source}", *absolute(design.sv)], folder)
+    if not converted:
+        return False, output + notes
+    return run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder)
+
+
+def synth(run, design):
+    for language in ("sv", "vhdl"):
+        if not design.sources(language):
+            continue
+
+        def job(language=language):
+            folder = run.workspace(design.top, f"synth-{language}")
+            passed, output = netlist(run, design, language, folder)
+            if not passed:
+                return False, output
+            script = f"read_rtlil {folder / 'design.il'}; synth -top {design.top}; check -assert; stat"
+            passed, output = run.tool(["yosys", "-p", script], folder)
+            cells = re.findall(r"^\s+(\d+)\s.*\bcells$", output, re.M)
+            return passed, f"{cells[-1]} cells" if passed and cells else output
+
+        yield f"{design.top} {language}", job
+
+
+def equiv(run, design):
+    if not design.equivalence:
+        return
+
+    def job():
+        folder = run.workspace(design.top, "equiv")
+        read = []
+        for language, name in (("sv", "gold"), ("vhdl", "gate")):
+            side = run.workspace(design.top, "equiv", language)
+            passed, output = netlist(run, design, language, side)
+            if not passed:
+                return False, output
+            read.append(f"read_rtlil {side / 'design.il'}; rename {design.top} {name}")
+        script = "; ".join(read) + (
+            "; equiv_make gold gate equiv; hierarchy -top equiv; opt_clean"
+            "; equiv_simple -undef; equiv_induct -undef; equiv_status -assert"
+        )
+        passed, output = run.tool(["yosys", "-p", script], folder)
+        return passed, "the two languages agree" if passed else output
+
+    yield f"{design.top} sv = vhdl", job
+
+
+def proof(run, design):
+    for name in design.proof:
+
+        def job(name=name):
+            path = ROOT / name
+            folder = run.workspace(design.top, f"proof-{path.stem}")
+            passed, output = run.tool(["sby", "-f", "-d", folder / "work", path.name], folder, cwd=path.parent)
+            return passed, "proved" if passed else output
+
+        yield f"{design.top} {Path(name).name}", job
+
+
+def record(run):
+    """The hash of every file the lab names, and the version of every tool it used."""
+    names = {str((run.folder / "lab.toml").relative_to(ROOT))}
+    for design in run.designs:
+        names.update(design.files())
+    tools = {}
+    for name in sorted(run.used & set(VERSION)):
+        output = subprocess.run(VERSION[name], capture_output=True, text=True)
+        found = re.search(r"\d+(\.\d+)+", output.stdout + output.stderr)
+        tools[name] = found.group() if found else "unknown"
+    return {
+        "files": {n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest() for n in sorted(names)},
+        "tools": tools,
+        "date": datetime.date.today().isoformat(),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run a lab through its checks.")
+    parser.add_argument("lab", help="a lab's name in labs/, or the path of its folder")
+    parser.add_argument("--fast", action="store_true", help="leave out equiv and proof")
+    parser.add_argument("--stage", choices=STAGES, help="run one stage only")
+    options = parser.parse_args()
+
+    folder = ROOT / "labs" / options.lab
+    if not folder.is_dir():
+        folder = Path(options.lab).resolve()
+    try:
+        run = Lab(folder)
+    except (OSError, ValueError, TypeError) as problem:
+        print(f"cannot read the lab: {problem}")
+        return 2
+
+    stages = [options.stage] if options.stage else [s for s in STAGES if not (options.fast and s in SLOW)]
+    failed = 0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        waiting = [
+            (stage, label, pool.submit(job))
+            for stage in stages
+            for design in run.designs
+            for label, job in globals()[stage](run, design)
+        ]
+        for stage, label, future in waiting:
+            passed, detail = future.result()
+            first = detail.splitlines()[0] if passed and stage != "lint" else ""
+            print(f"{'pass' if passed else 'FAIL'}  {stage:<6} {label}" + (f": {first}" if first else ""), flush=True)
+            if not passed:
+                print(tail(detail))
+                failed += 1
+
+    passed_file = folder / "passed.json"
+    if failed:
+        passed_file.unlink(missing_ok=True)
+        print(f"{failed} failed; the logs are in {run.build.relative_to(ROOT)}/")
+        return 1
+    if stages == STAGES:
+        passed_file.write_text(json.dumps(record(run), indent=2) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

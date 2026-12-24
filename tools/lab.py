@@ -1,0 +1,150 @@
+"""What a lab is, what a simulation reported, and one simulation run.
+
+Run as a program, this file performs a single simulation described by the JSON
+in its first argument. run.py starts one such process per simulator, so that no
+two of them share a Python path or a build folder.
+"""
+
+import json
+import sys
+import tomllib
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGUAGE = {"verilator": "sv", "icarus": "sv", "nvc": "vhdl", "ghdl": "vhdl"}
+
+
+@dataclass
+class Design:
+    top: str
+    sv: list[str] = field(default_factory=list)
+    vhdl: list[str] = field(default_factory=list)
+    test: str = ""
+    bugs: list[dict] = field(default_factory=list)
+    simulators: list[str] = field(default_factory=lambda: list(LANGUAGE))
+    equivalence: bool = False
+    proof: list[str] = field(default_factory=list)
+    waivers: list[dict] = field(default_factory=list)
+
+    def __post_init__(self):
+        unknown = set(self.simulators) - set(LANGUAGE)
+        if unknown:
+            raise ValueError(f"{self.top}: unknown simulator {', '.join(sorted(unknown))}")
+        for waiver in self.waivers:
+            if not waiver.get("check") or not waiver.get("reason"):
+                raise ValueError(f"{self.top}: a waiver needs a check and a reason")
+        for bug in self.bugs:
+            if bug.get("language") not in ("sv", "vhdl") or not bug.get("files"):
+                raise ValueError(f"{self.top}: a bug needs a language and its files")
+            if not self.simulators_for(bug["language"]):
+                raise ValueError(f"{self.top}: no simulator runs the {bug['language']} bug")
+
+    def sources(self, language):
+        return self.sv if language == "sv" else self.vhdl
+
+    def simulators_for(self, language):
+        return [s for s in self.simulators if LANGUAGE[s] == language and self.sources(language)]
+
+    def files(self):
+        names = [*self.sv, *self.vhdl, *self.proof]
+        names += [self.test] if self.test else []
+        names += [name for bug in self.bugs for name in bug["files"]]
+        for proof in self.proof:
+            folder = (ROOT / proof).parent
+            for name in sby_files(ROOT / proof):
+                names.append(str((folder / name).resolve().relative_to(ROOT)))
+        return sorted(set(names))
+
+
+def sby_files(path):
+    """The source files named in the [files] section of a .sby file."""
+    inside = False
+    names = []
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line.startswith("["):
+            inside = line == "[files]"
+        elif inside and line and not line.startswith("#"):
+            names.append(line.split()[-1])
+    return names
+
+
+def load(folder):
+    """Every design in a lab folder's lab.toml, with each file it names present."""
+    table = tomllib.loads((folder / "lab.toml").read_text())
+    designs = [Design(**entry) for entry in table.get("design", [])]
+    if not designs:
+        raise ValueError("lab.toml holds no [[design]]")
+    for design in designs:
+        for name in design.files():
+            if not (ROOT / name).is_file():
+                raise ValueError(f"{design.top}: {name} does not exist")
+    return designs
+
+
+@dataclass
+class Results:
+    ran: int = 0
+    passed: int = 0
+    failed: int = 0
+    assertion_failures: int = 0
+
+
+def read_results(path):
+    """Counts from a cocotb results file; a missing or unreadable file ran nothing."""
+    results = Results()
+    try:
+        cases = list(ET.parse(path).iter("testcase"))
+    except (OSError, ET.ParseError):
+        return results
+    for case in cases:
+        if case.find("skipped") is not None:
+            continue
+        results.ran += 1
+        problems = case.findall("failure") + case.findall("error")
+        if not problems:
+            results.passed += 1
+            continue
+        results.failed += 1
+        if any(p.get("type") == "AssertionError" for p in problems):
+            results.assertion_failures += 1
+    return results
+
+
+def simulate(job):
+    """Build and run one design under one simulator, writing results.xml."""
+    from cocotb_tools.runner import get_runner
+
+    build = Path(job["build"])
+    test = ROOT / job["test"]
+    sys.path.insert(0, str(test.parent))
+    settings = {
+        "verilator": {"timescale": ("1ns", "1ps")},
+        "icarus": {"timescale": ("1ns", "1ps")},
+        "nvc": {"build_args": ["--std=2008"]},
+        "ghdl": {"build_args": ["--std=08"]},
+    }[job["simulator"]]
+    runner = get_runner(job["simulator"])
+    runner.build(
+        sources=[ROOT / name for name in job["files"]],
+        hdl_toplevel=job["top"],
+        build_dir=build,
+        always=True,
+        **settings,
+    )
+    (build / "built").touch()
+    runner.test(
+        hdl_toplevel=job["top"],
+        test_module=test.stem,
+        build_dir=build,
+        test_dir=build,
+        results_xml=str(build / "results.xml"),
+        **({"test_args": ["--std=08"]} if job["simulator"] == "ghdl" else {}),
+        **({"timescale": ("1ns", "1ps")} if "timescale" in settings else {}),
+    )
+
+
+if __name__ == "__main__":
+    simulate(json.loads(sys.argv[1]))

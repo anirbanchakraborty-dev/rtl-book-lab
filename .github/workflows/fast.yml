@@ -1,0 +1,62 @@
+name: fast
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  labs:
+    name: labs on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            ghdl: ghdl-llvm-6.1.0-macos15-aarch64
+            sha256: 9defba7b07521294246e0623f63b7c68400c20043522f0521caa11cd55098db0
+          - os: ubuntu-24.04
+            ghdl: ghdl-llvm-6.1.0-ubuntu24.04-x86_64
+            sha256: 6e72cc16852b9ebd8b125d5350df29a69a9c28644c986218d87fecf01b8a32b6
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      # GitHub's Linux image carries Homebrew without putting it on the PATH.
+      # It is appended, so that the system's own compiler stays first.
+      - name: Install the tools Homebrew packages
+        run: |
+          if [ -d /home/linuxbrew/.linuxbrew ]; then
+            echo "PATH=$PATH:/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_ENV"
+            export PATH="$PATH:/home/linuxbrew/.linuxbrew/bin"
+          fi
+          brew install verilator icarus-verilog nvc yosys sby yices2 sv2v uv
+
+      - name: Install GHDL from its own release
+        run: |
+          curl -fsSL --retry 3 -o ghdl.tar.gz \
+            "https://github.com/ghdl/ghdl/releases/download/v6.1.0/${{ matrix.ghdl }}.tar.gz"
+          echo "${{ matrix.sha256 }}  ghdl.tar.gz" | shasum -a 256 -c -
+          mkdir -p "$RUNNER_TEMP/ghdl"
+          tar -xzf ghdl.tar.gz -C "$RUNNER_TEMP/ghdl" --strip-components 1
+          rm ghdl.tar.gz
+          echo "$RUNNER_TEMP/ghdl/bin" >> "$GITHUB_PATH"
+
+      - name: Test the runner
+        run: uv run pytest
+
+      - name: Run every lab without its proofs
+        run: |
+          status=0
+          for lab in labs/*/; do
+            [ -f "$lab/lab.toml" ] || continue
+            uv run tools/run.py "$(basename "$lab")" --fast || status=1
+          done
+          exit $status
