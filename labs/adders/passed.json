@@ -1,0 +1,35 @@
+{
+  "files": {
+    "hdl/bugs/adders/add8.sv": "c88b2eb770f21bd741808dc2fc86ad525bfa3768a02bd586672c057029a8572a",
+    "hdl/bugs/adders/add8.vhd": "ff2a03c82c691889135396cf83ebef0aad2718dfe1b70139a3e73ca0bef1ba8b",
+    "hdl/bugs/adders/add8_overflow.sv": "c2104676f896354bfc45cea9f32f53eab3a1e037e8cf7bdc9fce85bfd8b12c16",
+    "hdl/bugs/adders/add8_overflow.vhd": "a2df0dad2f647daabc3993d458ff5c3a265002ac18d6d22f2b5e8a22aa6c0180",
+    "hdl/bugs/adders/full_adder.sv": "52caeb8988894e7cded8f150397126e034a8aed252b982aab319d664ff8ba8c2",
+    "hdl/bugs/adders/full_adder.vhd": "e570ed6a4cf770f5f0635c208e1721740ddd08cd22c3aaf810c804188913b8d3",
+    "hdl/bugs/adders/half_adder.sv": "1d83bf5e47206d6de4034b7192c950fa3c60163c170ff2dea65dd522de5856e4",
+    "hdl/bugs/adders/half_adder.vhd": "eef6aefa18b78fb02e36b61c7226c2006b28704c405172a409300372155e97e0",
+    "hdl/bugs/adders/ripple4.sv": "8adcf9ae2b6e95630e11dc1413a7c4541fa1a9c3eef0c196078ac1e793873c19",
+    "hdl/bugs/adders/ripple4.vhd": "027b4db008b52a3028246444855549c5d609eedbaaf18ba8d1d25290e2ce329e",
+    "hdl/sv/adders/add8.sv": "e89bf61ade9f6a54932da85b872a8917e5a3326b441b35e8cbc832133d685652",
+    "hdl/sv/adders/full_adder.sv": "7e5725a5254905932d75857deb81d40aca922dc0792a8810c903e0b5da086b9d",
+    "hdl/sv/adders/half_adder.sv": "8574cfaf64f985ae69fbd8204d81022de7a04a5d4acf1f14fc186bfce348c60c",
+    "hdl/sv/adders/ripple4.sv": "14c1b6a0a33c81384c67b3c4dbe92603d76488cae939ed022b8eb2e61efbe349",
+    "hdl/vhdl/adders/add8.vhd": "c71de5a0369441abefa605f9e2970404f8741405fa50938aa6e80e96ad8f2731",
+    "hdl/vhdl/adders/full_adder.vhd": "0a94218c9c71752e0ce3a1125ed2c8a0494e9d617cae935c0bd40e5b0fa4f241",
+    "hdl/vhdl/adders/half_adder.vhd": "0e7c53cd4a57e99382f2010a7e9e818c8934451f42a77b9294452d63a87a646d",
+    "hdl/vhdl/adders/ripple4.vhd": "057f4ce923758319be9804a4d8cbdcfe6503a7aca2897623b521fd90b38d3ebb",
+    "labs/adders/lab.toml": "ea793c8050a20c14df71a2e13980e96794517e5a5f1c7ac3fc6aca3301a427a6",
+    "tb/adders/test_add8.py": "ae34cbf23d587d9ec07b2f57194f52448186c67cf134396af3d619981b367980",
+    "tb/adders/test_full_adder.py": "5fd50397386c93437b3073bc3357360ed27414dc322dc6d4c75bf0ff88d198e2",
+    "tb/adders/test_half_adder.py": "d2431ae51da617b5b2e394d98ce590110e8af5b105e920454e2e9d8dcdcdca25",
+    "tb/adders/test_ripple4.py": "1d61ed178144af3276c62aa4bde212aae4c524a9a053dd746f592116f60df535"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

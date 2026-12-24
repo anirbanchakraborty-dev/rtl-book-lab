@@ -14,4 +14,4 @@ yosys -p "read_verilog -sv hdl/bugs/mux-decode-encode/mux4_comb.sv; proc; stat"
 yosys -p "read_verilog -sv hdl/bugs/mux-decode-encode/mux4_unique.sv; proc; opt; stat"
 ```
 
-The faulty decoder counts its lines from 1. The faulty `encode8` gives the lowest active line instead of the highest, and the faulty `encode4` asks about line 2 before line 3.
+The faulty decoder starts from a word in which line 0 is already 1, so that line is active for every input. The faulty `encode8` gives the lowest active line instead of the highest, and the faulty `encode4` asks about line 2 before line 3.

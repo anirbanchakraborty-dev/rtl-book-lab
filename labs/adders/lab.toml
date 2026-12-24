@@ -1,0 +1,45 @@
+[[design]]
+top = "half_adder"
+sv = ["hdl/sv/adders/half_adder.sv"]
+vhdl = ["hdl/vhdl/adders/half_adder.vhd"]
+test = "tb/adders/test_half_adder.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/adders/half_adder.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/adders/half_adder.vhd"] },
+]
+
+[[design]]
+top = "full_adder"
+sv = ["hdl/sv/adders/half_adder.sv", "hdl/sv/adders/full_adder.sv"]
+vhdl = ["hdl/vhdl/adders/half_adder.vhd", "hdl/vhdl/adders/full_adder.vhd"]
+test = "tb/adders/test_full_adder.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/adders/half_adder.sv", "hdl/bugs/adders/full_adder.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/adders/half_adder.vhd", "hdl/bugs/adders/full_adder.vhd"] },
+]
+
+[[design]]
+top = "ripple4"
+sv = ["hdl/sv/adders/half_adder.sv", "hdl/sv/adders/full_adder.sv", "hdl/sv/adders/ripple4.sv"]
+vhdl = ["hdl/vhdl/adders/half_adder.vhd", "hdl/vhdl/adders/full_adder.vhd", "hdl/vhdl/adders/ripple4.vhd"]
+test = "tb/adders/test_ripple4.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/adders/half_adder.sv", "hdl/sv/adders/full_adder.sv", "hdl/bugs/adders/ripple4.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/adders/half_adder.vhd", "hdl/vhdl/adders/full_adder.vhd", "hdl/bugs/adders/ripple4.vhd"] },
+]
+
+[[design]]
+top = "add8"
+sv = ["hdl/sv/adders/add8.sv"]
+vhdl = ["hdl/vhdl/adders/add8.vhd"]
+test = "tb/adders/test_add8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/adders/add8.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/adders/add8.vhd"] },
+  { language = "sv", files = ["hdl/bugs/adders/add8_overflow.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/adders/add8_overflow.vhd"] },
+]
