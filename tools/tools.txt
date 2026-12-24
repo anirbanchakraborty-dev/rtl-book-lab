@@ -2,13 +2,13 @@
 verilator	5.054	all	verilator --version	brew install verilator
 iverilog	13.0	all	iverilog -V	brew install icarus-verilog
 nvc	1.23.1	all	nvc --version	brew install nvc
-ghdl	6.1.0	all	ghdl --version	download the macOS archive from https://github.com/ghdl/ghdl/releases
+ghdl	6.1.0	all	ghdl --version	download the archive for this system from https://github.com/ghdl/ghdl/releases
 yosys	0.72	all	yosys -V	brew install yosys
 sby	0.72	all	sby --version	brew install sby
 yices-smt2	2.8.0	all	yices-smt2 --version	brew install yices2
 bitwuzla	0.11.1	all	bitwuzla --version	brew install bitwuzla
 surfer	0.7.0	all	surfer --version	brew install surfer
-verible-verilog-lint	0.0-4163	all	verible-verilog-lint --version	download the macOS archive from https://github.com/chipsalliance/verible/releases
+verible-verilog-lint	0.0-4163	all	verible-verilog-lint --version	download the archive for this system from https://github.com/chipsalliance/verible/releases
 uv	0.14.0	all	uv --version	brew install uv
 nextpnr-ice40	-	II,III,X	-	brew install nextpnr-ice40
 icepack	-	II,III,X	-	brew install icestorm
