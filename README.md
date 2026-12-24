@@ -18,7 +18,7 @@ flowchart LR
 
 ## Checking the tools
 
-Most of the tools come from Homebrew, while GHDL, Verible and MCY come from their own projects. The script below lists every tool that is missing or too old in one run, with the command or page that installs it.
+Most of the tools come from Homebrew, while GHDL, Verible and MCY come from their own projects. On Ubuntu 24.04, GHDL's own build also needs the `libgnat-13` package. The script below lists every tool that is missing or too old in one run, with the command or page that installs it.
 
 ```bash
 tools/check-env.sh

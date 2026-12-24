@@ -41,6 +41,10 @@ jobs:
 
       - name: Install GHDL from its own release
         run: |
+          # GHDL is written in Ada, and its Linux build needs Ada's runtime library.
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update -q && sudo apt-get install -yq libgnat-13
+          fi
           curl -fsSL --retry 3 -o ghdl.tar.gz \
             "https://github.com/ghdl/ghdl/releases/download/v6.1.0/${{ matrix.ghdl }}.tar.gz"
           echo "${{ matrix.sha256 }}  ghdl.tar.gz" | shasum -a 256 -c -
@@ -48,6 +52,7 @@ jobs:
           tar -xzf ghdl.tar.gz -C "$RUNNER_TEMP/ghdl" --strip-components 1
           rm ghdl.tar.gz
           echo "$RUNNER_TEMP/ghdl/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/ghdl/bin/ghdl" --version
 
       - name: Test the runner
         run: uv run pytest
