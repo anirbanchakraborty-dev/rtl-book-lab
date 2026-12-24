@@ -1,0 +1,24 @@
+{
+  "files": {
+    "hdl/bugs/alu/alu8_decode.sv": "5cb121aba9d5498fd178ab204dd63cf56aafa1cdcf75c5d1c3ab9d6a0286c879",
+    "hdl/bugs/alu/alu8_decode.vhd": "354a3d173d54f9b7d6481d85fbf5af32690fd6d6e5b121f14e7d4952b3613920",
+    "hdl/bugs/alu/alu8_negate.sv": "f18acfd47e234064289429de5513a5c5eff4bfe98e17401a01e4d77f5d010a3a",
+    "hdl/bugs/alu/alu8_negate.vhd": "2a4d3b1d8f0eb2363a778324a2df91a22b90f86d1e51356f05775a0aafd32f73",
+    "hdl/bugs/alu/alu8_separate.sv": "2b7c0e1fd2bca26ecf14cbe1732269987963020b34263b1216b753d8e33ae596",
+    "hdl/bugs/alu/alu8_separate.vhd": "ef920c5963a03ce2ae1ed629f75bf02e2363d3d29a0f0fb4592f2a3d7feafcb3",
+    "hdl/sv/alu/alu8.sv": "298f72c357b0fb0e0a70d86c0a69a15f1af3af8d2d14234039b9e1dcbf7c4cfd",
+    "hdl/sv/alu/alu8_separate.sv": "9dfbaa8ce0aa169153afc64e65032901a171bc20dcc3e8259a8517ce5c49857b",
+    "hdl/vhdl/alu/alu8.vhd": "08fae751af02cdd01166a26975416f35747ac92e0a85526ceebb70f901fdf44b",
+    "hdl/vhdl/alu/alu8_separate.vhd": "f7c70102f2f7cd5b43064b6f2b3d472928a359f95faeaaf617024dd444b61f70",
+    "labs/alu/lab.toml": "cc569889bc5302bbd690c32bb1b000f1ee171509253f8361529c366b4e2db3a2",
+    "tb/alu/test_alu8.py": "54703c5a4d9c637d7792d22d1aa49d7e5d6a7231a77e2157c6d2a6992f50f508"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-23"
+}

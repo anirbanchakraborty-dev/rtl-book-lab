@@ -1,0 +1,23 @@
+[[design]]
+top = "alu8_separate"
+sv = ["hdl/sv/alu/alu8_separate.sv"]
+vhdl = ["hdl/vhdl/alu/alu8_separate.vhd"]
+test = "tb/alu/test_alu8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/alu/alu8_separate.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/alu/alu8_separate.vhd"] },
+]
+
+[[design]]
+top = "alu8"
+sv = ["hdl/sv/alu/alu8.sv"]
+vhdl = ["hdl/vhdl/alu/alu8.vhd"]
+test = "tb/alu/test_alu8.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/alu/alu8_decode.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/alu/alu8_decode.vhd"] },
+  { language = "sv", files = ["hdl/bugs/alu/alu8_negate.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/alu/alu8_negate.vhd"] },
+]
