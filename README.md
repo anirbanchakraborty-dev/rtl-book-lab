@@ -74,7 +74,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `bugs` | versions with a planted bug, each with its language and files, and with the setting that shows the bug where that is not the first one |
 | `synthesis` | `false` for code that only a simulator can run |
 | `gates` | whether to run the test again on the gates that Yosys makes. A bug marked `found = "gates"` has to pass as source and fail there |
-| `equivalence` | whether to prove that the two languages agree |
+| `equivalence` | whether to prove that the two languages agree. Registers are paired by name, so a generate block carries the same label in both languages |
 | `proof` | SymbiYosys files to run |
 | `block_rams` | how many block RAMs the memories must take on an iCE40 |
 | `clock` | the clock goal in MHz, which nextpnr must meet on an iCE40 HX8K |

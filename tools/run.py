@@ -348,6 +348,26 @@ def gates(run, design):
         yield f"{design.label} {entry['language']} {Path(entry['files'][0]).name}", bug_job
 
 
+def same_names(run, design, side):
+    """Yosys commands that spell the registers inside generated copies one way.
+
+    A register `r` of the part `u` in the generate block `g[0]` is `g[0].u.r` when
+    SystemVerilog names it and `g[0]_u.r` when GHDL does. equiv_make pairs by name.
+    """
+    listing = side / "names.txt"
+    script = f"read_rtlil {side / 'design.il'}; tee -q -o {listing} select -list {design.top}/w:*.*"
+    passed, output = run.tool(["yosys", "-p", script], side)
+    if not passed:
+        raise RuntimeError(output)
+    commands = [f"cd {design.top}"]
+    for line in listing.read_text().split():
+        name = line.partition("/")[2]
+        path, _, register = name.rpartition(".")
+        if "$" not in name and "." in path:
+            commands.append(f"rename {name} {path.replace('.', '_')}.{register}")
+    return "; ".join([*commands, "cd"])
+
+
 def equiv(run, design):
     if not design.equivalence:
         return
@@ -360,7 +380,8 @@ def equiv(run, design):
             passed, output = netlist(run, design, language, side)
             if not passed:
                 return False, output
-            read.append(f"read_rtlil {side / 'design.il'}; rename {design.top} {name}")
+            names = same_names(run, design, side)
+            read.append(f"read_rtlil {side / 'design.il'}; {names}; rename {design.top} {name}")
         # equiv_* does not look at clocks, so clk2fflogic first turns each one
         # into ordinary logic that the comparison can see. opt_clean must not run
         # after equiv_make: it drops the match between two registers inside the design.

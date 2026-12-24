@@ -107,6 +107,12 @@ def test_a_register_inside_the_design_on_another_edge_is_caught():
     fails_with("chain_edge", "unproven $equiv")
 
 
+def test_registers_inside_generated_copies_are_paired():
+    r = run("copies")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "equiv  holds sv = vhdl" in r.stdout
+
+
 def test_verilator_starts_registers_at_a_random_value():
     r = run("unset")
     assert r.returncode == 0, r.stdout + r.stderr

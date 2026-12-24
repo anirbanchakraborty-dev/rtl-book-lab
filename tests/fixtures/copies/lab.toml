@@ -1,0 +1,5 @@
+[[design]]
+top = "holds"
+sv = ["tests/fixtures/copies/hold.sv", "tests/fixtures/copies/holds.sv"]
+vhdl = ["tests/fixtures/copies/holds.vhd"]
+equivalence = true
