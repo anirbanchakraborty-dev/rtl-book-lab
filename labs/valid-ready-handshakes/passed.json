@@ -1,0 +1,30 @@
+{
+  "files": {
+    "hdl/bugs/valid-ready-handshakes/chain.sv": "cff6ac4be896b25f21f2b075336726bb7dbda2ea3aebbe0efbbed9a17887432f",
+    "hdl/bugs/valid-ready-handshakes/chain.vhd": "0caa00e0a98ae2bdee5c37f506436cb02712b73ee0e68952267a0bda1f6d1c4c",
+    "hdl/bugs/valid-ready-handshakes/half_buffer.sv": "2497be26c8fb74065f2340a9b9ad481d9dd6df9eca2ae3adbbee44631396e1a2",
+    "hdl/bugs/valid-ready-handshakes/half_buffer.vhd": "a2ff10d111c256ed6d9e329ca3c99f7c0c56f12c145fb3ca90cf5f4bf68b27de",
+    "hdl/bugs/valid-ready-handshakes/skid_buffer.sv": "f90325c4a9d65f3531f4d366a664863f74c2b4132af55d11208f1bf4d2acf3e1",
+    "hdl/bugs/valid-ready-handshakes/skid_buffer.vhd": "c77b5f86f7ec67f3eecd72104adf73bd8622160f63b602c67f49b5ed440bc789",
+    "hdl/bugs/valid-ready-handshakes/stream_register.sv": "6b69ba0bb98f19b5c109f2fafc02cd97536e8ae53078e04794fded394f9a16b2",
+    "hdl/bugs/valid-ready-handshakes/stream_register.vhd": "c429f9171aecdfdbdb74c3fefb7431bc90ad55b04140929cfab07da59dd746a6",
+    "hdl/sv/valid-ready-handshakes/chain.sv": "b86fb490710e0dfe160afc7b8a977456f32e0fb250302387434c1f3d136a220c",
+    "hdl/sv/valid-ready-handshakes/half_buffer.sv": "74e491794d45d1f40ca4cab8b2a38ccc32b2195f99589a4a1d43224257cd7002",
+    "hdl/sv/valid-ready-handshakes/skid_buffer.sv": "f8aa551d090297b5b112d5ddcc9cb49b40ff87182bf9c7b7a075a949e21b9734",
+    "hdl/sv/valid-ready-handshakes/stream_register.sv": "60831ca2f9b137d292ff5112e3762b434d1395ed146ecd49ecc36d23f2ff9e48",
+    "hdl/vhdl/valid-ready-handshakes/chain.vhd": "18432e46091264a60f35fed5377ec4620d536ebf561aeed3bb9c7b851b7d570a",
+    "hdl/vhdl/valid-ready-handshakes/half_buffer.vhd": "6a6322a3712ac20b2349160b5fb49be846c7897a74ae181e41d1a26c71f10c85",
+    "hdl/vhdl/valid-ready-handshakes/skid_buffer.vhd": "36c2ce260a9183abab339ddcbf2b714deda275cf64850c12bd8ba3ee3bb56197",
+    "hdl/vhdl/valid-ready-handshakes/stream_register.vhd": "7ca22c5cb0d39d5d97446681f0e61802962566f7b537ae28e451442b79247676",
+    "labs/valid-ready-handshakes/lab.toml": "41eb87e1f3ac15ce2e45b26793149a3cbcf4bcce1c19929bc00e5699f55afa4a",
+    "tb/valid-ready-handshakes/test_stream.py": "dae3f0b7b3fbd42c175758f5d8dc09ec42d08905abef68b5b660b758be9ec11b"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

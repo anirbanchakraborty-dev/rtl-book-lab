@@ -1,0 +1,47 @@
+[[design]]
+top = "half_buffer"
+sv = ["hdl/sv/valid-ready-handshakes/half_buffer.sv"]
+vhdl = ["hdl/vhdl/valid-ready-handshakes/half_buffer.vhd"]
+test = "tb/valid-ready-handshakes/test_stream.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/valid-ready-handshakes/half_buffer.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/valid-ready-handshakes/half_buffer.vhd"] },
+]
+
+[[design]]
+top = "stream_register"
+sv = ["hdl/sv/valid-ready-handshakes/stream_register.sv"]
+vhdl = ["hdl/vhdl/valid-ready-handshakes/stream_register.vhd"]
+test = "tb/valid-ready-handshakes/test_stream.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/valid-ready-handshakes/stream_register.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/valid-ready-handshakes/stream_register.vhd"] },
+]
+
+[[design]]
+top = "skid_buffer"
+sv = ["hdl/sv/valid-ready-handshakes/skid_buffer.sv"]
+vhdl = ["hdl/vhdl/valid-ready-handshakes/skid_buffer.vhd"]
+test = "tb/valid-ready-handshakes/test_stream.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/valid-ready-handshakes/skid_buffer.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/valid-ready-handshakes/skid_buffer.vhd"] },
+]
+
+[[design]]
+top = "chain"
+sv = ["hdl/sv/valid-ready-handshakes/stream_register.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv", "hdl/sv/valid-ready-handshakes/chain.sv"]
+vhdl = ["hdl/vhdl/valid-ready-handshakes/stream_register.vhd", "hdl/vhdl/valid-ready-handshakes/skid_buffer.vhd", "hdl/vhdl/valid-ready-handshakes/chain.vhd"]
+test = "tb/valid-ready-handshakes/test_stream.py"
+parameters = [{ STAGES = 4, SKID = 0 }, { STAGES = 4, SKID = 1 }]
+waivers = [
+  { check = "UNOPTFLAT", reason = "each ready comes from the stage after it, so there is no loop" },
+]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/valid-ready-handshakes/stream_register.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv", "hdl/bugs/valid-ready-handshakes/chain.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/valid-ready-handshakes/stream_register.vhd", "hdl/vhdl/valid-ready-handshakes/skid_buffer.vhd", "hdl/bugs/valid-ready-handshakes/chain.vhd"] },
+]
