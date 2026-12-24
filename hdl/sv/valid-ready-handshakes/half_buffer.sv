@@ -11,7 +11,7 @@ module half_buffer #(
     output logic [WIDTH-1:0] out_data
 );
 
-  // region: body
+  // listing:body
   assign in_ready = !out_valid;
 
   always_ff @(posedge clk) begin
@@ -20,6 +20,6 @@ module half_buffer #(
     else out_valid <= in_valid;
     if (in_ready) out_data <= in_data;
   end
-  // endregion: body
+  // end:body
 
 endmodule

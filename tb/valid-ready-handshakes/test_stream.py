@@ -24,7 +24,7 @@ async def reset(dut):
     dut.rst.value = 0
 
 
-# region: stream
+# listing:stream
 async def stream(dut, words, offer, take):
     """Send the words through and return what came out and the clocks it took."""
     sent, received, clocks = 0, [], 0
@@ -51,10 +51,10 @@ async def stream(dut, words, offer, take):
             offering = False
         await FallingEdge(dut.clk)
     return received, clocks
-# endregion: stream
+# end:stream
 
 
-# region: tests
+# listing:tests
 @cocotb.test()
 async def a_busy_stream_keeps_its_rate(dut):
     """Both sides are willing at every clock."""
@@ -117,4 +117,4 @@ async def a_reset_drops_the_waiting_words(dut):
     words = numbers(20)
     received, _ = await stream(dut, words, lambda: True, lambda valid: True)
     assert received == words
-# endregion: tests
+# end:tests

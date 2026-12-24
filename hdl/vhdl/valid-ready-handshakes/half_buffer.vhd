@@ -20,7 +20,7 @@ end entity;
 architecture rtl of half_buffer is
 begin
 
-  -- region: body
+  -- listing:body
   in_ready <= not out_valid;
 
   process (clk)
@@ -38,6 +38,6 @@ begin
       end if;
     end if;
   end process;
-  -- endregion: body
+  -- end:body
 
 end architecture;

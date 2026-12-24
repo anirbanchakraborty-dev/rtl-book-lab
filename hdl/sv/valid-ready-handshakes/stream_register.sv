@@ -11,7 +11,7 @@ module stream_register #(
     output logic [WIDTH-1:0] out_data
 );
 
-  // region: body
+  // listing:body
   assign in_ready = !out_valid || out_ready;
 
   always_ff @(posedge clk) begin
@@ -19,6 +19,6 @@ module stream_register #(
     else if (in_ready) out_valid <= in_valid;
     if (in_ready) out_data <= in_data;
   end
-  // endregion: body
+  // end:body
 
 endmodule

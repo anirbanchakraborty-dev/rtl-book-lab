@@ -26,7 +26,7 @@ architecture rtl of chain is
   signal data  : words_t;
 begin
 
-  -- region: body
+  -- listing:body
   valid(0)      <= in_valid;
   in_ready      <= ready(0);
   data(0)       <= in_data;
@@ -67,6 +67,6 @@ begin
         );
     end generate;
   end generate;
-  -- endregion: body
+  -- end:body
 
 end architecture;

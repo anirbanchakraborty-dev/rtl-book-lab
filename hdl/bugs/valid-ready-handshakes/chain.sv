@@ -13,7 +13,7 @@ module chain #(
     output logic [WIDTH-1:0] out_data
 );
 
-  // region: body
+  // listing:body
   logic [STAGES:0]            valid;
   logic [STAGES:0]            ready;
   logic [STAGES:0][WIDTH-1:0] data;
@@ -54,6 +54,6 @@ module chain #(
       );
     end
   end
-  // endregion: body
+  // end:body
 
 endmodule

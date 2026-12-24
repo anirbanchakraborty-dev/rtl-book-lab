@@ -20,7 +20,7 @@ end entity;
 architecture rtl of stream_register is
 begin
 
-  -- region: body
+  -- listing:body
   in_ready <= not out_valid or out_ready;
 
   process (clk)
@@ -36,6 +36,6 @@ begin
       end if;
     end if;
   end process;
-  -- endregion: body
+  -- end:body
 
 end architecture;

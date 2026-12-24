@@ -11,7 +11,7 @@ module skid_buffer #(
     output logic [WIDTH-1:0] out_data
 );
 
-  // region: body
+  // listing:body
   logic             spare_full;
   logic [WIDTH-1:0] spare;
   logic             move;
@@ -32,6 +32,6 @@ module skid_buffer #(
     if (move) out_data <= spare_full ? spare : in_data;
     if (in_ready) spare <= in_data;
   end
-  // endregion: body
+  // end:body
 
 endmodule

@@ -23,7 +23,7 @@ architecture rtl of skid_buffer is
   signal move       : std_logic;
 begin
 
-  -- region: body
+  -- listing:body
   in_ready <= not spare_full;
   move     <= not out_valid or out_ready;
 
@@ -51,6 +51,6 @@ begin
       end if;
     end if;
   end process;
-  -- endregion: body
+  -- end:body
 
 end architecture;
