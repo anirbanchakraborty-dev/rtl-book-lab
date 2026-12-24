@@ -1,5 +1,4 @@
-// Every word that goes in comes out once and unchanged, whatever the two
-// clocks do.
+// No word is lost, repeated or changed, whatever the two clocks do.
 module words (
     input logic       in_clk,
     input logic       in_rst,

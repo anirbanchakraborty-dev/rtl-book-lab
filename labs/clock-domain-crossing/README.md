@@ -13,7 +13,7 @@ The synchronizer is built with two registers and with three, and `word_crossing`
 
 Three designs have a planted fault, the same in both languages. The faulty `synchronizer` gives out its first register. The faulty `pulse_crossing` sends the pulse itself, so a slow clock misses it. The faulty `word_crossing` stores a new word in every clock, even while the last one is on its way. `bitwise_crossing` has no planted fault, because the design itself is the bad example.
 
-`formal/clock-domain-crossing/words.sby` proves for words of 2 bits that every word arrives once and unchanged, for any two clocks. It assumes that both resets are held until both clocks have ticked, and that neither comes back later. `bug_is_found.sby` tries the same proof with the faulty design and has to find a case that breaks it.
+`formal/clock-domain-crossing/words.sby` proves for words of 2 bits that no word is lost, repeated or changed, for any two clocks. It doesn't prove that a word arrives in the end, since a clock may stop, and the tests check that part. It assumes that both resets are held until both clocks have ticked, and that neither comes back later. `bug_is_found.sby` tries the same proof with the faulty design and has to find a case that breaks it.
 
 ```bash
 WAVES=1 uv run tools/run.py clock-domain-crossing --stage sim

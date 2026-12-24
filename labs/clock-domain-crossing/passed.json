@@ -1,8 +1,8 @@
 {
   "files": {
     "formal/clock-domain-crossing/bug_is_found.sby": "6be2ed7d0b2ef3aff1b05329ade49a32b92ca086ae6c5c156a348f6fb553dc96",
-    "formal/clock-domain-crossing/words.sby": "07ff9fc87377e18afca9a6c738c450b53cbc3314b9d2e0a9ff890e6e567e1cc9",
-    "formal/clock-domain-crossing/words.sv": "c910630c0b96124b35921c85ab7d263f89bced6ae82ab6f64cea2329d5809dcf",
+    "formal/clock-domain-crossing/words.sby": "f572f89943973ac696e46a8dff3460cfcb923af8f974c88c49091bbc1f326508",
+    "formal/clock-domain-crossing/words.sv": "4ab04c1195e66ff663c0e4d97b32329c6835f258193ce509d7ee3958c163bb5f",
     "hdl/bugs/clock-domain-crossing/pulse_crossing.sv": "6066d4e4e3216a8b0857fa79e3324660f492007a57a5743cfc2b23c0022ce49a",
     "hdl/bugs/clock-domain-crossing/pulse_crossing.vhd": "fa53c5b45620b810522c86d0d78eeb8d6630a20ad5b6dd52d0028bf1174ab507",
     "hdl/bugs/clock-domain-crossing/synchronizer.sv": "a1e2cae9247f63d4d890b5c03d5acf4a38b21a6bba847ad3b0dfd6c11f229835",

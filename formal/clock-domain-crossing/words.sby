@@ -1,4 +1,4 @@
-# Every word arrives once and unchanged, for any two clocks.
+# No word is lost, repeated or changed, for any two clocks.
 [options]
 mode prove
 multiclock on
