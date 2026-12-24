@@ -1,0 +1,41 @@
+[[design]]
+top = "max4_chain"
+sv = ["hdl/sv/timing-critical-path/max4_chain.sv"]
+vhdl = ["hdl/vhdl/timing-critical-path/max4_chain.vhd"]
+test = "tb/timing-critical-path/test_max4.py"
+equivalence = true
+clock = 75
+bugs = [
+  { language = "sv", files = ["hdl/bugs/timing-critical-path/max4_chain.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/timing-critical-path/max4_chain.vhd"] },
+]
+
+[[design]]
+top = "max4_tree"
+sv = ["hdl/sv/timing-critical-path/max4_tree.sv"]
+vhdl = ["hdl/vhdl/timing-critical-path/max4_tree.vhd"]
+test = "tb/timing-critical-path/test_max4.py"
+equivalence = true
+clock = 100
+bugs = [
+  { language = "sv", files = ["hdl/bugs/timing-critical-path/max4_tree.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/timing-critical-path/max4_tree.vhd"] },
+]
+
+[[design]]
+top = "max4_pipe"
+sv = ["hdl/sv/timing-critical-path/max4_pipe.sv"]
+vhdl = ["hdl/vhdl/timing-critical-path/max4_pipe.vhd"]
+test = "tb/timing-critical-path/test_max4.py"
+equivalence = true
+clock = 150
+bugs = [
+  { language = "sv", files = ["hdl/bugs/timing-critical-path/max4_pipe.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/timing-critical-path/max4_pipe.vhd"] },
+]
+
+[[design]]
+top = "gcd"
+sv = ["hdl/sv/controller-and-datapath/gcd_datapath.sv", "hdl/sv/controller-and-datapath/gcd_control.sv", "hdl/sv/controller-and-datapath/gcd.sv"]
+vhdl = ["hdl/vhdl/controller-and-datapath/gcd_datapath.vhd", "hdl/vhdl/controller-and-datapath/gcd_control.vhd", "hdl/vhdl/controller-and-datapath/gcd.vhd"]
+clock = 100

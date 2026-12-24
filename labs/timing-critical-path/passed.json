@@ -1,0 +1,32 @@
+{
+  "files": {
+    "hdl/bugs/timing-critical-path/max4_chain.sv": "e9c7f0da04097e4de7ab002dcea0e6a95321eba2d85671b1a54ea0082d62e7d8",
+    "hdl/bugs/timing-critical-path/max4_chain.vhd": "e28025c0b51675140dd850a294c988c0212c0e88aeeabd8454262a4b2b4ca132",
+    "hdl/bugs/timing-critical-path/max4_pipe.sv": "ca977d8d5c72a3b24499c0f56a547ce891e8806a10b00d2d928410c7a56f7ddc",
+    "hdl/bugs/timing-critical-path/max4_pipe.vhd": "76f6a14c849d341cbc6ec126e841ab72e556ab8ae6eab89b6a755ab3d311eb18",
+    "hdl/bugs/timing-critical-path/max4_tree.sv": "b75210372f77aef7b356a45099b60271f8515dd8bc3517a72dbb27442c71e4c1",
+    "hdl/bugs/timing-critical-path/max4_tree.vhd": "d6d5fb173fe2e89d4958f2a55ea0fb2f7ec10e61e274de498ec4a98490c9d2eb",
+    "hdl/sv/controller-and-datapath/gcd.sv": "b0a7865686d0ada1cb165a16576e53d6d622b5d354ad38f5721ac7a88ddf06e8",
+    "hdl/sv/controller-and-datapath/gcd_control.sv": "577e7a3878f2257cf09e1f513262981cf141a854377e82e3d65bc840955e0b75",
+    "hdl/sv/controller-and-datapath/gcd_datapath.sv": "ec773a5e682cd4143fa21424fa9dc74a979979795b3998f9c3d08febd4b8a1f2",
+    "hdl/sv/timing-critical-path/max4_chain.sv": "c608a8b37c64c1d1820920c8ff16522ff1f5af790ebdacec5017d1eb1e19e127",
+    "hdl/sv/timing-critical-path/max4_pipe.sv": "7f2751cbee7e5967aca017104a67f1809be75dd4c2bcb16a00b3ef00a474bd7e",
+    "hdl/sv/timing-critical-path/max4_tree.sv": "5048cd5b953083103cbff36a03a9e6308172660c61076b608698ff0e245d2c10",
+    "hdl/vhdl/controller-and-datapath/gcd.vhd": "305262b440dded117891c06c8c5958ea2bb4f3725091696b62da6c8ce05b2413",
+    "hdl/vhdl/controller-and-datapath/gcd_control.vhd": "9d83d034742c7b72f47b285c02c447851285af60933216afaf754a3cd02e972a",
+    "hdl/vhdl/controller-and-datapath/gcd_datapath.vhd": "56c934a435a4c2a0f5fc0ab1426550cd4eb5753a2b81ce735dc8c2ee10c6da85",
+    "hdl/vhdl/timing-critical-path/max4_chain.vhd": "f46265aead3f9c93df6c1d893348c3c9a1f8a2107b9df6b6c4e2925d62434793",
+    "hdl/vhdl/timing-critical-path/max4_pipe.vhd": "0e0447947af64d0ebd718ff31f65928feb6995a3557f65b863e015af8afbc482",
+    "hdl/vhdl/timing-critical-path/max4_tree.vhd": "0c305853c33b6ad9c3c8be48e482591f7fdaa450081da002276346272d366028",
+    "labs/timing-critical-path/lab.toml": "328d71bac6945e888b72b7a1a5069a1dc538f77123833cfe6257e0af328672ae",
+    "tb/timing-critical-path/test_max4.py": "3e7bdaeeb9719a4b061d6fc1a9fc433df315d57de5e6c1302d4466a6af4da6cf"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
