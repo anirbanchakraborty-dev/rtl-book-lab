@@ -1,0 +1,42 @@
+title = "Four States, Nine Values"
+
+[[design]]
+top = "two_answers"
+sv = ["hdl/sv/four-states-nine-values/two_answers.sv"]
+vhdl = ["hdl/vhdl/four-states-nine-values/two_answers.vhd"]
+test = "tb/four-states-nine-values/test_two_answers.py"
+synthesis = false
+
+[[design]]
+top = "shared_bus"
+sv = ["hdl/sv/four-states-nine-values/bus_device.sv", "hdl/sv/four-states-nine-values/shared_bus.sv"]
+vhdl = ["hdl/vhdl/four-states-nine-values/bus_device.vhd", "hdl/vhdl/four-states-nine-values/shared_bus.vhd"]
+test = "tb/four-states-nine-values/test_shared_bus.py"
+simulators = ["icarus", "nvc", "ghdl"]
+synthesis = false
+bugs = [
+  { language = "sv", files = ["hdl/sv/four-states-nine-values/bus_device.sv", "hdl/bugs/four-states-nine-values/shared_bus_twins.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/four-states-nine-values/bus_device.vhd", "hdl/bugs/four-states-nine-values/shared_bus_twins.vhd"] },
+  { language = "sv", files = ["hdl/bugs/four-states-nine-values/bus_device_never_lets_go.sv", "hdl/sv/four-states-nine-values/shared_bus.sv"] },
+]
+
+[[design]]
+top = "wait_line"
+sv = ["hdl/sv/four-states-nine-values/wait_line.sv"]
+vhdl = ["hdl/vhdl/four-states-nine-values/wait_line.vhd"]
+test = "tb/four-states-nine-values/test_wait_line.py"
+synthesis = false
+bugs = [
+  { language = "vhdl", files = ["hdl/bugs/four-states-nine-values/wait_line_compares.vhd"] },
+]
+
+[[design]]
+top = "selected_bus"
+sv = ["hdl/sv/four-states-nine-values/gated_device.sv", "hdl/sv/four-states-nine-values/selected_bus.sv"]
+vhdl = ["hdl/vhdl/four-states-nine-values/gated_device.vhd", "hdl/vhdl/four-states-nine-values/selected_bus.vhd"]
+test = "tb/four-states-nine-values/test_selected_bus.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/four-states-nine-values/gated_device.sv", "hdl/bugs/four-states-nine-values/selected_bus_twins.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/four-states-nine-values/gated_device.vhd", "hdl/bugs/four-states-nine-values/selected_bus_twins.vhd"] },
+]

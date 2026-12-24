@@ -1,0 +1,35 @@
+{
+  "files": {
+    "hdl/bugs/four-states-nine-values/bus_device_never_lets_go.sv": "e25637a7ec2ef4a76b5eb3c5c1284c7db985a706e3f0d8243a42791263c2f236",
+    "hdl/bugs/four-states-nine-values/selected_bus_twins.sv": "525c3348b74749531eeac0a6c0dcbc764309635885279c75f877bcb59529a313",
+    "hdl/bugs/four-states-nine-values/selected_bus_twins.vhd": "88b27b64909b27273ed3b1aa09370ca0d83957e0997d875aa5e3a71b33daa2f4",
+    "hdl/bugs/four-states-nine-values/shared_bus_twins.sv": "626ebc42935f36a69d5b610bd70a2a78cdb6689b1d219d49cc133ae41f78796c",
+    "hdl/bugs/four-states-nine-values/shared_bus_twins.vhd": "7a8585f61c7a53fac24fc1c4732d646674b23a3a2d4042bc98b2c80f4ea496c2",
+    "hdl/bugs/four-states-nine-values/wait_line_compares.vhd": "5f38b9b2e8c1df9f6e4b93ad43674f523ea7493083a82ab52111b9445ba3ee66",
+    "hdl/sv/four-states-nine-values/bus_device.sv": "a5e354557df8c474d57e14563e01a6a762c7bb494b1b80407c77e39900abc87e",
+    "hdl/sv/four-states-nine-values/gated_device.sv": "9dd6167b379a1b99dc0425fffb6181ce1521baa34672817070991f28f16fdc24",
+    "hdl/sv/four-states-nine-values/selected_bus.sv": "b6a8997421dc5fc9f3d6a58a3c80017205596f4621fc3c96238f80ef732c307f",
+    "hdl/sv/four-states-nine-values/shared_bus.sv": "8cb27f5832e49933e15af68f3459cc747c2e7fa833212b688938e0dbdcf54014",
+    "hdl/sv/four-states-nine-values/two_answers.sv": "ecdee1903869ee315d9bcb03fcc81e6071e1503d3e39ac157c243bab18929776",
+    "hdl/sv/four-states-nine-values/wait_line.sv": "93f8729be622070e8b5089dbe5380a015dca2edfa5f1050d9a1b88ce835535ba",
+    "hdl/vhdl/four-states-nine-values/bus_device.vhd": "d6dee691df0f4576ccca453ad1377ac074cd40571e3d2fb870bfbeed17e3d54d",
+    "hdl/vhdl/four-states-nine-values/gated_device.vhd": "a70ed26da3576b6373a0d46220c2aa293b41e4444b7dfd05e39f478cd76bdc04",
+    "hdl/vhdl/four-states-nine-values/selected_bus.vhd": "cdeb88b46a4894fe88a313e50fcd20d4cec0898e887be661be4e0294d6ff9e4a",
+    "hdl/vhdl/four-states-nine-values/shared_bus.vhd": "6365a407ac403bbdf7a82bf097c77e52f30aa4c60a3a97c141ad6562f33e1ed9",
+    "hdl/vhdl/four-states-nine-values/two_answers.vhd": "5c69fa97a76c995862ab4a69939a7665485f96b8a15ca079dc0de2e339c05a66",
+    "hdl/vhdl/four-states-nine-values/wait_line.vhd": "9bf2ffef9150a3c6b730248cf83e60d3e4303b626aa702a278069068a2fe2b26",
+    "labs/four-states-nine-values/lab.toml": "318fb1294b900cd225b4d2e2214234ff8af5971ceab39fbf9c07778543c0580b",
+    "tb/four-states-nine-values/test_selected_bus.py": "d1f398ef1cf8c4e8a77837b46e42137f07b02446dc5ccf9de7e9726a4ae1f271",
+    "tb/four-states-nine-values/test_shared_bus.py": "17831c5b38f86c0ac7753ae290326905d4af5480df7362fdebf7d2ff046b5167",
+    "tb/four-states-nine-values/test_two_answers.py": "24160a0367d6fcdcf24ac8ba6a315cbe23d1c830785629fbd1babbfad92f02fa",
+    "tb/four-states-nine-values/test_wait_line.py": "2cf7dab85daefcb5e037d21bcf0e90db84b653d8eab708ab6b11a8ae839dd190"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
