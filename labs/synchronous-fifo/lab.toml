@@ -1,0 +1,39 @@
+[[design]]
+top = "fifo_count"
+sv = ["hdl/sv/synchronous-fifo/fifo_count.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_count.vhd"]
+test = "tb/synchronous-fifo/test_fifo.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/synchronous-fifo/fifo_count.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/synchronous-fifo/fifo_count.vhd"] },
+]
+
+[[design]]
+top = "fifo"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd"]
+test = "tb/synchronous-fifo/test_fifo.py"
+proof = [
+  "formal/synchronous-fifo/same_fifo.sby",
+  "formal/synchronous-fifo/bug_is_found.sby",
+]
+parameters = [{ ADDR_BITS = 3, WIDTH = 8 }, { ADDR_BITS = 1, WIDTH = 4 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/synchronous-fifo/fifo.vhd"] },
+]
+
+[[design]]
+top = "fifo_ram"
+sv = ["hdl/sv/synchronous-fifo/fifo_ram.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd"]
+test = "tb/synchronous-fifo/test_fifo.py"
+parameters = [{ ADDR_BITS = 8, WIDTH = 8 }]
+equivalence = true
+block_rams = 1
+bugs = [
+  { language = "sv", files = ["hdl/bugs/synchronous-fifo/fifo_ram.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/synchronous-fifo/fifo_ram.vhd"] },
+]

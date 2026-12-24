@@ -1,0 +1,30 @@
+{
+  "files": {
+    "formal/synchronous-fifo/bug_is_found.sby": "0aefdad1dad9de8869d270975a69458b3e46331277cafa5af4942c2044818727",
+    "formal/synchronous-fifo/same_fifo.sby": "85647976a4bc58b3669211a1dbe406c4f4739ce86ad697eaee9a0c1414280c55",
+    "formal/synchronous-fifo/same_fifo.sv": "0e73d1c56b18bf5761dee8bfbb19205379dbd00ab2bad3b1a768f47c730d2885",
+    "hdl/bugs/synchronous-fifo/fifo.sv": "b11bab59da32d93a521b37db7a647d951411e30ea34cb84b9daedaefa0c4ba34",
+    "hdl/bugs/synchronous-fifo/fifo.vhd": "08448acdf3272f16b62dd1cb4c5b38e6dacc09beda4cc1bc3f61522bafbe8a43",
+    "hdl/bugs/synchronous-fifo/fifo_count.sv": "1c632ca292ab065ed59255df3cbe6c3f89c58e1b9aeb0335ef735dda9b22b083",
+    "hdl/bugs/synchronous-fifo/fifo_count.vhd": "2396de582ced5f49b2231c9d0eea261adb65f0aa2227f77a0d758d28b136f532",
+    "hdl/bugs/synchronous-fifo/fifo_ram.sv": "3c70ebeac3ef64b21d8ddd2d130af14bc908ff8673be19f89ee05f7ebfb4534b",
+    "hdl/bugs/synchronous-fifo/fifo_ram.vhd": "6fb3814333bc30373cc56e9eed109188dfc6cc56bcd47bcc53280b0584e87513",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/sv/synchronous-fifo/fifo_count.sv": "65915ce1f8a4b081b9d4729a7d915858dcc32c3f800c6499d86cc90fdb0be974",
+    "hdl/sv/synchronous-fifo/fifo_ram.sv": "67e6e7d804d1d33ef845812f4d51cee185bfc23b90a8c283a779d1e3056fa4af",
+    "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
+    "hdl/vhdl/synchronous-fifo/fifo_count.vhd": "89eaecf8f633abbe2d1b0aec14114976b51bca1481c7045c8aeae6aa34aa213b",
+    "hdl/vhdl/synchronous-fifo/fifo_ram.vhd": "2a5910092f3a7caa48d283726054b1d9457a4da61582b7d7a2229a2744f0d2a0",
+    "labs/synchronous-fifo/lab.toml": "ae7f57e2bbcad5f1e11d80c7e8363538492587f355f4b70d80c144b5d8072fc3",
+    "tb/synchronous-fifo/test_fifo.py": "d545e34426bf71e4e45ded7296ebc2f91aa64a306c2238d30a1a3d1556a0bf0a"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

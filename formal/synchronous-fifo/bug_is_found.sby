@@ -1,0 +1,18 @@
+[options]
+mode bmc
+depth 20
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal fifo_count.sv
+read -formal fifo.sv
+read -formal same_fifo.sv
+prep -top same_fifo
+
+[files]
+../../hdl/bugs/synchronous-fifo/fifo_count.sv
+../../hdl/sv/synchronous-fifo/fifo.sv
+same_fifo.sv

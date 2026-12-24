@@ -1,0 +1,16 @@
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal fifo_count.sv
+read -formal fifo.sv
+read -formal same_fifo.sv
+prep -top same_fifo
+
+[files]
+../../hdl/sv/synchronous-fifo/fifo_count.sv
+../../hdl/sv/synchronous-fifo/fifo.sv
+same_fifo.sv
