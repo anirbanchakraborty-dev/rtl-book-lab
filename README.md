@@ -47,6 +47,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `test` | the cocotb test file |
 | `simulators` | any of `verilator`, `icarus`, `nvc`, `ghdl` (all four by default) |
 | `bugs` | versions with a planted bug, each with its language and files |
+| `synthesis` | `false` for code that only a simulator can run |
 | `equivalence` | whether to prove that the two languages agree |
 | `proof` | SymbiYosys files to run |
 | `waivers` | Verilator warnings to silence, each with its reason |

@@ -24,6 +24,7 @@ class Design:
     test: str = ""
     bugs: list[dict] = field(default_factory=list)
     simulators: list[str] = field(default_factory=lambda: list(LANGUAGE))
+    synthesis: bool = True
     equivalence: bool = False
     proof: list[str] = field(default_factory=list)
     waivers: list[dict] = field(default_factory=list)

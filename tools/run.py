@@ -88,7 +88,7 @@ def tail(output, lines=12):
 
 
 def lint(run, design):
-    if design.sv:
+    if design.sv and "verilator" in design.simulators:
 
         def verilator():
             waived = [f"-Wno-{w['check']}" for w in design.waivers]
@@ -207,7 +207,7 @@ def netlist(run, design, language, folder):
 
 def synth(run, design):
     for language in ("sv", "vhdl"):
-        if not design.sources(language):
+        if not design.synthesis or not design.sources(language):
             continue
 
         def job(language=language):
@@ -218,7 +218,7 @@ def synth(run, design):
             script = f"read_rtlil {folder / 'design.il'}; synth -top {design.top}; check -assert; stat"
             passed, output = run.tool(["yosys", "-p", script], folder)
             cells = re.findall(r"^\s+(\d+)\s.*\bcells$", output, re.M)
-            return passed, f"{cells[-1]} cells" if passed and cells else output
+            return passed, f"{cells[-1] if cells else 0} cells" if passed else output
 
         yield f"{design.top} {language}", job
 
