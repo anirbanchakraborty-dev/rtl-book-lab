@@ -11,6 +11,7 @@ failure removes it.
 """
 
 import argparse
+import dataclasses
 import datetime
 import hashlib
 import json
@@ -24,7 +25,7 @@ from pathlib import Path
 import lab
 
 ROOT = lab.ROOT
-STAGES = ["lint", "sim", "bug", "synth", "equiv", "proof", "timing"]
+STAGES = ["lint", "sim", "bug", "synth", "gates", "equiv", "proof", "timing"]
 SLOW = {"equiv", "proof", "timing"}
 LIMIT = 900  # seconds before one tool is given up on
 VERSION = {
@@ -158,6 +159,8 @@ def sim(run, design):
 
 def bug(run, design):
     for index, entry in enumerate(design.bugs):
+        if "found" in entry:
+            continue  # the gates stage looks for this one
         for simulator in design.simulators_for(entry["language"]):
 
             def job(entry=entry, simulator=simulator, index=index):
@@ -241,6 +244,69 @@ def synth(run, design):
             return passed, f"{cells[-1] if cells else 0} cells" if passed else output
 
         yield f"{design.label} {language}", job
+
+
+def gate_simulation(run, design, language, folder):
+    """Run the test on the gates made from one language: (did it build, its results, its output)."""
+    passed, output = netlist(run, design, language, folder)
+    if not passed:
+        return False, lab.Results(), output
+    gates = folder / "gates.v"
+    script = f"read_rtlil {folder / 'design.il'}; synth -top {design.top}; write_verilog -noattr {gates}"
+    passed, output = run.tool(["yosys", "-q", "-p", script], folder)
+    if not passed:
+        return False, lab.Results(), output
+    # The gates have their final size, and no parameter is left to set.
+    fixed = dataclasses.replace(design, parameters={})
+    return simulation(run, fixed, "icarus", [str(gates)], folder)
+
+
+def gates(run, design):
+    """Run the design's test on its gates, and find the bugs that only the gates show."""
+    if not design.gates:
+        return
+    for language in ("sv", "vhdl"):
+        if not design.sources(language):
+            continue
+
+        def job(language=language):
+            folder = run.workspace(design.folder, f"gates-{language}")
+            built, results, output = gate_simulation(run, design, language, folder)
+            if not built or results.ran == 0:
+                return False, output + "\nthe gates did not run"
+            return results.failed == 0, f"{results.passed} of {results.ran} tests passed\n" + (
+                output if results.failed else ""
+            )
+
+        yield f"{design.label} {language}", job
+
+    for index, entry in enumerate(design.bugs):
+        if "found" not in entry:
+            continue
+
+        def bug_job(entry=entry, index=index):
+            language = entry["language"]
+            for simulator in design.simulators_for(language):
+                folder = run.workspace(design.folder, f"gates-bug-{index}-{simulator}")
+                built, results, output = simulation(
+                    run, design, simulator, entry["files"], folder, warnings_stop=False
+                )
+                if not built or results.ran == 0:
+                    return False, output + "\nbug did not run"
+                if results.failed:
+                    return False, output + "\nthe source already fails its test"
+            planted = dataclasses.replace(design, bugs=[], **{language: entry["files"]})
+            folder = run.workspace(design.folder, f"gates-bug-{index}")
+            built, results, output = gate_simulation(run, planted, language, folder)
+            if not built or results.ran == 0:
+                return False, output + "\nthe gates did not run"
+            if results.failed == 0:
+                return False, "bug not caught in the gates"
+            if results.assertion_failures == 0:
+                return False, output + "\nthe test broke on the bug without an assertion failing"
+            return True, "passes as source, caught in the gates"
+
+        yield f"{design.label} {entry['language']} {Path(entry['files'][0]).name}", bug_job
 
 
 def equiv(run, design):

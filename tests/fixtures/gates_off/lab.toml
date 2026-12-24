@@ -1,0 +1,9 @@
+[[design]]
+top = "third"
+sv = ["tests/fixtures/gates/third.sv"]
+vhdl = ["tests/fixtures/gates/third.vhd"]
+test = "tests/fixtures/gates/test_third.py"
+gates = false
+bugs = [
+  { language = "sv", files = ["tests/fixtures/gates/third_promise.sv"], found = "gates" },
+]

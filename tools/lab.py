@@ -25,6 +25,7 @@ class Design:
     bugs: list[dict] = field(default_factory=list)
     simulators: list[str] = field(default_factory=lambda: list(LANGUAGE))
     synthesis: bool = True
+    gates: bool = False  # run the test again on the gates Yosys makes
     equivalence: bool = False
     proof: list[str] = field(default_factory=list)
     clock: float = 0  # the goal in MHz for the timing stage, 0 for none
@@ -54,6 +55,10 @@ class Design:
         for bug in self.bugs:
             if bug.get("language") not in ("sv", "vhdl") or not bug.get("files"):
                 raise ValueError(f"{self.top}: a bug needs a language and its files")
+            if bug.get("found", "gates") != "gates":
+                raise ValueError(f"{self.top}: a bug is found in the simulation, or found = \"gates\"")
+            if "found" in bug and not self.gates:
+                raise ValueError(f"{self.top}: a bug found in the gates needs gates = true")
             if not self.simulators_for(bug["language"]):
                 raise ValueError(f"{self.top}: no simulator runs the {bug['language']} bug")
 

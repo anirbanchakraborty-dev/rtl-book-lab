@@ -15,6 +15,8 @@ flowchart LR
   sim --> bug["the same test on a planted bug, which it must catch"]
   sv --> synth["synthesis with Yosys"]
   vhdl --> synth
+  synth --> gates["the same test on the gates, for a lab that asks"]
+  gates --> record
   synth --> equiv["proof that both languages agree"]
   bug --> record["passed.json"]
   equiv --> record
@@ -38,7 +40,7 @@ A reader working through a single Part needs fewer tools, and `tools/check-env.s
 uv run tools/run.py <slug>
 ```
 
-The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, synthesizes both languages, runs the proofs, and checks each clock goal against the timing report of nextpnr. A bug that the test does not catch is a failure, and so is a test file in which no test ran. Two options shorten the wait: `--fast` leaves out the proofs and the timing report, and `--stage sim` runs one stage alone.
+The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, synthesizes both languages, runs the test again on the gates where a lab asks for it, runs the proofs, and checks each clock goal against the timing report of nextpnr. A bug that the test does not catch is a failure, and so is a test file in which no test ran. Two options shorten the wait: `--fast` leaves out the proofs and the timing report, and `--stage sim` runs one stage alone.
 
 When every stage has passed, the run writes `passed.json` beside the lab, with the hash of each file it used and the version of each tool. The book takes its listings only from files that match that record. The hashes are taken before the first stage, and a file that changes while the run is under way fails it. A failed run removes the record and leaves its logs in `build/`.
 
@@ -71,6 +73,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `parameters` | the settings to try, such as `[{ WIDTH = 8 }, { WIDTH = 1 }]`. Every stage but the proof runs at each of them |
 | `bugs` | versions with a planted bug, each with its language and files, and with the setting that shows the bug where that is not the first one |
 | `synthesis` | `false` for code that only a simulator can run |
+| `gates` | whether to run the test again on the gates that Yosys makes. A bug marked `found = "gates"` has to pass as source and fail there |
 | `equivalence` | whether to prove that the two languages agree |
 | `proof` | SymbiYosys files to run |
 | `clock` | the clock goal in MHz, which nextpnr must meet on an iCE40 HX8K |

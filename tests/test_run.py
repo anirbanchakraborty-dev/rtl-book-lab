@@ -171,3 +171,30 @@ def test_a_bug_with_a_setting_the_design_lacks_is_refused():
     r = run("no_such_size")
     assert r.returncode == 2
     assert "invert: no setting WIDTH=12 for the bug" in r.stdout
+
+
+def test_the_gates_of_both_languages_run_the_test():
+    r = run("gates")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "pass  gates  third sv: 1 of 1 tests passed" in r.stdout
+    assert "pass  gates  third vhdl: 1 of 1 tests passed" in r.stdout
+
+
+def test_a_bug_only_the_gates_show():
+    r = run("gates")
+    assert "pass  gates  third sv third_promise.sv: passes as source, caught in the gates" in r.stdout
+    assert "pass  bug" not in r.stdout
+
+
+def test_a_gates_bug_the_gates_do_not_show_fails():
+    fails_with("gates_agree", "bug not caught in the gates")
+
+
+def test_a_gates_bug_the_source_already_shows_fails():
+    fails_with("gates_too_late", "the source already fails its test")
+
+
+def test_a_gates_bug_needs_the_gates_stage():
+    r = run("gates_off")
+    assert r.returncode == 2
+    assert "third: a bug found in the gates needs gates = true" in r.stdout
