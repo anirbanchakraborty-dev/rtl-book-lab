@@ -30,6 +30,15 @@ class Design:
     clock: float = 0  # the goal in MHz for the timing stage, 0 for none
     waivers: list[dict] = field(default_factory=list)
     data: list[str] = field(default_factory=list)
+    parameters: dict = field(default_factory=dict)  # one setting; load() makes a design of each
+
+    @property
+    def label(self):
+        return " ".join([self.top, *setting(self.parameters)])
+
+    @property
+    def folder(self):
+        return self.label.replace("=", "").replace(" ", "-")
 
     def waived(self):
         """Verilator's options for the warnings this design is allowed."""
@@ -78,10 +87,41 @@ def sby_files(path):
     return names
 
 
+def setting(parameters):
+    return [f"{name}={value}" for name, value in parameters.items()]
+
+
+def each_setting(entry):
+    """One design for every setting in a [[design]] table's parameters, or the design alone.
+
+    A bug goes to the setting it names, or to the first. A proof goes to the first
+    alone, because its .sby file chooses its own parameters.
+    """
+    settings = entry.pop("parameters", None)
+    if not settings:
+        return [Design(**entry)]
+    bugs = []
+    for bug in entry.pop("bugs", []):
+        wanted = bug.get("parameters", settings[0])
+        if wanted not in settings:
+            raise ValueError(f"{entry['top']}: no setting {' '.join(setting(wanted))} for the bug")
+        bugs.append((wanted, bug))
+    proof = entry.pop("proof", [])
+    return [
+        Design(
+            **entry,
+            parameters=chosen,
+            bugs=[bug for wanted, bug in bugs if wanted == chosen],
+            proof=proof if chosen == settings[0] else [],
+        )
+        for chosen in settings
+    ]
+
+
 def load(folder):
     """Every design in a lab folder's lab.toml, with each file it names present."""
     table = tomllib.loads((folder / "lab.toml").read_text())
-    designs = [Design(**entry) for entry in table.get("design", [])]
+    designs = [design for entry in table.get("design", []) for design in each_setting(entry)]
     if not designs:
         raise ValueError("lab.toml holds no [[design]]")
     for design in designs:
@@ -145,6 +185,7 @@ def simulate(job):
         hdl_toplevel=job["top"],
         build_dir=build,
         always=True,
+        parameters=job["parameters"],
         **settings,
     )
     (build / "built").touch()

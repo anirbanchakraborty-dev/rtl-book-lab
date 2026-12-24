@@ -140,3 +140,34 @@ def test_a_design_that_misses_its_clock_fails():
     fails_with("slow", "FAIL  timing counter sv")
     fails_with("slow", "FAIL  timing counter vhdl")
     fails_with("slow", " MHz, goal 2000 MHz")
+
+
+def test_a_design_is_checked_once_for_each_setting():
+    r = run("sized")
+    assert r.returncode == 0, r.stdout + r.stderr
+    for width in (4, 12):
+        for simulator in ("verilator", "icarus", "nvc", "ghdl"):
+            assert f"sim    invert WIDTH={width} {simulator}: 1 of 1 tests passed" in r.stdout
+            log = ROOT / "build" / "sized" / f"invert-WIDTH{width}" / f"sim-{simulator}" / "log.txt"
+            assert f"the width is {width}" in log.read_text()
+        for language in ("sv", "vhdl"):
+            assert f"synth  invert WIDTH={width} {language}: {width} cells" in r.stdout
+        assert f"equiv  invert WIDTH={width} sv = vhdl" in r.stdout
+
+
+def test_a_bug_is_tried_at_the_setting_it_names():
+    assert "bug    invert WIDTH=12 icarus invert_bug.sv: caught" in run("sized").stdout
+    assert "bug    invert WIDTH=4" not in run("sized").stdout
+
+
+def test_a_bug_that_names_no_setting_is_tried_at_the_first():
+    r = run("wrong_size")
+    assert r.returncode == 1
+    assert "FAIL  bug    invert WIDTH=4 icarus invert_bug.sv" in r.stdout
+    assert "bug not caught" in r.stdout
+
+
+def test_a_bug_with_a_setting_the_design_lacks_is_refused():
+    r = run("no_such_size")
+    assert r.returncode == 2
+    assert "invert: no setting WIDTH=12 for the bug" in r.stdout

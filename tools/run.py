@@ -84,6 +84,11 @@ def tail(output, lines=12):
     return "\n".join("      " + line for line in output.strip().splitlines()[-lines:])
 
 
+def options(flag, design):
+    """The design's parameters as a tool takes them on its command line."""
+    return [flag + pair for pair in lab.setting(design.parameters)]
+
+
 # Each stage yields jobs: a label, and a function returning (passed, detail).
 
 
@@ -92,26 +97,26 @@ def lint(run, design):
 
         def verilator():
             return run.tool(
-                ["verilator", "--lint-only", "-Wall", "--timing", *design.waived()]
+                ["verilator", "--lint-only", "-Wall", "--timing", *design.waived(), *options("-G", design)]
                 + ["--top-module", design.top, *absolute(design.sv)],
-                run.workspace(design.top, "lint-verilator"),
+                run.workspace(design.folder, "lint-verilator"),
             )
 
-        yield f"{design.top} verilator", verilator
+        yield f"{design.label} verilator", verilator
     if design.vhdl:
 
         def nvc():
-            folder = run.workspace(design.top, "lint-nvc")
+            folder = run.workspace(design.folder, "lint-nvc")
             return run.tool(
                 ["nvc", "--std=2008", f"--work=work:{folder / 'work'}", "-a", *absolute(design.vhdl)], folder
             )
 
         def ghdl():
-            folder = run.workspace(design.top, "lint-ghdl")
+            folder = run.workspace(design.folder, "lint-ghdl")
             return run.tool(["ghdl", "-a", "--std=08", f"--workdir={folder}", *absolute(design.vhdl)], folder)
 
-        yield f"{design.top} nvc", nvc
-        yield f"{design.top} ghdl", ghdl
+        yield f"{design.label} nvc", nvc
+        yield f"{design.label} ghdl", ghdl
 
 
 def simulation(run, design, simulator, files, folder, warnings_stop=True):
@@ -125,6 +130,7 @@ def simulation(run, design, simulator, files, folder, warnings_stop=True):
         "build": str(folder),
         "warnings_stop": warnings_stop,
         "waived": design.waived(),
+        "parameters": design.parameters,
     }
     _, output = run.tool([sys.executable, ROOT / "tools" / "lab.py", json.dumps(job)], folder)
     return (folder / "built").exists(), lab.read_results(folder / "results.xml"), output
@@ -137,7 +143,7 @@ def sim(run, design):
         for simulator in design.simulators_for(language):
 
             def job(language=language, simulator=simulator):
-                folder = run.workspace(design.top, f"sim-{simulator}")
+                folder = run.workspace(design.folder, f"sim-{simulator}")
                 built, results, output = simulation(run, design, simulator, design.sources(language), folder)
                 if not built:
                     return False, "did not build\n" + output
@@ -147,7 +153,7 @@ def sim(run, design):
                     output if results.failed else ""
                 )
 
-            yield f"{design.top} {simulator}", job
+            yield f"{design.label} {simulator}", job
 
 
 def bug(run, design):
@@ -155,7 +161,7 @@ def bug(run, design):
         for simulator in design.simulators_for(entry["language"]):
 
             def job(entry=entry, simulator=simulator, index=index):
-                folder = run.workspace(design.top, f"bug-{index}-{simulator}")
+                folder = run.workspace(design.folder, f"bug-{index}-{simulator}")
                 built, results, output = simulation(
                     run, design, simulator, entry["files"], folder, warnings_stop=False
                 )
@@ -169,7 +175,7 @@ def bug(run, design):
                     return False, output + "\nthe test broke on the bug without an assertion failing"
                 return True, "caught"
 
-            yield f"{design.top} {simulator} {Path(entry['files'][0]).name}", job
+            yield f"{design.label} {simulator} {Path(entry['files'][0]).name}", job
 
 
 PREPARE = "hierarchy -check -top {top}; proc; flatten; check -assert; memory_map; opt_clean"
@@ -178,6 +184,7 @@ PREPARE = "hierarchy -check -top {top}; proc; flatten; check -assert; memory_map
 def netlist(run, design, language, folder):
     """Read one language into Yosys and leave the prepared design in RTLIL."""
     source = folder / "source.v"
+    chosen = "".join(f"chparam -set {name} {value} {design.top}; " for name, value in design.parameters.items())
     script = "{read}; " + PREPARE.format(top=design.top) + f"; write_rtlil {folder / 'design.il'}"
     if language == "vhdl":
         passed, output = run.tool(
@@ -188,7 +195,8 @@ def netlist(run, design, language, folder):
             with open(source, "w") as verilog, open(folder / "ghdl-notes.txt", "w") as notes:
                 passed = (
                     subprocess.run(
-                        ["ghdl", "synth", "--std=08", f"--workdir={folder}", "--out=verilog", design.top],
+                        ["ghdl", "synth", "--std=08", f"--workdir={folder}", "--out=verilog"]
+                        + [*options("-g", design), design.top],
                         stdout=verilog,
                         stderr=notes,
                         timeout=LIMIT,
@@ -200,7 +208,7 @@ def netlist(run, design, language, folder):
             return False, output
         return run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder)
     files = " ".join(str(path) for path in absolute(design.sv))
-    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog -sv {files}")], folder)
+    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog -sv {files}; {chosen}")], folder)
     # sv2v would turn always_comb into always @*, for which Yosys only warns of a latch.
     if "Latch inferred" in output:
         return False, output
@@ -210,7 +218,7 @@ def netlist(run, design, language, folder):
     converted, notes = run.tool(["sv2v", f"--write={source}", *absolute(design.sv)], folder)
     if not converted:
         return False, output + notes
-    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder)
+    passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}; {chosen}")], folder)
     return passed and "Latch inferred" not in output, output
 
 
@@ -220,7 +228,7 @@ def synth(run, design):
             continue
 
         def job(language=language):
-            folder = run.workspace(design.top, f"synth-{language}")
+            folder = run.workspace(design.folder, f"synth-{language}")
             passed, output = netlist(run, design, language, folder)
             if not passed:
                 return False, output
@@ -232,7 +240,7 @@ def synth(run, design):
             cells = re.findall(r"^\s+(\d+)\s.*\bcells$", output, re.M)
             return passed, f"{cells[-1] if cells else 0} cells" if passed else output
 
-        yield f"{design.top} {language}", job
+        yield f"{design.label} {language}", job
 
 
 def equiv(run, design):
@@ -240,10 +248,10 @@ def equiv(run, design):
         return
 
     def job():
-        folder = run.workspace(design.top, "equiv")
+        folder = run.workspace(design.folder, "equiv")
         read = []
         for language, name in (("sv", "gold"), ("vhdl", "gate")):
-            side = run.workspace(design.top, "equiv", language)
+            side = run.workspace(design.folder, "equiv", language)
             passed, output = netlist(run, design, language, side)
             if not passed:
                 return False, output
@@ -258,7 +266,7 @@ def equiv(run, design):
         passed, output = run.tool(["yosys", "-p", script], folder)
         return passed, "the two languages agree" if passed else output
 
-    yield f"{design.top} sv = vhdl", job
+    yield f"{design.label} sv = vhdl", job
 
 
 def proof(run, design):
@@ -266,12 +274,12 @@ def proof(run, design):
 
         def job(name=name):
             path = ROOT / name
-            folder = run.workspace(design.top, f"proof-{path.stem}")
+            folder = run.workspace(design.folder, f"proof-{path.stem}")
             passed, output = run.tool(["sby", "-f", "-d", folder / "work", path.name], folder, cwd=path.parent)
             wanted = re.search(r"^expect\s+fail\b", path.read_text(), re.M)
             return passed, ("a counterexample, as expected" if wanted else "proved") if passed else output
 
-        yield f"{design.top} {Path(name).name}", job
+        yield f"{design.label} {Path(name).name}", job
 
 
 def timing(run, design):
@@ -281,7 +289,7 @@ def timing(run, design):
             continue
 
         def job(language=language):
-            folder = run.workspace(design.top, f"timing-{language}")
+            folder = run.workspace(design.folder, f"timing-{language}")
             passed, output = netlist(run, design, language, folder)
             if not passed:
                 return False, output
@@ -301,7 +309,7 @@ def timing(run, design):
             missed = float(found[-1]) < design.clock
             return passed, result if passed or missed else output
 
-        yield f"{design.top} {language}", job
+        yield f"{design.label} {language}", job
 
 
 def hashes(run):

@@ -1,0 +1,8 @@
+[[design]]
+top = "invert"
+sv = ["tests/fixtures/sized/invert.sv"]
+test = "tests/fixtures/sized/test_invert.py"
+parameters = [{ WIDTH = 4 }]
+bugs = [
+  { language = "sv", files = ["tests/fixtures/sized/invert_bug.sv"], parameters = { WIDTH = 12 } },
+]
