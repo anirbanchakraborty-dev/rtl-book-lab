@@ -37,6 +37,7 @@ def everything(queue):
     return [queue.get_nowait() for _ in range(queue.qsize())]
 
 
+# listing:three
 @cocotb.test()
 async def three_words(dut):
     """Two inputs send three words, and the sink stops for two clocks in the middle."""
@@ -50,6 +51,7 @@ async def three_words(dut):
     for word in out:
         dut._log.info("%s", word)
     assert out == [Word(0, 0x21), Word(2, 0x47), Word(0, 0x22)]
+    # end:three
 
 
 # listing:random

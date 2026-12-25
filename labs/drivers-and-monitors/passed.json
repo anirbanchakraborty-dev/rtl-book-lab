@@ -19,7 +19,7 @@
     "labs/drivers-and-monitors/lab.toml": "965e5431c5e4500f9b051172ce6450cbf68897581ede7ea47c36037415e46092",
     "tb/drivers-and-monitors/stream.py": "dc180ed5dbc50418b4d90149d1de804f7256667a8dad5915f0e4c6da6fd2f3e9",
     "tb/drivers-and-monitors/test_skid_buffer.py": "bd7aec77a4b5bd9e67bd876fa371899b740a393c925dc81be7d4f241c1eb7ac6",
-    "tb/drivers-and-monitors/test_stream_arbiter.py": "144c5b9dd012428444839d83fa392d1caa2c766a206e75116d38fd027050afd8"
+    "tb/drivers-and-monitors/test_stream_arbiter.py": "95f0f0157659b81249e830dbbdcdd10bd52746bca8e255b4a3e69ba7216ee6e0"
   },
   "tools": {
     "ghdl": "6.1.0",
