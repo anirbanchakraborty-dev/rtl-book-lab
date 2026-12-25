@@ -10,17 +10,17 @@ from coverage_record import Coverage
 
 # listing:turns
 class Turns:
-    """Who may send next, by the rule: the input served last goes to the end of the line."""
+    """Who may send next, by the rule: the search starts after the input served last."""
 
     def __init__(self, lines):
-        self.line = list(range(lines))
+        self.circle = list(range(lines))
 
     def winner(self, offers):
-        return next((i for i in self.line if i in offers), None)
+        return next((i for i in self.circle if i in offers), None)
 
     def served(self, i):
-        at = self.line.index(i) + 1
-        self.line = self.line[at:] + self.line[:at]
+        at = self.circle.index(i) + 1
+        self.circle = self.circle[at:] + self.circle[:at]
 # end:turns
 
 
