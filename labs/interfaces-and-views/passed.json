@@ -6,9 +6,9 @@
     "hdl/bugs/interfaces-and-views/spare_not_kept.vhd": "40169a6dca1c256afef014fb05c8142cae960ffa6e466c122b92b54fa27b1bff",
     "hdl/bugs/interfaces-and-views/waits_for_ready.sv": "87b76828885008ece599fe429ae2a03976da4ff1bff632d9d78ae2a5194ea3e8",
     "hdl/bugs/interfaces-and-views/waits_for_ready.vhd": "86473339a28535baefbbdd82046803f966d9b3060c6425bc8115f1d615047e63",
-    "hdl/bugs/interfaces-and-views/wrong_link.sv": "5f2626d7f55a3a55ea020db145af588f4970eaf4e01a8be8baf1a361e44d5376",
+    "hdl/bugs/interfaces-and-views/wrong_link.sv": "b9ede3066c7baaf5351c69a5a53d36ce9aad0d3019246aae25892b255d2de2dc",
     "hdl/bugs/interfaces-and-views/wrong_link.vhd": "62ebba1df0b5e769fef510e63935f4e820f33029a49b9bd2e9c6b849bab9852e",
-    "hdl/sv/interfaces-and-views/skid_chain.sv": "86fbff8b6b918cbf505baecfd86e0a1bc9fd3a13e84c8b44ddcf4a2fd22d2e67",
+    "hdl/sv/interfaces-and-views/skid_chain.sv": "dfdc8c1c191b7f752e35be3f46ec247be4db6914f7d7a588b694b8233f8084c7",
     "hdl/sv/interfaces-and-views/skid_stage.sv": "28fd64dc1612b31cb922f97ded5e73cd05d2daa99f92c306506ef720dc105e06",
     "hdl/sv/interfaces-and-views/stream_if.sv": "f83784450afe1afb0d75e61cb74c774448b4df525ecd3773422145b666b4b1ee",
     "hdl/sv/interfaces-and-views/word_counter.sv": "3970bf463cf92c1fab5d50edc5e098851d982efba21a7cde8c4bc3c3f3e6899f",
@@ -17,7 +17,7 @@
     "hdl/vhdl/interfaces-and-views/stream_pkg.vhd": "db11d944e1cd9ca90d5c158fe40a7de5769e2506011e7c2ea4557095f54d613a",
     "hdl/vhdl/interfaces-and-views/word_counter.vhd": "bd391ea68a1e384d00a69a68094d12d6db50594b734e5e6e787227d1da5d9a0d",
     "labs/interfaces-and-views/lab.toml": "56979d414bc6fd971e03e535576dd1716810d9db06c8764648c825726d6f2abd",
-    "tb/interfaces-and-views/test_skid_chain.py": "d5bffcbed948587baf67e12223fa5ef58c84ff101bbb3947d68f8aedc80b609b"
+    "tb/interfaces-and-views/test_skid_chain.py": "a7452500b61ce6ed1c6c3d5013e7294422bcadde1de1168fdc15c3d6fda4e496"
   },
   "tools": {
     "ghdl": "6.1.0",

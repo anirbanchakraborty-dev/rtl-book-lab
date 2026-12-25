@@ -20,18 +20,18 @@ module skid_chain #(
     skid_stage #(
         .WIDTH(WIDTH)
     ) stage (
-        .clk,
-        .rst,
-        .upstream  (links[i]),
+        .clk(clk),
+        .rst(rst),
+        .upstream(links[i]),
         .downstream(links[i+1])
     );
   end
 
   word_counter counter (
-      .clk,
-      .rst,
-      .link(links[STAGES]),
-      .count
+      .clk  (clk),
+      .rst  (rst),
+      .link (links[STAGES]),
+      .count(count)
   );
   // end:links
 

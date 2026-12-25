@@ -82,6 +82,7 @@ async def both_sides_pause(dut):
     await run(dut, numbers(dut, 300), lambda: rng.random() < 0.6, lambda: rng.random() < 0.5)
 
 
+# listing:fills
 @cocotb.test()
 async def a_stopped_chain_fills_up(dut):
     """A chain whose sink has stopped holds two words in each stage, and gives them back."""
@@ -105,3 +106,4 @@ async def a_stopped_chain_fills_up(dut):
         assert int(dut.out_data.value) == word
         await FallingEdge(dut.clk)
     assert dut.count.value == room
+# end:fills
