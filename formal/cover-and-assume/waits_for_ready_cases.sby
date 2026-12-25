@@ -1,0 +1,17 @@
+# With that sender no case is left.
+[options]
+mode cover
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_ones.sv
+read -formal -DWAITS_FOR_READY late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/sv/cover-and-assume/late_ones.sv
+late_checks.sv

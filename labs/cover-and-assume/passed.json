@@ -1,0 +1,43 @@
+{
+  "files": {
+    "formal/cover-and-assume/always_ready_cases.sby": "2ea2f4be751f5ecd5ed6ea087e9e9b9a2ac7decff8dcb6961750c404169df079",
+    "formal/cover-and-assume/any_sender.sby": "ad40c58d36286bdbed933a7fb13edaca5d6747fbc6a287b4074548a9c9849ead",
+    "formal/cover-and-assume/cases.sby": "b0e42be3ca70ff0a16ee59233d611813b6ac1c62cb8936a6db12558f080758a2",
+    "formal/cover-and-assume/cases_psl.sby": "6c80a522f7910977d5b6e7c16aff2a07de63295982ef76d0739bd2c5fe6093eb",
+    "formal/cover-and-assume/contradiction.sby": "07339f1ce59cd07a73c8bf39145e8be9fe4001eed986732ee61e0e478e96258b",
+    "formal/cover-and-assume/forty_steps.sby": "dc3ecf43f868db4e4177cd55bccc0a6d1d214c75b894d54d3847c331481ec1ce",
+    "formal/cover-and-assume/forty_steps_psl.sby": "aa492df0b96f139b374fc8e91e4fa1b1c48bd2aaec69705c8429d3edb3e04706",
+    "formal/cover-and-assume/late_checks.sv": "0ef099128a6bddc65d36254a4ce30f69a27b14f0e72641f1ce4c23fb4220a3f2",
+    "formal/cover-and-assume/late_start.sv": "eecdfe7a96b3624be3cdef4ecfbc4fe8c23b5bd516371eeaf2eb65e2fc8dc0d2",
+    "formal/cover-and-assume/never_takes.sby": "4af7c0c85eb0a8788976b45bfc30ff5b6535faed85ebc96a40fc9f8c379ff520",
+    "formal/cover-and-assume/never_takes_cases.sby": "2b74a9dfbdab445c8b829175880cc77374f3c6684cf5d461e4e443b692903213",
+    "formal/cover-and-assume/never_takes_cases_psl.sby": "782b226275fa443279cb7f2349d95369fff89b6728a2fa83872226df1b6d88d0",
+    "formal/cover-and-assume/never_takes_psl.sby": "88c239549ce818b192c28c3aae5db38cb401b671ca85ecf2285e2a726ebb0303",
+    "formal/cover-and-assume/one_clock_offer.sby": "731738cb553511e0588b92c4ef736f2075eefb7d48a687609ade7708f252f40b",
+    "formal/cover-and-assume/one_clock_offer_psl.sby": "e4d36aa667db8569d8545a0e716b25d62759d1a5c18aff67df85ff4cd4edf1c9",
+    "formal/cover-and-assume/one_clock_offer_unseen.sby": "207ef777456cab9415aa07289e31e215c3e2ea45a789fba9277377a34f7829c0",
+    "formal/cover-and-assume/waits_for_ready.sby": "57d6f87a9dd8a9dd61a077d972014388a8420edfbd82e98a3bb30976dbe31647",
+    "formal/cover-and-assume/waits_for_ready_cases.sby": "6d193f0fb61baf36730209dab40ae8813350a0ba56691a7cd56ec228dc4d6a18",
+    "hdl/bugs/cover-and-assume/never_takes.sv": "6c75fdcd982a46fb69a66ee96c54a629b66f56cc7d2e960f6ff4ae77d204bc1f",
+    "hdl/bugs/cover-and-assume/never_takes.vhd": "423ac31282156abf1bd87d275812cf328f3ea14fd1011d81cb678c22dadb8206",
+    "hdl/bugs/cover-and-assume/one_clock_offer.sv": "e1d147a0691cedcb432dcd9b7029c07bc22d0313551f4660a78111177dfb971c",
+    "hdl/bugs/cover-and-assume/one_clock_offer.vhd": "ee7276920d677f82d6742265b54c87e8d0043ceef92cc940c5c880da319765b6",
+    "hdl/sv/cover-and-assume/late_ones.sv": "bd84f28792fa8cbc0d7a60e0a5967071c500c3e4bb0d8543a341b8373520712f",
+    "hdl/vhdl/cover-and-assume/late_contract.vhd": "fab849f84184af992e3ae7d6cc6bd1608c10c0b6348c3bcf9b7391692c6af618",
+    "hdl/vhdl/cover-and-assume/late_ones.vhd": "c4983e4c8fdd867e5f78909b65156577540208977c079219f19ebe4fb674564f",
+    "hdl/vhdl/cover-and-assume/late_with_contract.vhd": "87c5c27ce129c82bffe5991d17985f9070e6dbc97ad7d82a63e0200cc31dcf97",
+    "labs/cover-and-assume/lab.toml": "cf5bd80c196340fb9b7edb8effa99a6515f7ac4d8151131b2278483c8d4fad20",
+    "tb/cover-and-assume/test_late.py": "10330a9a293a7a41c595d0328f656a3fc2f0b0ed349d3f0b3fb2df194171badf",
+    "tb/sva-sequences/test_ones.py": "3c29b8533af0d95456f72187c64dbed37c28d5a59d467a56a1177273fc645979",
+    "tools/psl_rules.py": "3380493543e656ed9ab32c935c04a5d1d10ad0e42a0fd72fdb43596a0688eae4"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-25"
+}

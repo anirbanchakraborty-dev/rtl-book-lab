@@ -1,0 +1,16 @@
+# The cases that have to be possible, each reached by the shortest way.
+[options]
+mode cover
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_ones.sv
+read -formal late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/sv/cover-and-assume/late_ones.sv
+late_checks.sv

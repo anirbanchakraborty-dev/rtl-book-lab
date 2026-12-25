@@ -1,0 +1,16 @@
+# The same fault passes when the receiver is assumed to be always ready.
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal one_clock_offer.sv
+read -formal -DALWAYS_READY late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/bugs/cover-and-assume/one_clock_offer.sv
+late_checks.sv

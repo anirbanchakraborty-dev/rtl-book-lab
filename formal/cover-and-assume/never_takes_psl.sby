@@ -1,0 +1,21 @@
+# A circuit that never takes a word breaks no PSL rule.
+[options]
+mode bmc
+depth 40
+skip 1
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py late_with_contract never_takes.vhd late_contract.vhd late_with_contract.vhd
+read -formal late_with_contract.v
+read -formal late_start.sv
+prep -top late_start
+
+[files]
+../../tools/psl_rules.py
+../../hdl/bugs/cover-and-assume/never_takes.vhd
+../../hdl/vhdl/cover-and-assume/late_contract.vhd
+../../hdl/vhdl/cover-and-assume/late_with_contract.vhd
+late_start.sv

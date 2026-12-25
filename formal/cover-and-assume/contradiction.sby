@@ -1,0 +1,17 @@
+# A sender that never pauses and also waits for in_ready cannot exist.
+[options]
+mode bmc
+depth 40
+expect error
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_ones.sv
+read -formal -DWAITS_FOR_READY -DNEVER_PAUSES late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/sv/cover-and-assume/late_ones.sv
+late_checks.sv

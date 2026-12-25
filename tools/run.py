@@ -465,8 +465,10 @@ def equiv(run, design):
 def verdict(sby):
     """What a run of this .sby file has shown when it ends as the file expects."""
     option = dict(re.findall(r"^(mode|depth|expect)\s+(\w+)", sby, re.M))
+    if option.get("expect") == "error":
+        return "no input satisfies the assumptions, as expected"
     if option.get("expect") == "fail":
-        return "a counterexample, as expected"
+        return "a cover was not reached, as expected" if option["mode"] == "cover" else "a counterexample, as expected"
     if option["mode"] == "cover":
         return "every cover reached"
     depth = int(option.get("depth", 20))
@@ -476,6 +478,11 @@ def verdict(sby):
     return "proved"
 
 
+def right_reason(sby, output):
+    """A file that expects an error means contradictory assumptions, and a typing mistake in the code is an error too."""
+    return not re.search(r"^expect\s+error\b", sby, re.M) or "Assumptions are unsatisfiable" in output
+
+
 def proof(run, design):
     for name in design.proof:
 
@@ -483,6 +490,7 @@ def proof(run, design):
             path = ROOT / name
             folder = run.workspace(design.folder, f"proof-{path.stem}")
             passed, output = run.tool(["sby", "-f", "-d", folder / "work", path.name], folder, cwd=path.parent)
+            passed = passed and right_reason(path.read_text(), output)
             return passed, verdict(path.read_text()) if passed else output
 
         yield f"{design.label} {Path(name).name}", job

@@ -1,0 +1,17 @@
+# Without a word about the sender the count is wrong, since the word may change before it is taken.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_ones.sv
+read -formal -DANY_SENDER late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/sv/cover-and-assume/late_ones.sv
+late_checks.sv

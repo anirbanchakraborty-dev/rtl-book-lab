@@ -1,0 +1,43 @@
+# Cover and Assume: what a proof takes for granted about the neighbours, and whether anything is left to prove.
+
+[[design]]
+top = "late_ones"
+sv = ["hdl/sv/cover-and-assume/late_ones.sv"]
+vhdl = ["hdl/vhdl/cover-and-assume/late_ones.vhd"]
+test = "tb/cover-and-assume/test_late.py"
+data = ["tb/sva-sequences/test_ones.py"]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/cover-and-assume/never_takes.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/cover-and-assume/never_takes.vhd"] },
+  { language = "sv", files = ["hdl/bugs/cover-and-assume/one_clock_offer.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/cover-and-assume/one_clock_offer.vhd"] },
+]
+proof = [
+  "formal/cover-and-assume/any_sender.sby",
+  "formal/cover-and-assume/forty_steps.sby",
+  "formal/cover-and-assume/cases.sby",
+  "formal/cover-and-assume/never_takes.sby",
+  "formal/cover-and-assume/never_takes_cases.sby",
+  "formal/cover-and-assume/one_clock_offer.sby",
+  "formal/cover-and-assume/one_clock_offer_unseen.sby",
+  "formal/cover-and-assume/always_ready_cases.sby",
+  "formal/cover-and-assume/waits_for_ready.sby",
+  "formal/cover-and-assume/waits_for_ready_cases.sby",
+  "formal/cover-and-assume/contradiction.sby",
+]
+
+# The VHDL counter with its contract in PSL, which tools/psl_rules.py makes readable for Yosys.
+[[design]]
+top = "late_with_contract"
+vhdl = ["hdl/vhdl/cover-and-assume/late_ones.vhd", "hdl/vhdl/cover-and-assume/late_contract.vhd", "hdl/vhdl/cover-and-assume/late_with_contract.vhd"]
+test = "tb/cover-and-assume/test_late.py"
+data = ["tb/sva-sequences/test_ones.py"]
+simulators = ["nvc", "ghdl"]
+proof = [
+  "formal/cover-and-assume/forty_steps_psl.sby",
+  "formal/cover-and-assume/cases_psl.sby",
+  "formal/cover-and-assume/never_takes_psl.sby",
+  "formal/cover-and-assume/never_takes_cases_psl.sby",
+  "formal/cover-and-assume/one_clock_offer_psl.sby",
+]

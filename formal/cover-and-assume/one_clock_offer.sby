@@ -1,0 +1,17 @@
+# The fault that withdraws a result is found.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal one_clock_offer.sv
+read -formal late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/bugs/cover-and-assume/one_clock_offer.sv
+late_checks.sv

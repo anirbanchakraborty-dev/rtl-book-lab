@@ -1,0 +1,17 @@
+# With that assumption the case in which the receiver waits is gone.
+[options]
+mode cover
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_ones.sv
+read -formal -DALWAYS_READY late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/sv/cover-and-assume/late_ones.sv
+late_checks.sv

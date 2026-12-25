@@ -1,0 +1,21 @@
+# The PSL rules hold in the first forty steps when the PSL assumptions hold.
+[options]
+mode bmc
+depth 40
+skip 1
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py late_with_contract late_ones.vhd late_contract.vhd late_with_contract.vhd
+read -formal late_with_contract.v
+read -formal late_start.sv
+prep -top late_start
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/cover-and-assume/late_ones.vhd
+../../hdl/vhdl/cover-and-assume/late_contract.vhd
+../../hdl/vhdl/cover-and-assume/late_with_contract.vhd
+late_start.sv

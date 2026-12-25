@@ -1,0 +1,16 @@
+# A circuit that never takes a word breaks no rule.
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal never_takes.sv
+read -formal late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/bugs/cover-and-assume/never_takes.sv
+late_checks.sv

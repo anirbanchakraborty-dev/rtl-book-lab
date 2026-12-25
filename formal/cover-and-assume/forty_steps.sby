@@ -1,0 +1,16 @@
+# With a sender that holds its word the rules hold in the first forty steps.
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_ones.sv
+read -formal late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/sv/cover-and-assume/late_ones.sv
+late_checks.sv

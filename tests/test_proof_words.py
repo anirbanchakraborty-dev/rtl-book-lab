@@ -30,3 +30,18 @@ def test_an_expected_failure():
 
 def test_a_cover_run_reaches_its_cases():
     assert run.verdict("[options]\nmode cover\ndepth 4\n") == "every cover reached"
+
+
+def test_a_cover_that_must_stay_unreached():
+    assert run.verdict("[options]\nmode cover\ndepth 40\nexpect fail\n") == "a cover was not reached, as expected"
+
+
+def test_assumptions_that_contradict_each_other():
+    assert run.verdict("[options]\nmode bmc\ndepth 40\nexpect error\n") == "no input satisfies the assumptions, as expected"
+
+
+def test_an_expected_error_must_come_from_the_assumptions():
+    sby = "[options]\nmode bmc\nexpect error\n"
+    assert run.right_reason(sby, "engine_0: Assumptions are unsatisfiable!")
+    assert not run.right_reason(sby, "ERROR: syntax error, unexpected TOK_ID")
+    assert run.right_reason("[options]\nmode bmc\n", "DONE (PASS, rc=0)")

@@ -1,0 +1,16 @@
+# A sender that waits for in_ready never offers a word, and the rules hold.
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_ones.sv
+read -formal -DWAITS_FOR_READY late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/sv/cover-and-assume/late_ones.sv
+late_checks.sv

@@ -36,3 +36,21 @@ def test_an_unknown_fatal_line_is_refused():
     except ValueError:
         return
     raise AssertionError("the line was accepted")
+
+
+def test_an_assumption_becomes_an_assumption():
+    line = "  holds: assert n23 = '1' severity warning; --  assume\n"
+    assert psl_rules.assumes_and_covers(line) == "  always @* holds : assume (n23);\n"
+
+
+def test_a_cover_becomes_a_cover():
+    line = "  seen: assert n67 = '1' severity note; --  cover\n"
+    assert psl_rules.assumes_and_covers(line) == "  always @* seen : cover (n67);\n"
+
+
+def test_an_unknown_form_of_assumption_is_refused():
+    try:
+        psl_rules.assumes_and_covers("  holds: assert n23 = '1' severity error;\n")
+    except ValueError:
+        return
+    raise AssertionError("the line was accepted")

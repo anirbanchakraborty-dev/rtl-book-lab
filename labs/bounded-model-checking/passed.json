@@ -38,7 +38,7 @@
     "hdl/vhdl/sva-sequences/serial_ones.vhd": "1c20c6e7cadb0cb5032d2b03c4c26340af2dfa54b535ac6e89d649745f0f2b79",
     "labs/bounded-model-checking/lab.toml": "c800e1914576bc1e4dc537473d9216eac3965bdb1714b330624a2cbf468466b5",
     "tb/sva-sequences/test_ones.py": "3c29b8533af0d95456f72187c64dbed37c28d5a59d467a56a1177273fc645979",
-    "tools/psl_rules.py": "2d594af5520cda42c1e563be62414200553d379b004d127181746cb30474dc7c"
+    "tools/psl_rules.py": "3380493543e656ed9ab32c935c04a5d1d10ad0e42a0fd72fdb43596a0688eae4"
   },
   "tools": {
     "ghdl": "6.1.0",

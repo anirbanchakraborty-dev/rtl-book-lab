@@ -1,0 +1,17 @@
+# The same circuit reaches almost none of the cases.
+[options]
+mode cover
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal never_takes.sv
+read -formal late_checks.sv
+prep -top late_checks
+
+[files]
+../../hdl/bugs/cover-and-assume/never_takes.sv
+late_checks.sv
