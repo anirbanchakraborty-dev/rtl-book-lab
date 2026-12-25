@@ -1,0 +1,30 @@
+{
+  "files": {
+    "hdl/bugs/debugging/patched_mask.sv": "9343cbc661bf66ff254068f9b3dec8b39d34e71f2e7c8bade7738d32a53bf26b",
+    "hdl/bugs/debugging/patched_mask.vhd": "8ca6bc8fd62a766444d4d4e6c88b422d540a10d416331c6e26da22b092940ad0",
+    "hdl/bugs/debugging/short_mask.sv": "80671dc9fecb68e6845c3d60193632d31c64a1b894aba6564763d55f913711c0",
+    "hdl/bugs/debugging/short_mask.vhd": "6d9ac3d4aa94dc7515f59c81875109893e9ffe131ee5751963ee9ee377d596d3",
+    "hdl/sv/arbiters/round_robin.sv": "b024ca3d845375d2a3f0d68dbd876a187302a78e62fe8d6ed64c2592ea3f2752",
+    "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
+    "hdl/vhdl/arbiters/round_robin.vhd": "8bd7d96d867f21f6372f15f150c89edc417181673119bf8ee40a293a80790eb2",
+    "hdl/vhdl/arbiters/stream_arbiter.vhd": "c24782a63335768f9a91e4619c8bef81738c446a5f5b2c57d409c54626b7363e",
+    "labs/debugging/lab.toml": "a81e9ed7e23dd6dc505ad3cd68dbaae11189d592ec7cf424979048e56284bb1c",
+    "tb/constrained-random/seeds.py": "e1a2e861940ada7736f0c89afb514dff80b26030344e76b8a3315d42a12b6775",
+    "tb/constrained-random/traffic.py": "eb5f633421ca56bfedfa8a6eb0f563904e3033325701bba25437478a0c896e3f",
+    "tb/debugging/telling.py": "8b60999ce1d7a694dc5c321757480b30f149b43350c2e369dcdcf8225a36ab6f",
+    "tb/debugging/test_told.py": "f3b50d3b542eb8df4448fc18695847950b8bfdfc5ca1819168a165c4776324df",
+    "tb/debugging/test_turn_order.py": "f168a28fa791ca738ad696a08c71c68d21b94df7f3ef635c987472d2d61f3e82",
+    "tb/drivers-and-monitors/stream.py": "dc180ed5dbc50418b4d90149d1de804f7256667a8dad5915f0e4c6da6fd2f3e9",
+    "tb/scoreboards/bench.py": "7af9b408e1b0b3116d9edfd406be0673e0f3ae947b77db271e0f64cde102c05a",
+    "tb/scoreboards/scoreboard.py": "227f653831c08e25cc9adacc49120ec46567e19f005ded708afa4f47c3966676",
+    "tb/verification-plans/coverage_record.py": "56de01cc3f7cf647e529a61fa536088f9b2ca12bd54f4032ffb9b500e7bae4d5",
+    "tb/verification-plans/rules.py": "bf125f7d7ceace477f2de98438277912a8c617e97cbd225edfb13a25120358c4"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054"
+  },
+  "date": "2026-12-24"
+}
