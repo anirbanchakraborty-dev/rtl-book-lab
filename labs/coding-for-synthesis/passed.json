@@ -15,7 +15,7 @@
     "hdl/vhdl/coding-for-synthesis/utf8_length.vhd": "999eeb2c7dc769891cc2f1374abae20f30c808051bcab9d2e4f63da26f132f66",
     "labs/coding-for-synthesis/lab.toml": "ef962d3b9d53ac71f0c939cc7d36914397a7a396ff74e8f7706e31bd61784b08",
     "tb/coding-for-synthesis/test_leading_ones.py": "2e0a92c7826bc46a1525346460227cbd1971243d4d86476b7fbf555094659888",
-    "tb/coding-for-synthesis/test_utf8_length.py": "605a529665e937ba0f97a373cfc8d7600142b45ba7ca63b02a6a44c7e98c1e01"
+    "tb/coding-for-synthesis/test_utf8_length.py": "f12a810fc63891ff505cb56bf2547b46bdc1a2da943975aa267247cea8207101"
   },
   "tools": {
     "ghdl": "6.1.0",

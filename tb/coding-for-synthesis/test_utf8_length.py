@@ -4,7 +4,7 @@ from cocotb.types import LogicArray
 
 
 def expected(byte):
-    """The length that Python's own UTF-8 rules give for a first byte."""
+    """The length that the form of the first byte announces, or 0 for no form."""
     if byte < 0b10000000:
         return 1
     if 0b11000000 <= byte < 0b11100000:
