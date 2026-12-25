@@ -1,0 +1,31 @@
+# The stream arbiter of the arbiters lab, tested by drivers and monitors.
+[[design]]
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/drivers-and-monitors/test_stream_arbiter.py"
+data = ["tb/drivers-and-monitors/stream.py"]
+parameters = [{ SOURCE_BITS = 2 }, { SOURCE_BITS = 3 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/drivers-and-monitors/word_changes.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/drivers-and-monitors/word_changes.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/drivers-and-monitors/word_withdrawn.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/drivers-and-monitors/word_withdrawn.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/drivers-and-monitors/word_repeated.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/drivers-and-monitors/word_repeated.vhd"] },
+]
+
+# The same drivers and the same monitor on the skid buffer of the handshakes lab.
+[[design]]
+top = "skid_buffer"
+sv = ["hdl/sv/valid-ready-handshakes/skid_buffer.sv"]
+vhdl = ["hdl/vhdl/valid-ready-handshakes/skid_buffer.vhd"]
+test = "tb/drivers-and-monitors/test_skid_buffer.py"
+data = ["tb/drivers-and-monitors/stream.py"]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/valid-ready-handshakes/skid_buffer.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/valid-ready-handshakes/skid_buffer.vhd"] },
+]
