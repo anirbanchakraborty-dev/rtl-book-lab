@@ -1,0 +1,21 @@
+# Assertions for VHDL: the rules of serial_ones once more, written in PSL.
+
+[[design]]
+top = "ones_with_psl"
+vhdl = ["hdl/vhdl/sva-sequences/serial_ones.vhd", "hdl/vhdl/psl-for-vhdl/ones_properties.vhd", "hdl/vhdl/psl-for-vhdl/ones_with_psl.vhd"]
+test = "tb/sva-sequences/test_ones.py"
+simulators = ["nvc", "ghdl"]
+bugs = [
+  { language = "vhdl", files = ["hdl/bugs/sva-sequences/early_finish.vhd", "hdl/vhdl/psl-for-vhdl/ones_properties.vhd", "hdl/vhdl/psl-for-vhdl/ones_with_psl.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/sva-sequences/early_offer.vhd", "hdl/vhdl/psl-for-vhdl/ones_properties.vhd", "hdl/vhdl/psl-for-vhdl/ones_with_psl.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/sva-sequences/offer_dropped.vhd", "hdl/vhdl/psl-for-vhdl/ones_properties.vhd", "hdl/vhdl/psl-for-vhdl/ones_with_psl.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/sva-sequences/ready_too_soon.vhd", "hdl/vhdl/psl-for-vhdl/ones_properties.vhd", "hdl/vhdl/psl-for-vhdl/ones_with_psl.vhd"] },
+]
+
+# Fourteen forms of rule against their meaning in Python. tests/test_psl_forms.py runs the comparison.
+[[design]]
+top = "psl_forms"
+vhdl = ["hdl/vhdl/psl-for-vhdl/psl_forms.vhd"]
+simulators = ["nvc", "ghdl"]
+synthesis = false
+data = ["tb/psl-for-vhdl/compare_forms.py", "tb/psl-for-vhdl/meanings.py", "tb/psl-for-vhdl/forms_bench.vhd"]

@@ -1,0 +1,23 @@
+{
+  "files": {
+    "hdl/bugs/sva-sequences/early_finish.vhd": "663b7a156a56a309c09c814e07d602502e44a8ef498191739f5b9d3bed87ef8f",
+    "hdl/bugs/sva-sequences/early_offer.vhd": "cad8e8f7ac2f9ea43fd23fe3dc2b6d4ab81d0d76c0b1e466d782cfc6fab37c09",
+    "hdl/bugs/sva-sequences/offer_dropped.vhd": "f3c4ce521d3d000204ba915ab2f759d0998e324c3c4973c20c09b2141c86a219",
+    "hdl/bugs/sva-sequences/ready_too_soon.vhd": "5ac699520973d31853b10069e7662e85c53ac2a82652b63043ae26edad564109",
+    "hdl/vhdl/psl-for-vhdl/ones_properties.vhd": "b935e78a72e41bd4f4f04501b674e293fcc8deab5b36cda56a1b29e177af06f8",
+    "hdl/vhdl/psl-for-vhdl/ones_with_psl.vhd": "d5e2056b63a701c017c4c53cfddf39114c1158a6679511cb623932880ce10174",
+    "hdl/vhdl/psl-for-vhdl/psl_forms.vhd": "3d047c4ba7be77d426778770bd4a7a3c8359b9413d7d34c3c105cc83ecdfe704",
+    "hdl/vhdl/sva-sequences/serial_ones.vhd": "1c20c6e7cadb0cb5032d2b03c4c26340af2dfa54b535ac6e89d649745f0f2b79",
+    "labs/psl-for-vhdl/lab.toml": "9c04cf51fea055039b3f8993c7b9486e098d8433def5e029be341dd37e7b0389",
+    "tb/psl-for-vhdl/compare_forms.py": "9cbf3f3636ac91e9290c170d11f236b76140e079d6986ac6fdb029a8a7f56f77",
+    "tb/psl-for-vhdl/forms_bench.vhd": "033c6312c395b3282936e0548af33fe39fd8210304811acb398d94b2b59819a3",
+    "tb/psl-for-vhdl/meanings.py": "40b1106fc7cfc909ae6d044c5717b735379f433e92d59d6d8da78bdee0cf202d",
+    "tb/sva-sequences/test_ones.py": "3c29b8533af0d95456f72187c64dbed37c28d5a59d467a56a1177273fc645979"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "nvc": "1.23.1",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-25"
+}
