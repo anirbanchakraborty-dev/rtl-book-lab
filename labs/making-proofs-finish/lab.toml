@@ -1,0 +1,29 @@
+# The lab of the chapter Making Proofs Finish.
+
+[[design]]
+top = "fifo"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd"]
+test = "tb/synchronous-fifo/test_fifo.py"
+parameters = [{ ADDR_BITS = 4, WIDTH = 8 }]
+proof = [
+  "formal/making-proofs-finish/one_bit.sby",
+  "formal/making-proofs-finish/large.sby",
+  "formal/making-proofs-finish/memory.sby",
+  "formal/making-proofs-finish/large_cover.sby",
+  "formal/making-proofs-finish/overwrites_large.sby",
+  "formal/making-proofs-finish/overwrites_memory.sby",
+  "formal/making-proofs-finish/short_count_eight.sby",
+  "formal/making-proofs-finish/short_count_sixteen.sby",
+  "formal/making-proofs-finish/short_count_large.sby",
+  "formal/making-proofs-finish/large_psl.sby",
+  "formal/making-proofs-finish/large_cover_psl.sby",
+  "formal/making-proofs-finish/overwrites_psl.sby",
+  "formal/making-proofs-finish/short_count_eight_psl.sby",
+  "formal/making-proofs-finish/short_count_sixteen_psl.sby",
+  "formal/making-proofs-finish/short_count_large_psl.sby",
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/making-proofs-finish/fifo.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/making-proofs-finish/fifo.vhd"] },
+]

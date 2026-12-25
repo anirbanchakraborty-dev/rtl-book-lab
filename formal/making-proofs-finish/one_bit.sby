@@ -1,0 +1,25 @@
+# The rules at the ports alone, for eight words of one bit.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal fifo.sv
+hierarchy -top fifo
+proc
+select -assert-none fifo/o:in_ready fifo/o:out_valid fifo/o:count %u %u %ci* fifo/i:in_data %i
+design -reset
+read -formal fifo.sv fifo_count.sv fifo_ram.sv
+read -formal stream_contract.sv fifo_rules.sv fifo_proof.sv
+chparam -set ADDR_BITS 3 -set WIDTH 1 fifo_proof
+prep -top fifo_proof
+
+[files]
+../../hdl/sv/synchronous-fifo/fifo.sv
+../../hdl/sv/synchronous-fifo/fifo_count.sv
+../../hdl/sv/synchronous-fifo/fifo_ram.sv
+../interface-contracts/stream_contract.sv
+../proving-a-fifo/fifo_rules.sv
+../proving-a-fifo/fifo_proof.sv

@@ -1,0 +1,20 @@
+# The VHDL design with the short count, with sixteen words.
+[options]
+mode bmc
+depth 25
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py fifo -gADDR_BITS=4 -gWIDTH=8 fifo_rules.vhd fifo.vhd fifo_unit_inside.vhd
+read -formal fifo.v
+prep -top fifo
+setundef -undriven -anyseq
+
+[files]
+../../tools/psl_rules.py
+../../hdl/bugs/making-proofs-finish/fifo.vhd
+../proving-a-fifo/fifo_rules.vhd
+fifo_unit_inside.vhd

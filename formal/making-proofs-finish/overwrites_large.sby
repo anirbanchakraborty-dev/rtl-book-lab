@@ -1,0 +1,24 @@
+# The design that writes into a full memory, which this proof can't see.
+[options]
+mode prove
+depth 1
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal fifo.sv fifo_rules.sv
+hierarchy
+chparam -set ADDR_BITS 8 -set WIDTH 8 fifo fifo_rules
+proc
+expose fifo/wr_ptr fifo/rd_ptr fifo/write
+expose fifo_rules/following fifo_rules/word fifo_rules/ahead
+cutpoint fifo/out_data
+read -formal fifo_inside.sv
+chparam -set ADDR_BITS 8 -set WIDTH 8 fifo_inside
+prep -top fifo_inside
+
+[files]
+../../hdl/bugs/proving-a-fifo/fifo.sv
+../proving-a-fifo/fifo_rules.sv
+fifo_inside.sv

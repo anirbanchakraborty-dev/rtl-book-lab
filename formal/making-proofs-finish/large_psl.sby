@@ -1,0 +1,19 @@
+# A FIFO with 256 words in VHDL, with a helper that looks into its memory.
+[options]
+mode prove
+depth 1
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py fifo -gADDR_BITS=8 -gWIDTH=8 fifo_rules.vhd fifo.vhd fifo_unit_inside.vhd
+read -formal fifo.v
+prep -top fifo
+setundef -undriven -anyseq
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/synchronous-fifo/fifo.vhd
+../proving-a-fifo/fifo_rules.vhd
+fifo_unit_inside.vhd

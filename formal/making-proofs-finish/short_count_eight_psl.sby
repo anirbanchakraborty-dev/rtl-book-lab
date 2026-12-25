@@ -1,0 +1,20 @@
+# The VHDL design with the short count, with eight words of one bit.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py fifo_proof -gADDR_BITS=3 -gWIDTH=1 fifo.vhd fifo_count.vhd fifo_ram.vhd stream_contract.vhd fifo_rules.vhd fifo_proof.vhd
+read -formal fifo_proof.v
+prep -top fifo_proof
+
+[files]
+../../tools/psl_rules.py
+../../hdl/bugs/making-proofs-finish/fifo.vhd
+../../hdl/vhdl/synchronous-fifo/fifo_count.vhd
+../../hdl/vhdl/synchronous-fifo/fifo_ram.vhd
+../interface-contracts/stream_contract.vhd
+../proving-a-fifo/fifo_rules.vhd
+../proving-a-fifo/fifo_proof.vhd

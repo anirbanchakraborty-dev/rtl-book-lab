@@ -18,7 +18,12 @@ entity fifo_rules is
     out_ready : in std_logic;
     out_data  : in std_logic_vector(WIDTH - 1 downto 0);
     count     : in unsigned(ADDR_BITS downto 0);
-    choose    : in std_logic
+    choose    : in std_logic;
+
+    -- What the checker knows, for proofs that also look inside the design.
+    now_following : out std_logic;
+    now_word      : out std_logic_vector(WIDTH - 1 downto 0);
+    now_ahead     : out unsigned(ADDR_BITS + 1 downto 0)
   );
 end entity;
 
@@ -35,6 +40,10 @@ architecture rules of fifo_rules is
 
   default clock is rising_edge(clk);
 begin
+
+  now_following <= following;
+  now_word      <= word;
+  now_ahead     <= ahead;
 
   -- listing:count
   entered <= in_valid and in_ready;
