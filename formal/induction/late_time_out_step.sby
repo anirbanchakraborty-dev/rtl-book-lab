@@ -1,0 +1,17 @@
+# The general step does not hold for the counter that throws a result away.
+[options]
+mode prove
+depth 9
+expect unknown
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_time_out.sv
+read -formal ones_checks.sv
+prep -top ones_checks
+
+[files]
+../../hdl/bugs/induction/late_time_out.sv
+../bounded-model-checking/ones_checks.sv

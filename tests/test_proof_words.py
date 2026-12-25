@@ -28,6 +28,10 @@ def test_an_expected_failure():
     assert run.verdict("[options]\nmode bmc\ndepth 40\nexpect fail\n") == "a counterexample, as expected"
 
 
+def test_a_step_that_must_stay_open():
+    assert run.verdict("[options]\nmode prove\ndepth 8\nexpect unknown\n") == "neither proved nor refuted, as expected"
+
+
 def test_a_cover_run_reaches_its_cases():
     assert run.verdict("[options]\nmode cover\ndepth 4\n") == "every cover reached"
 

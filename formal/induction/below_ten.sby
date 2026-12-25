@@ -1,0 +1,17 @@
+# The slot is never above 9. True, and no depth of induction proves it.
+[options]
+mode prove
+depth 20
+expect unknown
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal slot_counter.sv
+read -formal slot_checks.sv
+prep -top slot_checks
+
+[files]
+../../hdl/sv/induction/slot_counter.sv
+slot_checks.sv

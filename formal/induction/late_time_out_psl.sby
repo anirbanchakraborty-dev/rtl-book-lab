@@ -1,0 +1,18 @@
+# Eighty steps from reset are enough to see the result of the VHDL counter thrown away.
+[options]
+mode bmc
+depth 80
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py serial_ones late_time_out.vhd ones_unit.vhd
+read -formal serial_ones.v
+prep -top serial_ones
+
+[files]
+../../tools/psl_rules.py
+../../hdl/bugs/induction/late_time_out.vhd
+ones_unit.vhd

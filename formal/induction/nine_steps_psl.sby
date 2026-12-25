@@ -1,0 +1,17 @@
+# The PSL rules of the VHDL counter, with nine steps in a row to start from.
+[options]
+mode prove
+depth 9
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py serial_ones serial_ones.vhd ones_unit.vhd
+read -formal serial_ones.v
+prep -top serial_ones
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/sva-sequences/serial_ones.vhd
+ones_unit.vhd

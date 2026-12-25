@@ -1,0 +1,16 @@
+# Forty steps do not see a result that is thrown away after sixty-four clocks.
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_time_out.sv
+read -formal ones_checks.sv
+prep -top ones_checks
+
+[files]
+../../hdl/bugs/induction/late_time_out.sv
+../bounded-model-checking/ones_checks.sv

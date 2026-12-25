@@ -1,0 +1,19 @@
+# With three rules about the registers, one step is enough.
+[options]
+mode prove
+depth 1
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal serial_ones.sv
+hierarchy -top serial_ones
+proc
+expose serial_ones/busy serial_ones/place serial_ones/rest
+read -formal ones_inside.sv
+prep -top ones_inside
+
+[files]
+../../hdl/sv/sva-sequences/serial_ones.sv
+ones_inside.sv

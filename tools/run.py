@@ -467,6 +467,8 @@ def verdict(sby):
     option = dict(re.findall(r"^(mode|depth|expect)\s+(\w+)", sby, re.M))
     if option.get("expect") == "error":
         return "no input satisfies the assumptions, as expected"
+    if option.get("expect") == "unknown":
+        return "neither proved nor refuted, as expected"
     if option.get("expect") == "fail":
         return "a cover was not reached, as expected" if option["mode"] == "cover" else "a counterexample, as expected"
     if option["mode"] == "cover":

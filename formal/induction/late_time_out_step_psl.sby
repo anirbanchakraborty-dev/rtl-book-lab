@@ -1,0 +1,18 @@
+# The general step does not hold for the VHDL counter that throws a result away.
+[options]
+mode prove
+depth 9
+expect unknown
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py serial_ones late_time_out.vhd ones_unit.vhd
+read -formal serial_ones.v
+prep -top serial_ones
+
+[files]
+../../tools/psl_rules.py
+../../hdl/bugs/induction/late_time_out.vhd
+ones_unit.vhd

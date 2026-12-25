@@ -1,0 +1,15 @@
+# The same rule, for an engine that looks for the missing facts on its own.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal slot_counter.sv
+read -formal slot_checks.sv
+prep -top slot_checks
+
+[files]
+../../hdl/sv/induction/slot_counter.sv
+slot_checks.sv

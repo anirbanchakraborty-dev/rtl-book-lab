@@ -1,0 +1,16 @@
+# The slot is never above 8. The stronger rule follows from a single step.
+[options]
+mode prove
+depth 1
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal slot_counter.sv
+read -formal -DBELOW_NINE slot_checks.sv
+prep -top slot_checks
+
+[files]
+../../hdl/sv/induction/slot_counter.sv
+slot_checks.sv

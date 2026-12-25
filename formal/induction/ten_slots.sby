@@ -1,0 +1,17 @@
+# The counter with ten slots breaks the stronger rule.
+[options]
+mode prove
+depth 12
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal ten_slots.sv
+read -formal -DBELOW_NINE slot_checks.sv
+prep -top slot_checks
+
+[files]
+../../hdl/bugs/induction/ten_slots.sv
+slot_checks.sv

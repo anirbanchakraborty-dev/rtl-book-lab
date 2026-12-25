@@ -1,0 +1,36 @@
+# Induction: rules proved for every clock after reset, from a first step and one general step.
+
+[[design]]
+top = "slot_counter"
+sv = ["hdl/sv/induction/slot_counter.sv"]
+vhdl = ["hdl/vhdl/induction/slot_counter.vhd"]
+test = "tb/induction/test_slots.py"
+bugs = [
+  { language = "sv", files = ["hdl/bugs/induction/ten_slots.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/induction/ten_slots.vhd"] },
+]
+proof = [
+  "formal/induction/below_ten.sby",
+  "formal/induction/below_ten_pdr.sby",
+  "formal/induction/below_nine.sby",
+  "formal/induction/ten_slots.sby",
+]
+
+[[design]]
+top = "serial_ones"
+sv = ["hdl/sv/sva-sequences/serial_ones.sv"]
+vhdl = ["hdl/vhdl/sva-sequences/serial_ones.vhd"]
+test = "tb/sva-sequences/test_ones.py"
+proof = [
+  "formal/induction/eight_steps.sby",
+  "formal/induction/nine_steps.sby",
+  "formal/induction/one_step.sby",
+  "formal/induction/late_time_out_forty.sby",
+  "formal/induction/late_time_out_step.sby",
+  "formal/induction/late_time_out.sby",
+  "formal/induction/eight_steps_psl.sby",
+  "formal/induction/nine_steps_psl.sby",
+  "formal/induction/one_step_psl.sby",
+  "formal/induction/late_time_out_step_psl.sby",
+  "formal/induction/late_time_out_psl.sby",
+]

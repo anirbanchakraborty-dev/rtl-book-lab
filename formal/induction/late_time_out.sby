@@ -1,0 +1,17 @@
+# Eighty steps from reset are enough to see the result thrown away.
+[options]
+mode bmc
+depth 80
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal late_time_out.sv
+read -formal ones_checks.sv
+prep -top ones_checks
+
+[files]
+../../hdl/bugs/induction/late_time_out.sv
+../bounded-model-checking/ones_checks.sv
