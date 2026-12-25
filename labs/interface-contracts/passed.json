@@ -35,7 +35,7 @@
     "hdl/vhdl/interface-contracts/merge_two.vhd": "6ab0e891eaca7f3c28a34a36957325e3744a13f6c4008f84809de00a6f6618ba",
     "hdl/vhdl/interface-contracts/merged_ones.vhd": "3b0a2fde3bf5bf52b5ab94f9912f734f96fc6ba31aaac8ff5563a88ae4823906",
     "hdl/vhdl/interface-contracts/ones_in_place.vhd": "09c9ad0e0cbc2e62dc952a53202e62aa591cce1e12d5ddb6459a3269c2be2a03",
-    "labs/interface-contracts/lab.toml": "45ac4b66faece510a0214cf6006ca011dcdfd2df132c386a6122a9b78502df33",
+    "labs/interface-contracts/lab.toml": "89ffb9c7d36501f273523facf6556764ae3b108d852db6f108b567e0a9f6a45c",
     "tb/interface-contracts/test_merged.py": "b2701fb9329781d8a8569214a8819c2c0eaa9150e78066978743919a3be13383",
     "tools/psl_rules.py": "3380493543e656ed9ab32c935c04a5d1d10ad0e42a0fd72fdb43596a0688eae4"
   },

@@ -25,6 +25,16 @@ bugs = [
     "hdl/vhdl/interface-contracts/ones_in_place.vhd",
     "hdl/vhdl/interface-contracts/merged_ones.vhd",
   ] },
+  { language = "sv", files = [
+    "hdl/sv/interface-contracts/merge_two.sv",
+    "hdl/bugs/interface-contracts/slow_counter.sv",
+    "hdl/sv/interface-contracts/merged_ones.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/vhdl/interface-contracts/merge_two.vhd",
+    "hdl/bugs/interface-contracts/slow_counter.vhd",
+    "hdl/vhdl/interface-contracts/merged_ones.vhd",
+  ] },
 ]
 proof = [
   "formal/interface-contracts/counter.sby",
