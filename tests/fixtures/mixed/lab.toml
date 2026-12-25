@@ -1,0 +1,7 @@
+[[design]]
+top = "holder"
+sv = ["tests/fixtures/mixed/holder.sv"]
+converted = [{ top = "step", vhdl = ["tests/fixtures/mixed/step.vhd"], generics = { WIDTH = 4, STEP = 3 } }]
+test = "tests/fixtures/mixed/test_holder.py"
+gates = true
+bugs = [{ language = "sv", files = ["tests/fixtures/mixed/holder_bug.sv"] }]

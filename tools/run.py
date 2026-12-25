@@ -99,7 +99,7 @@ def lint(run, design):
         def verilator():
             return run.tool(
                 ["verilator", "--lint-only", "-Wall", "--timing", *design.waived(), *options("-G", design)]
-                + ["--top-module", design.top, *absolute(design.sv)],
+                + ["--top-module", design.top, *absolute(design.sources("sv"))],
                 run.workspace(design.folder, "lint-verilator"),
             )
 
@@ -170,7 +170,7 @@ def bug(run, design):
             def job(entry=entry, simulator=simulator, index=index):
                 folder = run.workspace(design.folder, f"bug-{index}-{simulator}")
                 built, results, output = simulation(
-                    run, design, simulator, entry["files"], folder, warnings_stop=False
+                    run, design, simulator, design.with_bug(entry), folder, warnings_stop=False
                 )
                 if not built or results.ran == 0:
                     return False, output + "\nbug did not run"
@@ -194,6 +194,39 @@ def place_data(design, folder):
         shutil.copy(path, folder)
 
 
+def verilog_from_vhdl(run, design, files, top, generics, folder, target):
+    """Have GHDL write one VHDL design, with its generics fixed, as Verilog."""
+    passed, output = run.tool(
+        ["ghdl", "-a", design.standard("ghdl"), f"--workdir={folder}", *absolute(files)], folder, cwd=folder
+    )
+    if not passed:
+        return False, output
+    # GHDL writes the Verilog to standard output and its notes to standard error.
+    with open(target, "w") as verilog, open(folder / "ghdl-notes.txt", "w") as notes:
+        done = subprocess.run(
+            ["ghdl", "synth", design.standard("ghdl"), f"--workdir={folder}", "--out=verilog"]
+            + ["-g" + pair for pair in lab.setting(generics)]
+            + [top],
+            cwd=folder,
+            stdout=verilog,
+            stderr=notes,
+            timeout=LIMIT,
+        )
+    return done.returncode == 0, (folder / "ghdl-notes.txt").read_text()
+
+
+def convert(run, design):
+    """Turn the VHDL designs inside a SystemVerilog one into Verilog: (which, passed, output) of each."""
+    for entry in design.converted:
+        folder = run.workspace(design.folder, f"converted-{entry['top']}")
+        target = folder / f"{entry['top']}.v"
+        passed, output = verilog_from_vhdl(
+            run, design, entry["vhdl"], entry["top"], entry.get("generics", {}), folder, target
+        )
+        design.made.append(str(target))
+        yield entry["top"], passed, output
+
+
 def netlist(run, design, language, folder, memories=False):
     """Read one language into Yosys and leave the prepared design in RTLIL.
 
@@ -205,28 +238,11 @@ def netlist(run, design, language, folder, memories=False):
     chosen = "".join(f"chparam -set {name} {value} {design.top}; " for name, value in design.parameters.items())
     script = "{read}; " + prepare.format(top=design.top) + f"; write_rtlil {folder / 'design.il'}"
     if language == "vhdl":
-        passed, output = run.tool(
-            ["ghdl", "-a", design.standard("ghdl"), f"--workdir={folder}", *absolute(design.vhdl)], folder, cwd=folder
-        )
-        if passed:
-            # GHDL writes the Verilog to standard output and its notes to standard error.
-            with open(source, "w") as verilog, open(folder / "ghdl-notes.txt", "w") as notes:
-                passed = (
-                    subprocess.run(
-                        ["ghdl", "synth", design.standard("ghdl"), f"--workdir={folder}", "--out=verilog"]
-                        + [*options("-g", design), design.top],
-                        cwd=folder,
-                        stdout=verilog,
-                        stderr=notes,
-                        timeout=LIMIT,
-                    ).returncode
-                    == 0
-                )
-            output = (folder / "ghdl-notes.txt").read_text()
+        passed, output = verilog_from_vhdl(run, design, design.vhdl, design.top, design.parameters, folder, source)
         if not passed:
             return False, output
         return run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}")], folder, cwd=folder)
-    files = " ".join(str(path) for path in absolute(design.sv))
+    files = " ".join(str(path) for path in absolute(design.sources("sv")))
     passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog -sv {files}; {chosen}")], folder, cwd=folder)
     # sv2v would turn always_comb into always @*, for which Yosys only warns of a latch.
     if "Latch inferred" in output:
@@ -234,7 +250,7 @@ def netlist(run, design, language, folder, memories=False):
     if passed:
         return passed, output
     # Yosys reads part of SystemVerilog. sv2v rewrites the rest as Verilog.
-    converted, notes = run.tool(["sv2v", f"--write={source}", *absolute(design.sv)], folder, cwd=folder)
+    converted, notes = run.tool(["sv2v", f"--write={source}", *absolute(design.sources("sv"))], folder, cwd=folder)
     if not converted:
         return False, output + notes
     passed, output = run.tool(["yosys", "-q", "-p", script.format(read=f"read_verilog {source}; {chosen}")], folder, cwd=folder)
@@ -331,7 +347,7 @@ def gates(run, design):
             for simulator in design.simulators_for(language):
                 folder = run.workspace(design.folder, f"gates-bug-{index}-{simulator}")
                 built, results, output = simulation(
-                    run, design, simulator, entry["files"], folder, warnings_stop=False
+                    run, design, simulator, design.with_bug(entry), folder, warnings_stop=False
                 )
                 if not built or results.ran == 0:
                     return False, output + "\nbug did not run"
@@ -487,6 +503,13 @@ def main():
     failed = 0
     # Hashed before the first stage, so the record names the files the tools read.
     before = hashes(run)
+    for design in run.designs:
+        for top, passed, output in convert(run, design):
+            print(f"{'pass' if passed else 'FAIL'}  convert {design.label} {top}", flush=True)
+            if not passed:
+                print(tail(output))
+                (folder / "passed.json").unlink(missing_ok=True)
+                return 1
     with ThreadPoolExecutor(max_workers=4) as pool:
         waiting = [
             (stage, label, pool.submit(job))

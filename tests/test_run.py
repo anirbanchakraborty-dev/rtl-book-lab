@@ -147,6 +147,22 @@ def test_lint_leaves_out_a_tool_the_design_does_not_name():
     assert r.returncode == 0
 
 
+def test_a_vhdl_design_inside_a_systemverilog_top_is_converted():
+    r = run("mixed")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "sim    holder verilator: 1 of 1 tests passed" in r.stdout
+    assert "sim    holder icarus: 1 of 1 tests passed" in r.stdout
+    assert "bug    holder verilator holder_bug.sv: caught" in r.stdout
+    record = json.loads((FIX / "mixed" / "passed.json").read_text())
+    assert "tests/fixtures/mixed/step.vhd" in record["files"]
+    assert "ghdl" in record["tools"]
+
+
+def test_a_vhdl_design_that_does_not_convert_is_a_failure():
+    fails_with("mixed_broken", "FAIL  convert holder step")
+    fails_with("mixed_broken", 'no declaration for "b"')
+
+
 def test_a_vhdl_standard_the_tools_lack_is_refused():
     r = run("wrong_standard")
     assert r.returncode == 2

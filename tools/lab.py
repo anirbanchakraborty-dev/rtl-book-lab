@@ -35,6 +35,8 @@ class Design:
     waivers: list[dict] = field(default_factory=list)
     data: list[str] = field(default_factory=list)
     parameters: dict = field(default_factory=dict)  # one setting; load() makes a design of each
+    converted: list[dict] = field(default_factory=list)  # VHDL designs inside the SystemVerilog one
+    made: list[str] = field(default_factory=list)  # the Verilog files the runner made of them
 
     @property
     def label(self):
@@ -72,7 +74,10 @@ class Design:
                 raise ValueError(f"{self.top}: no simulator runs the {bug['language']} bug")
 
     def sources(self, language):
-        return self.sv if language == "sv" else self.vhdl
+        return [*self.sv, *self.made] if language == "sv" else self.vhdl
+
+    def with_bug(self, entry):
+        return [*entry["files"], *(self.made if entry["language"] == "sv" else [])]
 
     def simulators_for(self, language):
         return [s for s in self.simulators if LANGUAGE[s] == language and self.sources(language)]
@@ -81,6 +86,7 @@ class Design:
         names = [*self.sv, *self.vhdl, *self.proof, *self.data]
         names += [self.test] if self.test else []
         names += [name for bug in self.bugs for name in bug["files"]]
+        names += [name for entry in self.converted for name in entry["vhdl"]]
         for proof in self.proof:
             folder = (ROOT / proof).parent
             for name in sby_files(ROOT / proof):
