@@ -13,7 +13,7 @@
     "labs/event-scheduling/lab.toml": "191d78776c9526acdaa8308bba6fc3724432b98a10d5a22bf07e251ceda3e4a3",
     "tb/event-scheduling/test_copied_clock.py": "50202091b2b719bf76afba74eb42076ce7e83acdc7a00d34ecf8d40d1cde0808",
     "tb/event-scheduling/test_one_clock.py": "3285fd34786e10dfe279896e2626ad732ac0d189fc55b88586c991244374b163",
-    "tb/event-scheduling/test_zero_pulse.py": "7d9ee0c2d43da0ac54724eec8768e57a7c9ad35575ab6c3ee2b627a847e19f5d"
+    "tb/event-scheduling/test_zero_pulse.py": "89c9700bc6809f0694ffe504b9994b5a06edf7e50b5844bfd296840d2750861c"
   },
   "tools": {
     "ghdl": "6.1.0",

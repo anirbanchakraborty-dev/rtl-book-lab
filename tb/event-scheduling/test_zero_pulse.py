@@ -1,7 +1,7 @@
 import cocotb
 from cocotb.triggers import Timer
 
-# How many pulses are counted for each rising edge of a.
+# How many pulses are counted for each change of a.
 PULSES = {"Icarus Verilog": 0, "Verilator": 0}
 
 
