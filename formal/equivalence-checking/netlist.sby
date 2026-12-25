@@ -1,0 +1,23 @@
+# The cells that Yosys makes of the early counter do what its source says.
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read -sv garage_early.sv
+synth_ice40 -flatten -top garage_early
+write_verilog -noattr netlist.v
+design -reset
+read_verilog -defer -DNO_ICE40_DEFAULT_ASSIGNMENTS +/ice40/cells_sim.v
+read_verilog netlist.v
+rename garage_early garage
+read -formal garage_early.sv same_garage.sv
+hierarchy -top same_garage -chparam HELPER 0
+prep -top same_garage
+
+[files]
+../../hdl/sv/equivalence-checking/garage_early.sv
+same_garage.sv

@@ -1,0 +1,27 @@
+# The lab of the chapter Equivalence Checking.
+[[design]]
+top = "garage"
+sv = ["hdl/sv/equivalence-checking/garage.sv"]
+vhdl = ["hdl/vhdl/equivalence-checking/garage.vhd"]
+test = "tb/equivalence-checking/test_garage.py"
+equivalence = true
+
+[[design]]
+top = "garage_early"
+sv = ["hdl/sv/equivalence-checking/garage_early.sv"]
+vhdl = ["hdl/vhdl/equivalence-checking/garage_early.vhd"]
+test = "tb/equivalence-checking/test_garage.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/equivalence-checking/garage_early.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/equivalence-checking/garage_early.vhd"] },
+]
+proof = [
+  "formal/equivalence-checking/same_garage.sby",
+  "formal/equivalence-checking/same_garage_mixed.sby",
+  "formal/equivalence-checking/false_start.sby",
+  "formal/equivalence-checking/finds_facts.sby",
+  "formal/equivalence-checking/forgets_a_car.sby",
+  "formal/equivalence-checking/forgets_a_car_mixed.sby",
+  "formal/equivalence-checking/netlist.sby",
+]

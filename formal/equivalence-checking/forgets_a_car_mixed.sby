@@ -1,0 +1,19 @@
+# The same fault in the VHDL version.
+[options]
+mode bmc
+depth 20
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py garage_early garage_early.vhd
+read -formal garage.sv garage_early.v same_garage.sv
+prep -top same_garage
+
+[files]
+../../tools/psl_rules.py
+../../hdl/sv/equivalence-checking/garage.sv
+../../hdl/bugs/equivalence-checking/garage_early.vhd
+same_garage.sv

@@ -1,0 +1,18 @@
+# The early counter forgets a car that leaves while another enters.
+[options]
+mode bmc
+depth 20
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal garage.sv garage_early.sv same_garage.sv
+hierarchy -top same_garage -chparam HELPER 0
+prep -top same_garage
+
+[files]
+../../hdl/sv/equivalence-checking/garage.sv
+../../hdl/bugs/equivalence-checking/garage_early.sv
+same_garage.sv

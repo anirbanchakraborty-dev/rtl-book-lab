@@ -1,0 +1,16 @@
+# Two garage counters agree, whatever the cars do.
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal garage.sv garage_early.sv same_garage.sv
+prep -top same_garage
+
+[files]
+../../hdl/sv/equivalence-checking/garage.sv
+../../hdl/sv/equivalence-checking/garage_early.sv
+same_garage.sv

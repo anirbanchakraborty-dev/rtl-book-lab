@@ -1,0 +1,13 @@
+# Compare the two garage counters register by register, as the runner's stage equiv does.
+read_verilog -sv ../../hdl/sv/equivalence-checking/garage.sv
+read_verilog -sv ../../hdl/sv/equivalence-checking/garage_early.sv
+proc
+rename garage gold
+rename garage_early gate
+
+clk2fflogic
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple -undef
+equiv_induct -undef
+equiv_status

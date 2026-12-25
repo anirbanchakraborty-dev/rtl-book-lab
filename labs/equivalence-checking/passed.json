@@ -1,0 +1,30 @@
+{
+  "files": {
+    "formal/equivalence-checking/false_start.sby": "a763c16803985d53410fa43c2bbdc7e2716887ced36aa892364a4d2f599aa8c4",
+    "formal/equivalence-checking/finds_facts.sby": "763ece20b5bfd418b984409008a38a270052e14d32d2da2884d988650e9c3ab8",
+    "formal/equivalence-checking/forgets_a_car.sby": "8e42f029e9bfe9e4d6fe70e3fa045c6c719f9f66271df857aa2a48d356661225",
+    "formal/equivalence-checking/forgets_a_car_mixed.sby": "dbb3c7bb5ea39ae12124359e5a47961c63c32b4bab5e9e508784f87cfd717a21",
+    "formal/equivalence-checking/netlist.sby": "6836b781976f230191d514c85597ac1ddc6085e7b18a139232f01679db7c1363",
+    "formal/equivalence-checking/same_garage.sby": "cc73a983455088b8f23b0c47b6b73c32a3bdf507b22c8dc91886c610307149ac",
+    "formal/equivalence-checking/same_garage.sv": "161b83788e39470822b3f0075a527359f99b80711998c51b5df2f1ca4e678a0d",
+    "formal/equivalence-checking/same_garage_mixed.sby": "ca23b15feda5c50c3568532238451148062809357f1dc65585d3f749e55c86ac",
+    "hdl/bugs/equivalence-checking/garage_early.sv": "d379100e93bb882b5c7cfcabd137789f42aa7c59e775dc5a7e07d8ac8431ed2c",
+    "hdl/bugs/equivalence-checking/garage_early.vhd": "a40ff2fea62aff6a37724ca222ef223cd1208123569c2210192c35ec9a821c84",
+    "hdl/sv/equivalence-checking/garage.sv": "53555ced48af2c280e89072b8848abb99485dd0de3e13b75ea428431410caf67",
+    "hdl/sv/equivalence-checking/garage_early.sv": "d473dd81ff5f16f73aa2d8750a2ff40496837e9f47ed57fa2936784acc790ea4",
+    "hdl/vhdl/equivalence-checking/garage.vhd": "987a683c8205f5270fcfda2dfa4c8fb926f88c63fb465eb859388162d6d6b673",
+    "hdl/vhdl/equivalence-checking/garage_early.vhd": "2a50dd47a2c59547dddbc69dbc51bbbefd5de88f0aa47b81346fb19e68e7a07c",
+    "labs/equivalence-checking/lab.toml": "e458de66b2b80e962135d7091e9cdc520fcb6a1004a13057ffca3cb5bdde8e1c",
+    "tb/equivalence-checking/test_garage.py": "17af5d23fa01c1f579ac0867192bd08513fd6e6d6584c4fd0b696ea3158b2017",
+    "tools/psl_rules.py": "3380493543e656ed9ab32c935c04a5d1d10ad0e42a0fd72fdb43596a0688eae4"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-25"
+}
