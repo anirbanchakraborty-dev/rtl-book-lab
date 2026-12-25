@@ -1,0 +1,20 @@
+# Icarus Verilog takes no interface as a port, and a mode view needs VHDL-2019.
+[[design]]
+top = "skid_chain"
+sv = ["hdl/sv/interfaces-and-views/stream_if.sv", "hdl/sv/interfaces-and-views/skid_stage.sv", "hdl/sv/interfaces-and-views/word_counter.sv", "hdl/sv/interfaces-and-views/skid_chain.sv"]
+vhdl = ["hdl/vhdl/interfaces-and-views/stream_pkg.vhd", "hdl/vhdl/interfaces-and-views/skid_stage.vhd", "hdl/vhdl/interfaces-and-views/word_counter.vhd", "hdl/vhdl/interfaces-and-views/skid_chain.vhd"]
+vhdl_standard = "2019"
+test = "tb/interfaces-and-views/test_skid_chain.py"
+simulators = ["verilator", "nvc", "ghdl"]
+parameters = [{ WIDTH = 8, STAGES = 3 }, { WIDTH = 1, STAGES = 1 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/interfaces-and-views/stream_if.sv", "hdl/bugs/interfaces-and-views/spare_not_kept.sv", "hdl/sv/interfaces-and-views/word_counter.sv", "hdl/sv/interfaces-and-views/skid_chain.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/interfaces-and-views/stream_pkg.vhd", "hdl/bugs/interfaces-and-views/spare_not_kept.vhd", "hdl/vhdl/interfaces-and-views/word_counter.vhd", "hdl/vhdl/interfaces-and-views/skid_chain.vhd"] },
+  { language = "sv", files = ["hdl/sv/interfaces-and-views/stream_if.sv", "hdl/bugs/interfaces-and-views/waits_for_ready.sv", "hdl/sv/interfaces-and-views/word_counter.sv", "hdl/sv/interfaces-and-views/skid_chain.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/interfaces-and-views/stream_pkg.vhd", "hdl/bugs/interfaces-and-views/waits_for_ready.vhd", "hdl/vhdl/interfaces-and-views/word_counter.vhd", "hdl/vhdl/interfaces-and-views/skid_chain.vhd"] },
+  { language = "sv", files = ["hdl/sv/interfaces-and-views/stream_if.sv", "hdl/sv/interfaces-and-views/skid_stage.sv", "hdl/bugs/interfaces-and-views/counts_offers.sv", "hdl/sv/interfaces-and-views/skid_chain.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/interfaces-and-views/stream_pkg.vhd", "hdl/vhdl/interfaces-and-views/skid_stage.vhd", "hdl/bugs/interfaces-and-views/counts_offers.vhd", "hdl/vhdl/interfaces-and-views/skid_chain.vhd"] },
+  { language = "sv", files = ["hdl/sv/interfaces-and-views/stream_if.sv", "hdl/sv/interfaces-and-views/skid_stage.sv", "hdl/sv/interfaces-and-views/word_counter.sv", "hdl/bugs/interfaces-and-views/wrong_link.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/interfaces-and-views/stream_pkg.vhd", "hdl/vhdl/interfaces-and-views/skid_stage.vhd", "hdl/vhdl/interfaces-and-views/word_counter.vhd", "hdl/bugs/interfaces-and-views/wrong_link.vhd"] },
+]
