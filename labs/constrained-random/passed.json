@@ -1,0 +1,32 @@
+{
+  "files": {
+    "hdl/bugs/constrained-random/long_stall.sv": "6695556dec1f00c3f6dd76f82f05fbd0795d4397c742904fe416b80e06bfa0d9",
+    "hdl/bugs/constrained-random/long_stall.vhd": "a660f6b99043b50be386ebb6449fbf55156a47b684a092fee4c66d753800521e",
+    "hdl/bugs/constrained-random/repeat_dropped.sv": "a0b6896ec95f8c23489dbdfe342da912246117189078a3b0218adec86dfcbbad",
+    "hdl/bugs/constrained-random/repeat_dropped.vhd": "26617951c138b1644ce666f9f7e085d6faf3c50b6ea1e9419b429f87597a29a4",
+    "hdl/bugs/constrained-random/turn_kept.sv": "4edb084630f6732c33b3bc2141c897496b60eb57d2dc844de184743434307489",
+    "hdl/bugs/constrained-random/turn_kept.vhd": "40fff9f3b7611f81196212db9604ff655f745316e6806cacf59f4bcb317d8716",
+    "hdl/sv/arbiters/round_robin.sv": "b024ca3d845375d2a3f0d68dbd876a187302a78e62fe8d6ed64c2592ea3f2752",
+    "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
+    "hdl/vhdl/arbiters/round_robin.vhd": "8bd7d96d867f21f6372f15f150c89edc417181673119bf8ee40a293a80790eb2",
+    "hdl/vhdl/arbiters/stream_arbiter.vhd": "c24782a63335768f9a91e4619c8bef81738c446a5f5b2c57d409c54626b7363e",
+    "labs/constrained-random/lab.toml": "13b3106630b3e96db9c993e381423a14e8beda4eab0deec787cbb949a3031d30",
+    "tb/constrained-random/seeds.py": "e1a2e861940ada7736f0c89afb514dff80b26030344e76b8a3315d42a12b6775",
+    "tb/constrained-random/test_plain.py": "75d099ae98bdcbfd05a94eacac3f2aa9ea52ac5efed24e9ec0e49e79831cff9f",
+    "tb/constrained-random/test_weighted.py": "5efa250aa12eb8396cc42d5341c3b28054512849ad2a21f779ffc9835cba2319",
+    "tb/constrained-random/traffic.py": "eb5f633421ca56bfedfa8a6eb0f563904e3033325701bba25437478a0c896e3f",
+    "tb/drivers-and-monitors/stream.py": "dc180ed5dbc50418b4d90149d1de804f7256667a8dad5915f0e4c6da6fd2f3e9",
+    "tb/scoreboards/bench.py": "7af9b408e1b0b3116d9edfd406be0673e0f3ae947b77db271e0f64cde102c05a",
+    "tb/scoreboards/scoreboard.py": "227f653831c08e25cc9adacc49120ec46567e19f005ded708afa4f47c3966676",
+    "tb/verification-plans/coverage_record.py": "56de01cc3f7cf647e529a61fa536088f9b2ca12bd54f4032ffb9b500e7bae4d5",
+    "tb/verification-plans/rules.py": "bf125f7d7ceace477f2de98438277912a8c617e97cbd225edfb13a25120358c4"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

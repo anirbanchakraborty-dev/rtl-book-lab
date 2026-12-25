@@ -1,0 +1,30 @@
+[[design]]
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/constrained-random/test_weighted.py"
+data = ["tb/constrained-random/traffic.py", "tb/constrained-random/seeds.py", "tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+parameters = [{ SOURCE_BITS = 2 }, { SOURCE_BITS = 3 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/constrained-random/repeat_dropped.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/constrained-random/repeat_dropped.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/constrained-random/long_stall.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/constrained-random/long_stall.vhd"] },
+  { language = "sv", files = ["hdl/bugs/constrained-random/turn_kept.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/constrained-random/turn_kept.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+]
+
+# The traffic without weights. Seed 26 is the first to find the dropped word, and no seed finds the long stall.
+[[design]]
+top = "stream_arbiter"
+name = "plain"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/constrained-random/test_plain.py"
+data = ["tb/constrained-random/seeds.py", "tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/constrained-random/repeat_dropped.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/constrained-random/repeat_dropped.vhd"] },
+]
