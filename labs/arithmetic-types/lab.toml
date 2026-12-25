@@ -1,0 +1,42 @@
+[[design]]
+top = "average"
+sv = ["hdl/sv/arithmetic-types/average.sv"]
+vhdl = ["hdl/vhdl/arithmetic-types/average.vhd"]
+test = "tb/arithmetic-types/test_average.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/arithmetic-types/average.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/arithmetic-types/average.vhd"] },
+]
+
+[[design]]
+top = "round_saturate"
+sv = ["hdl/sv/arithmetic-types/round_saturate.sv"]
+vhdl = ["hdl/vhdl/arithmetic-types/round_saturate.vhd"]
+test = "tb/arithmetic-types/test_round_saturate.py"
+equivalence = true
+proof = ["formal/arithmetic-types/nearest.sby"]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/arithmetic-types/round_saturate_wraps.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/arithmetic-types/round_saturate_resize.vhd"] },
+  { language = "sv", files = ["hdl/bugs/arithmetic-types/round_saturate_cut.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/arithmetic-types/round_saturate_cut.vhd"] },
+]
+
+# The rounding of the VHDL library, to be compared with round_saturate.
+[[design]]
+top = "library_round"
+vhdl = ["hdl/vhdl/arithmetic-types/library_round.vhd"]
+test = "tb/arithmetic-types/test_library_round.py"
+synthesis = false
+
+[[design]]
+top = "fixed_mac"
+sv = ["hdl/sv/arithmetic-types/round_saturate.sv", "hdl/sv/arithmetic-types/fixed_mac.sv"]
+vhdl = ["hdl/vhdl/arithmetic-types/round_saturate.vhd", "hdl/vhdl/arithmetic-types/fixed_mac.vhd"]
+test = "tb/arithmetic-types/test_fixed_mac.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/arithmetic-types/round_saturate.sv", "hdl/bugs/arithmetic-types/fixed_mac.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arithmetic-types/round_saturate.vhd", "hdl/bugs/arithmetic-types/fixed_mac.vhd"] },
+]

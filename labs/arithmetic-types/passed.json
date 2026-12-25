@@ -1,0 +1,35 @@
+{
+  "files": {
+    "formal/arithmetic-types/nearest.sby": "866047d940f6fd888d34a0f7c61074d1190ad51a23f00f95e6c1fe18d6bdf97a",
+    "formal/arithmetic-types/nearest.sv": "d3fd88697bfff2ae357c349f4f16ffec429d29332d9bf22c5c2dfa397d47f5c4",
+    "hdl/bugs/arithmetic-types/average.sv": "07f922fa8d8785bf3ac2b09d7da871bc6a609c51ab098ce589b283781b0f428a",
+    "hdl/bugs/arithmetic-types/average.vhd": "1eb060bc51bc848c96ec6ba5db0dbbacd1444f2f8cb8241ad63603d47abfd20c",
+    "hdl/bugs/arithmetic-types/fixed_mac.sv": "aa6e99c39f6e101896fb43a3345882296ec9a75d5a1252774aba6474401eaf28",
+    "hdl/bugs/arithmetic-types/fixed_mac.vhd": "31c912336eb37626514975b3548e9029810d7dab8595aa6735f0d04d50accf7b",
+    "hdl/bugs/arithmetic-types/round_saturate_cut.sv": "aee1d41e3058a6fb9a44df3be3f3756ca5fdcacbbdde2576e9a5feac7ca0054b",
+    "hdl/bugs/arithmetic-types/round_saturate_cut.vhd": "57a79dc0d08f12885cc6abef1ecdc8e752008b6286e42b6d933fb6bc2df10ecb",
+    "hdl/bugs/arithmetic-types/round_saturate_resize.vhd": "b816a9e27b90fa60f2bcdf672b89fd1cb5f88ca6de9ce4e03a329df3de1e3ad6",
+    "hdl/bugs/arithmetic-types/round_saturate_wraps.sv": "baadad5fa65db60b12e879cca79b6a93e0f6ed26e9da7b862b91add3d35a0396",
+    "hdl/sv/arithmetic-types/average.sv": "c99f41cb43c89f1fe8d45a1635b69e6b7c158e1590fd104225dac257f25ce3ba",
+    "hdl/sv/arithmetic-types/fixed_mac.sv": "83ca0387c0b80580790b5674c40ea7a520c17d20c663945c477e570aff75f0fc",
+    "hdl/sv/arithmetic-types/round_saturate.sv": "57864e368a05370bdd37cbe2a3045b39e382e9e2449b7a764a2339ddc02fc168",
+    "hdl/vhdl/arithmetic-types/average.vhd": "c65cd88c62c47d6c01e6e6b7924e8fe5538f90dff88e9e30bbc2def73ef13185",
+    "hdl/vhdl/arithmetic-types/fixed_mac.vhd": "5ff1bcf05b896b6592cf9a31135006fd06253f5b5f3acd137c744f832eafa245",
+    "hdl/vhdl/arithmetic-types/library_round.vhd": "9484135c785087280a9288dc09c7871fc41b4e2e82e0143043b2481a4b770ce3",
+    "hdl/vhdl/arithmetic-types/round_saturate.vhd": "31d3180d886011a6c236602d8c07ac0478a6ea7b791e804537f11af37685b5b3",
+    "labs/arithmetic-types/lab.toml": "bd443effe7b16052d9c700bafe0651d9b4458e1718524e560c12ca4543ba0ba9",
+    "tb/arithmetic-types/test_average.py": "89959d731d05042ef98c8f6c4e5ad2ce53ab0c94091f85554d11ab42e265aa86",
+    "tb/arithmetic-types/test_fixed_mac.py": "97347761562364af5310d887798d2186c92db7097a5e40952c3ad938ebc8a3d5",
+    "tb/arithmetic-types/test_library_round.py": "a95908929d0d510203ca59dc94255215a968c64485d9585cdbecc7eb2cf24651",
+    "tb/arithmetic-types/test_round_saturate.py": "87a630fd517b94d4372a0d45a914343be1b6b206c07f110a2fe544d7b73c51b6"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

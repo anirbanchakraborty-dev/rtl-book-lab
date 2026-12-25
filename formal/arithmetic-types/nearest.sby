@@ -1,0 +1,16 @@
+# The result is the nearest one there is, for all 1,048,576 inputs.
+[options]
+mode bmc
+depth 1
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal round_saturate.sv
+read -formal nearest.sv
+prep -top nearest
+
+[files]
+../../hdl/sv/arithmetic-types/round_saturate.sv
+nearest.sv
