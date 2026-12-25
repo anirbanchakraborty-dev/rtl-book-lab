@@ -10,7 +10,9 @@
     "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
     "hdl/vhdl/arbiters/round_robin.vhd": "8bd7d96d867f21f6372f15f150c89edc417181673119bf8ee40a293a80790eb2",
     "hdl/vhdl/arbiters/stream_arbiter.vhd": "c24782a63335768f9a91e4619c8bef81738c446a5f5b2c57d409c54626b7363e",
-    "labs/verification-plans/lab.toml": "41487761e83a4c1b6053cae7c8fbe9758bf85299bf1356ffdaf86a96414805f1",
+    "labs/verification-plans/lab.toml": "bd99c7bce5439e397951d18840e43614740f99fa197c91318172a60411572060",
+    "tb/verification-plans/coverage_record.py": "56de01cc3f7cf647e529a61fa536088f9b2ca12bd54f4032ffb9b500e7bae4d5",
+    "tb/verification-plans/rules.py": "a0b549dbea85b38485fb54f77812d1d59d0b84a0e5099057569f6a4fb0b76e8b",
     "tb/verification-plans/test_copied_model.py": "1fa19e10af1d682a8a57cd598efb47bf3410c319fb93adc79a13f6bf6eb2537c",
     "tb/verification-plans/test_first_plan.py": "4814b6503d3bd13b1e5679e94b7af4ebabab4a0e62a6e473d5c3880cd9fe9202",
     "tb/verification-plans/test_stream_arbiter.py": "0131c6a727a75e905850c1f15f33dcdc8d9a5e7cbb31e508a7e94f42256f7b29"

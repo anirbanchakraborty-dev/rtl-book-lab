@@ -4,6 +4,7 @@ top = "stream_arbiter"
 sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
 vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
 test = "tb/verification-plans/test_stream_arbiter.py"
+data = ["tb/verification-plans/coverage_record.py", "tb/verification-plans/rules.py"]
 parameters = [{ SOURCE_BITS = 2 }, { SOURCE_BITS = 3 }]
 equivalence = true
 bugs = [
@@ -22,6 +23,7 @@ name = "first_plan"
 sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
 vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
 test = "tb/verification-plans/test_first_plan.py"
+data = ["tb/verification-plans/coverage_record.py"]
 synthesis = false
 
 [[design]]
@@ -30,6 +32,7 @@ name = "first_plan_lost_word"
 sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"]
 vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"]
 test = "tb/verification-plans/test_first_plan.py"
+data = ["tb/verification-plans/coverage_record.py"]
 synthesis = false
 waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
 
@@ -39,6 +42,7 @@ name = "first_plan_stalled_turn"
 sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/stalled_turn.sv"]
 vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/stalled_turn.vhd"]
 test = "tb/verification-plans/test_first_plan.py"
+data = ["tb/verification-plans/coverage_record.py"]
 synthesis = false
 waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
 
@@ -48,6 +52,7 @@ name = "first_plan_counted_turn"
 sv = ["hdl/bugs/verification-plans/counted_turn.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
 vhdl = ["hdl/bugs/verification-plans/counted_turn.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
 test = "tb/verification-plans/test_first_plan.py"
+data = ["tb/verification-plans/coverage_record.py"]
 synthesis = false
 waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
 
@@ -58,5 +63,6 @@ name = "copied_model"
 sv = ["hdl/bugs/verification-plans/counted_turn.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
 vhdl = ["hdl/bugs/verification-plans/counted_turn.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
 test = "tb/verification-plans/test_copied_model.py"
+data = ["tb/verification-plans/coverage_record.py", "tb/verification-plans/rules.py"]
 synthesis = false
 waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
