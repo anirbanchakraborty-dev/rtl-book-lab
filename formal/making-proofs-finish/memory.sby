@@ -1,4 +1,4 @@
-# The promise about the memory, for 256 words of one bit.
+# The promise about the memory, for 256 words of eight bits.
 [options]
 mode prove
 
@@ -8,13 +8,13 @@ abc pdr
 [script]
 read -formal fifo.sv fifo_rules.sv
 hierarchy
-chparam -set ADDR_BITS 8 -set WIDTH 1 fifo fifo_rules
+chparam -set ADDR_BITS 8 -set WIDTH 8 fifo fifo_rules
 proc
 expose fifo/wr_ptr fifo/rd_ptr fifo/write
 expose fifo_rules/following fifo_rules/word fifo_rules/ahead
 chformal -remove fifo_rules
 read -formal fifo_inside.sv
-chparam -set ADDR_BITS 8 -set WIDTH 1 -set CHECK_MEMORY 1 fifo_inside
+chparam -set ADDR_BITS 8 -set WIDTH 8 -set CHECK_MEMORY 1 fifo_inside
 prep -top fifo_inside
 
 [files]
