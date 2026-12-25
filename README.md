@@ -68,6 +68,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | --- | --- |
 | `top` | name of the top module and entity |
 | `sv`, `vhdl` | source files, in the order they compile |
+| `vhdl_standard` | `"2008"`, the default, or `"2019"` for a design that needs the newer standard |
 | `test` | the cocotb test file |
 | `simulators` | any of `verilator`, `icarus`, `nvc`, `ghdl` (all four by default) |
 | `parameters` | the settings to try, such as `[{ WIDTH = 8 }, { WIDTH = 1 }]`. Every stage but the proof runs at each of them |

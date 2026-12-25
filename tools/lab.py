@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+STANDARDS = ("2008", "2019")
 LANGUAGE = {"verilator": "sv", "icarus": "sv", "nvc": "vhdl", "ghdl": "vhdl"}
 
 
@@ -21,6 +22,7 @@ class Design:
     top: str
     sv: list[str] = field(default_factory=list)
     vhdl: list[str] = field(default_factory=list)
+    vhdl_standard: str = "2008"
     test: str = ""
     bugs: list[dict] = field(default_factory=list)
     simulators: list[str] = field(default_factory=lambda: list(LANGUAGE))
@@ -46,7 +48,13 @@ class Design:
         """Verilator's options for the warnings this design is allowed."""
         return [f"-Wno-{waiver['check']}" for waiver in self.waivers]
 
+    def standard(self, tool):
+        """The option that chooses the VHDL standard. NVC takes four digits, GHDL two."""
+        return "--std=" + (self.vhdl_standard if tool == "nvc" else self.vhdl_standard[2:])
+
     def __post_init__(self):
+        if self.vhdl_standard not in STANDARDS:
+            raise ValueError(f"{self.top}: no VHDL standard {self.vhdl_standard}, only {' and '.join(STANDARDS)}")
         unknown = set(self.simulators) - set(LANGUAGE)
         if unknown:
             raise ValueError(f"{self.top}: unknown simulator {', '.join(sorted(unknown))}")
@@ -177,8 +185,8 @@ def simulate(job):
         # A register nothing has set starts at a random value, as a real one does.
         "verilator": {"timescale": ("1ns", "1ps"), "build_args": ["--x-initial", "unique"]},
         "icarus": {"timescale": ("1ns", "1ps")},
-        "nvc": {"build_args": ["--std=2008"]},
-        "ghdl": {"build_args": ["--std=08"]},
+        "nvc": {"build_args": [job["standard"]]},
+        "ghdl": {"build_args": [job["standard"]]},
     }[job["simulator"]]
     if job["simulator"] == "verilator":
         settings["build_args"] += job["waived"]
@@ -204,7 +212,7 @@ def simulate(job):
         build_dir=build,
         test_dir=build,
         results_xml=str(build / "results.xml"),
-        **({"test_args": ["--std=08"]} if job["simulator"] == "ghdl" else {}),
+        **({"test_args": [job["standard"]]} if job["simulator"] == "ghdl" else {}),
         **({"timescale": ("1ns", "1ps")} if "timescale" in settings else {}),
     )
 

@@ -109,12 +109,12 @@ def lint(run, design):
         def nvc():
             folder = run.workspace(design.folder, "lint-nvc")
             return run.tool(
-                ["nvc", "--std=2008", f"--work=work:{folder / 'work'}", "-a", *absolute(design.vhdl)], folder
+                ["nvc", design.standard("nvc"), f"--work=work:{folder / 'work'}", "-a", *absolute(design.vhdl)], folder
             )
 
         def ghdl():
             folder = run.workspace(design.folder, "lint-ghdl")
-            return run.tool(["ghdl", "-a", "--std=08", f"--workdir={folder}", *absolute(design.vhdl)], folder)
+            return run.tool(["ghdl", "-a", design.standard("ghdl"), f"--workdir={folder}", *absolute(design.vhdl)], folder)
 
         yield f"{design.label} nvc", nvc
         yield f"{design.label} ghdl", ghdl
@@ -133,6 +133,7 @@ def simulation(run, design, simulator, files, folder, warnings_stop=True):
         "warnings_stop": warnings_stop,
         "waived": design.waived(),
         "parameters": design.parameters,
+        "standard": design.standard(simulator),
     }
     _, output = run.tool([sys.executable, ROOT / "tools" / "lab.py", json.dumps(job)], folder)
     return (folder / "built").exists(), lab.read_results(folder / "results.xml"), output
@@ -203,14 +204,14 @@ def netlist(run, design, language, folder, memories=False):
     script = "{read}; " + prepare.format(top=design.top) + f"; write_rtlil {folder / 'design.il'}"
     if language == "vhdl":
         passed, output = run.tool(
-            ["ghdl", "-a", "--std=08", f"--workdir={folder}", *absolute(design.vhdl)], folder, cwd=folder
+            ["ghdl", "-a", design.standard("ghdl"), f"--workdir={folder}", *absolute(design.vhdl)], folder, cwd=folder
         )
         if passed:
             # GHDL writes the Verilog to standard output and its notes to standard error.
             with open(source, "w") as verilog, open(folder / "ghdl-notes.txt", "w") as notes:
                 passed = (
                     subprocess.run(
-                        ["ghdl", "synth", "--std=08", f"--workdir={folder}", "--out=verilog"]
+                        ["ghdl", "synth", design.standard("ghdl"), f"--workdir={folder}", "--out=verilog"]
                         + [*options("-g", design), design.top],
                         cwd=folder,
                         stdout=verilog,

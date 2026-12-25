@@ -1,0 +1,4 @@
+[[design]]
+top = "views"
+vhdl = ["tests/fixtures/views/views.vhd"]
+vhdl_standard = "2015"

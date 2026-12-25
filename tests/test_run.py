@@ -135,6 +135,17 @@ def test_a_waived_warning_does_not_stop_the_simulation():
     assert r.returncode == 0
 
 
+def test_a_design_in_vhdl_2019_passes_every_stage():
+    r = run("views")
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_a_vhdl_standard_the_tools_lack_is_refused():
+    r = run("wrong_standard")
+    assert r.returncode == 2
+    assert "views: no VHDL standard 2015" in r.stdout
+
+
 def test_a_design_that_meets_its_clock_passes():
     r = run("timed")
     assert "pass  timing counter sv: " in r.stdout, r.stdout + r.stderr

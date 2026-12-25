@@ -1,0 +1,8 @@
+# A mode view is new in VHDL-2019, so no stage may read this file as VHDL-2008.
+[[design]]
+top = "views"
+vhdl = ["tests/fixtures/views/views.vhd"]
+vhdl_standard = "2019"
+test = "tests/fixtures/views/test_views.py"
+simulators = ["nvc", "ghdl"]
+gates = true
