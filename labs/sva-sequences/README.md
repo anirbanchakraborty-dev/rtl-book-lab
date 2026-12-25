@@ -5,7 +5,7 @@ A small design that counts the ones of an 8-bit word, one bit per clock, and a m
 | Design | What it checks | Planted faults |
 | --- | --- | --- |
 | `ones_watched` | the result comes after eight clocks, is the number of ones, and stays until it is taken, and the counter takes no word before that | four, two of which the test does not see |
-| `sequence_forms` | fourteen rules in SystemVerilog, compared with a model in Python over 2,000 random clocks | none |
+| `sequence_forms` | fourteen forms of rule in SystemVerilog, compared with a model in Python over 2,000 random clocks | none |
 
 ```bash
 uv run tools/run.py sva-sequences

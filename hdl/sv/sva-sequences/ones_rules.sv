@@ -30,9 +30,8 @@ module ones_rules (
 
   // listing:closed
   closed_while_busy :
-  assert property (@(posedge clk) disable iff (rst) $fell(
-      in_ready
-  ) |-> !in_ready until_with out_valid)
+  assert property (@(posedge clk) disable iff (rst)
+      in_valid && in_ready |=> !in_ready until_with out_valid)
   else $error("ready came back too soon");
   // end:closed
 

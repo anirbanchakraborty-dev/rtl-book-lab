@@ -18,7 +18,7 @@ bugs = [
   { language = "vhdl", files = ["hdl/bugs/sva-sequences/ready_too_soon.vhd", "hdl/vhdl/sva-sequences/ones_rules.vhd", "hdl/vhdl/sva-sequences/ones_watched.vhd"] },
 ]
 
-# Ten forms of rule against a reference in Python. Icarus Verilog refuses them all, and VHDL has no such statement of its own.
+# Ten forms of rule against a reference in Python. Icarus Verilog refuses them all, and the forms of VHDL are in the lab psl-for-vhdl.
 [[design]]
 top = "sequence_forms"
 sv = ["hdl/sv/sva-sequences/sequence_forms.sv"]
