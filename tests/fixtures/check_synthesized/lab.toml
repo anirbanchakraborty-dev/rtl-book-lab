@@ -1,0 +1,6 @@
+[[design]]
+top = "below"
+sv = ["tests/fixtures/check_synthesized/below.sv"]
+vhdl = ["tests/fixtures/check_synthesized/below.vhd"]
+test = "tests/fixtures/check_synthesized/test_below.py"
+equivalence = true

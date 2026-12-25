@@ -319,3 +319,9 @@ def test_a_bug_that_only_a_check_in_the_design_sees_is_caught():
     for simulator in ("verilator", "icarus", "nvc", "ghdl"):
         assert f"pass  bug    limit {simulator}" in r.stdout, r.stdout + r.stderr
     assert r.stdout.count("caught by a check in the design") == 4, r.stdout
+
+
+def test_a_check_in_the_design_leaves_no_trace_in_the_circuit():
+    done = run("check_synthesized")
+    assert done.returncode == 0, done.stdout
+    assert "pass  equiv  below sv = vhdl" in done.stdout

@@ -251,7 +251,8 @@ def verilog_from_vhdl(run, design, files, top, generics, folder, target):
     # GHDL writes the Verilog to standard output and its notes to standard error.
     with open(target, "w") as verilog, open(folder / "ghdl-notes.txt", "w") as notes:
         done = subprocess.run(
-            ["ghdl", "synth", design.standard("ghdl"), f"--workdir={folder}", "--out=verilog"]
+            # An assertion checks the circuit and is no part of it, so --no-formal leaves it out.
+            ["ghdl", "synth", "--no-formal", design.standard("ghdl"), f"--workdir={folder}", "--out=verilog"]
             + ["-g" + pair for pair in lab.setting(generics)]
             + [top],
             cwd=folder,
