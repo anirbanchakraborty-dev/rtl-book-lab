@@ -1,0 +1,21 @@
+# A word is followed from the last place of the VHDL FIFO.
+[options]
+mode cover
+depth 12
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py fifo_proof fifo.vhd fifo_count.vhd fifo_ram.vhd stream_contract.vhd fifo_rules.vhd fifo_proof.vhd
+read -formal fifo_proof.v
+prep -top fifo_proof
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/synchronous-fifo/fifo.vhd
+../../hdl/vhdl/synchronous-fifo/fifo_count.vhd
+../../hdl/vhdl/synchronous-fifo/fifo_ram.vhd
+../interface-contracts/stream_contract.vhd
+fifo_rules.vhd
+fifo_proof.vhd

@@ -1,0 +1,54 @@
+# The lab of the chapter Proving a FIFO.
+
+[[design]]
+top = "fifo"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd"]
+test = "tb/synchronous-fifo/test_fifo.py"
+proof = [
+  "formal/proving-a-fifo/pointers.sby",
+  "formal/proving-a-fifo/eight_words.sby",
+  "formal/proving-a-fifo/longest_way.sby",
+  "formal/proving-a-fifo/nobody_chosen.sby",
+  "formal/proving-a-fifo/overwrites.sby",
+  "formal/proving-a-fifo/pointers_psl.sby",
+  "formal/proving-a-fifo/longest_way_psl.sby",
+  "formal/proving-a-fifo/overwrites_psl.sby",
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/proving-a-fifo/fifo.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/proving-a-fifo/fifo.vhd"] },
+]
+
+[[design]]
+top = "fifo_count"
+sv = ["hdl/sv/synchronous-fifo/fifo_count.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_count.vhd"]
+test = "tb/synchronous-fifo/test_fifo.py"
+proof = [
+  "formal/proving-a-fifo/counter.sby",
+  "formal/proving-a-fifo/other_order.sby",
+  "formal/proving-a-fifo/counter_psl.sby",
+  "formal/proving-a-fifo/other_order_psl.sby",
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/proving-a-fifo/fifo_count.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/proving-a-fifo/fifo_count.vhd"] },
+]
+
+[[design]]
+top = "fifo_ram"
+sv = ["hdl/sv/synchronous-fifo/fifo_ram.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd"]
+test = "tb/synchronous-fifo/test_fifo.py"
+proof = [
+  "formal/proving-a-fifo/clocked_read.sby",
+  "formal/proving-a-fifo/slow_read.sby",
+  "formal/proving-a-fifo/clocked_read_psl.sby",
+  "formal/proving-a-fifo/slow_read_psl.sby",
+]
+parameters = [{ ADDR_BITS = 3, WIDTH = 8 }]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/synchronous-fifo/fifo_ram.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/synchronous-fifo/fifo_ram.vhd"] },
+]

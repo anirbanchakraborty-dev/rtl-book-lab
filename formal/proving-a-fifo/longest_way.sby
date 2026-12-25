@@ -1,0 +1,20 @@
+# A word is followed from the last place of the FIFO.
+[options]
+mode cover
+depth 12
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal fifo.sv fifo_count.sv fifo_ram.sv
+read -formal stream_contract.sv fifo_rules.sv fifo_proof.sv
+prep -top fifo_proof
+
+[files]
+../../hdl/sv/synchronous-fifo/fifo.sv
+../../hdl/sv/synchronous-fifo/fifo_count.sv
+../../hdl/sv/synchronous-fifo/fifo_ram.sv
+../interface-contracts/stream_contract.sv
+fifo_rules.sv
+fifo_proof.sv
