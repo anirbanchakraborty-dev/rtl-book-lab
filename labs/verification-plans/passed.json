@@ -1,0 +1,26 @@
+{
+  "files": {
+    "hdl/bugs/verification-plans/counted_turn.sv": "150bd6a46a1a0fc44729beeb2a55b7dc72a5a45ae090f07cff8eadc2bef40471",
+    "hdl/bugs/verification-plans/counted_turn.vhd": "7934f6c88233890dad73c8c1eccb0c6d41430c294eefb6889f7e6916c13db071",
+    "hdl/bugs/verification-plans/lost_word.sv": "fc8eff0b456a6f9e448ea52c26435d6be0a6a36b71d74be23bf3bf043464b3a1",
+    "hdl/bugs/verification-plans/lost_word.vhd": "e5692501ee202907ab6f1b1ec2acd7ef76d4545a63d965adbbf4a282edb89da3",
+    "hdl/bugs/verification-plans/stalled_turn.sv": "95f3f9e046f3c99989491435ae907a4f04afe94963e10cae07a3dca579dc3876",
+    "hdl/bugs/verification-plans/stalled_turn.vhd": "62fb80399b3d77dbe755ddb81b990ed13d8b21685f884626d2b3f3e69d063b22",
+    "hdl/sv/arbiters/round_robin.sv": "b024ca3d845375d2a3f0d68dbd876a187302a78e62fe8d6ed64c2592ea3f2752",
+    "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
+    "hdl/vhdl/arbiters/round_robin.vhd": "8bd7d96d867f21f6372f15f150c89edc417181673119bf8ee40a293a80790eb2",
+    "hdl/vhdl/arbiters/stream_arbiter.vhd": "c24782a63335768f9a91e4619c8bef81738c446a5f5b2c57d409c54626b7363e",
+    "labs/verification-plans/lab.toml": "41487761e83a4c1b6053cae7c8fbe9758bf85299bf1356ffdaf86a96414805f1",
+    "tb/verification-plans/test_copied_model.py": "1fa19e10af1d682a8a57cd598efb47bf3410c319fb93adc79a13f6bf6eb2537c",
+    "tb/verification-plans/test_first_plan.py": "4814b6503d3bd13b1e5679e94b7af4ebabab4a0e62a6e473d5c3880cd9fe9202",
+    "tb/verification-plans/test_stream_arbiter.py": "0131c6a727a75e905850c1f15f33dcdc8d9a5e7cbb31e508a7e94f42256f7b29"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

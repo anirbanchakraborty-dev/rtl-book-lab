@@ -1,0 +1,62 @@
+# The stream arbiter of the arbiters lab, checked by the tests of the second plan.
+[[design]]
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/verification-plans/test_stream_arbiter.py"
+parameters = [{ SOURCE_BITS = 2 }, { SOURCE_BITS = 3 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/stalled_turn.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/stalled_turn.vhd"] },
+  { language = "sv", files = ["hdl/bugs/verification-plans/counted_turn.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/verification-plans/counted_turn.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+]
+
+# The tests of the first plan pass, on the good design and on each of the faulty ones.
+[[design]]
+top = "stream_arbiter"
+name = "first_plan"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/verification-plans/test_first_plan.py"
+synthesis = false
+
+[[design]]
+top = "stream_arbiter"
+name = "first_plan_lost_word"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"]
+test = "tb/verification-plans/test_first_plan.py"
+synthesis = false
+waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
+
+[[design]]
+top = "stream_arbiter"
+name = "first_plan_stalled_turn"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/stalled_turn.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/stalled_turn.vhd"]
+test = "tb/verification-plans/test_first_plan.py"
+synthesis = false
+waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
+
+[[design]]
+top = "stream_arbiter"
+name = "first_plan_counted_turn"
+sv = ["hdl/bugs/verification-plans/counted_turn.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/bugs/verification-plans/counted_turn.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/verification-plans/test_first_plan.py"
+synthesis = false
+waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
+
+# A model that copies the fault of the design agrees with it.
+[[design]]
+top = "stream_arbiter"
+name = "copied_model"
+sv = ["hdl/bugs/verification-plans/counted_turn.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/bugs/verification-plans/counted_turn.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/verification-plans/test_copied_model.py"
+synthesis = false
+waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
