@@ -1,0 +1,63 @@
+# The arbiter under the weighted traffic. Four of Verilator's 184 toggle points can't be reached, and neither can one of
+# NVC's 20 expression points. NVC doesn't count the inputs that cocotb drives, so its toggle figure gets no goal.
+[[design]]
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/constrained-random/test_weighted.py"
+data = ["tb/constrained-random/traffic.py", "tb/constrained-random/seeds.py", "tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+coverage = { verilator = { line = 100, branch = 100, expr = 100, toggle = 97 }, nvc = { statement = 100, branch = 100, expression = 95 } }
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/constrained-random/long_stall.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/constrained-random/long_stall.vhd"] },
+]
+
+# Three words are enough for every line.
+[[design]]
+top = "stream_arbiter"
+name = "one_input"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/code-coverage/test_one.py"
+data = ["tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+coverage = { verilator = { line = 100 }, nvc = { statement = 100 } }
+
+# The same three words on an arbiter that loses words. The test passes, and every line is covered.
+[[design]]
+top = "stream_arbiter"
+name = "one_input_lost"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"]
+test = "tb/code-coverage/test_one.py"
+data = ["tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+coverage = { verilator = { line = 100 }, nvc = { statement = 100 } }
+waivers = [{ check = "DECLFILENAME", reason = "the faulty file carries the name of its fault and the module keeps its own" }]
+
+# A fault that the plain traffic misses. The expression points show which condition never came up.
+[[design]]
+top = "stream_arbiter"
+name = "plain_long_stall"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/constrained-random/long_stall.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/constrained-random/long_stall.vhd"]
+test = "tb/constrained-random/test_plain.py"
+data = ["tb/constrained-random/traffic.py", "tb/constrained-random/seeds.py", "tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+coverage = { verilator = { line = 100 }, nvc = { statement = 100 } }
+waivers = [{ check = "DECLFILENAME", reason = "the faulty file carries the name of its fault and the module keeps its own" }]
+
+# A fault that the weighted traffic misses although every line, branch and expression is covered.
+[[design]]
+top = "stream_arbiter"
+name = "weighted_turn_slept"
+sv = ["hdl/bugs/functional-coverage/turn_slept.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/bugs/functional-coverage/turn_slept.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/constrained-random/test_weighted.py"
+data = ["tb/constrained-random/traffic.py", "tb/constrained-random/seeds.py", "tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+coverage = { verilator = { line = 100, branch = 100, expr = 100 }, nvc = { statement = 100, branch = 100, expression = 100 } }
+waivers = [{ check = "DECLFILENAME", reason = "the faulty file carries the name of its fault and the module keeps its own" }]
