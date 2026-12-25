@@ -8,7 +8,7 @@
     "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
     "hdl/vhdl/mixed-language-projects/reading_queue.vhd": "a9decf466b95e6f6dd4d6da9708b7fd67abfda7220fab92707343d31e2400e39",
     "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
-    "labs/mixed-language-projects/lab.toml": "795896295dcb11356ec8b313afe0586298f389f4c12ee80e03a01b030bb9f5fa",
+    "labs/mixed-language-projects/lab.toml": "861c7eb78038bb26462a86218b04f18971ed77b2931cd5ceb9fc88c29a845a50",
     "tb/mixed-language-projects/test_reading_queue.py": "f8ff80141ac2c64a48e3e018c2e091c181c02d9b7837963221d7267eb256cb3f"
   },
   "tools": {

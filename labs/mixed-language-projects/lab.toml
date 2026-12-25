@@ -9,7 +9,7 @@ vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd", "hdl/vhdl/mixed-language-projects/
 test = "tb/mixed-language-projects/test_reading_queue.py"
 equivalence = true
 waivers = [
-  { check = "BLKSEQ", reason = "GHDL writes the FIFO's memory with a blocking assignment, and the word written in a clock is never the word read in it" },
+  { check = "BLKSEQ", reason = "GHDL writes the FIFO's memory with a blocking assignment, and a word is written where the read pointer points only while the FIFO is empty and its output is not valid" },
 ]
 bugs = [
   { language = "sv", files = ["hdl/bugs/mixed-language-projects/narrow_wire.sv"] },
