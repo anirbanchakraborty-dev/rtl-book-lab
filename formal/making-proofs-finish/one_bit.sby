@@ -9,6 +9,7 @@ abc pdr
 read -formal fifo.sv
 hierarchy -top fifo
 proc
+memory_collect
 select -assert-none fifo/o:in_ready fifo/o:out_valid fifo/o:count %u %u %ci* fifo/i:in_data %i
 design -reset
 read -formal fifo.sv fifo_count.sv fifo_ram.sv
