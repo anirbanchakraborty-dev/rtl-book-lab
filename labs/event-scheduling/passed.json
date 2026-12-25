@@ -1,0 +1,26 @@
+{
+  "files": {
+    "hdl/bugs/event-scheduling/one_clock_divided.sv": "afc58dd1fbdfe3d8ad4a0d96d52d3305d59f4c3c45dd205a70330eb23a2b4a28",
+    "hdl/bugs/event-scheduling/one_clock_divided.vhd": "9513d300a5a6e16b57134753acf28266fc347e921e81dc76c77965d17a539f94",
+    "hdl/bugs/event-scheduling/one_clock_wrong_half.sv": "3bb52a554b831036e9e7bcba0253667b2e7ad04d4e1200e845619797d64cfb8f",
+    "hdl/bugs/event-scheduling/one_clock_wrong_half.vhd": "73420ac4e829fd495590ec876edde44709a77534ef4e27125f6cd16e0b514728",
+    "hdl/sv/event-scheduling/copied_clock.sv": "3141026272e562641e2a5b6b404c78d224544ced9a3b4c1d63f9e75de599ef87",
+    "hdl/sv/event-scheduling/one_clock.sv": "31d796c37679f3549468d51b299171f16d4a3409c7333256deddea4a1c0b773c",
+    "hdl/sv/event-scheduling/zero_pulse.sv": "353865c055eab75be50f9e0a5f3f8feaba3507f25eb9aaee6922b1b184fe0edd",
+    "hdl/vhdl/event-scheduling/copied_clock.vhd": "ac86023f7f7a3501a8f6589d35c6de60c220135fac7b698a6a620186c357758e",
+    "hdl/vhdl/event-scheduling/one_clock.vhd": "dbdef01e92102e7f14fdd25fe5dcbd145258163404302137465f381622c0f8ea",
+    "hdl/vhdl/event-scheduling/zero_pulse.vhd": "4d657ba8637f4cb8ee377a06785441e224b717b8697ec26bae44df84e3d35b1b",
+    "labs/event-scheduling/lab.toml": "191d78776c9526acdaa8308bba6fc3724432b98a10d5a22bf07e251ceda3e4a3",
+    "tb/event-scheduling/test_copied_clock.py": "50202091b2b719bf76afba74eb42076ce7e83acdc7a00d34ecf8d40d1cde0808",
+    "tb/event-scheduling/test_one_clock.py": "3285fd34786e10dfe279896e2626ad732ac0d189fc55b88586c991244374b163",
+    "tb/event-scheduling/test_zero_pulse.py": "7d9ee0c2d43da0ac54724eec8768e57a7c9ad35575ab6c3ee2b627a847e19f5d"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

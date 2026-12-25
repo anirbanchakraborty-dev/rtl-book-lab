@@ -1,0 +1,27 @@
+[[design]]
+top = "copied_clock"
+sv = ["hdl/sv/event-scheduling/copied_clock.sv"]
+vhdl = ["hdl/vhdl/event-scheduling/copied_clock.vhd"]
+test = "tb/event-scheduling/test_copied_clock.py"
+equivalence = true
+
+[[design]]
+top = "zero_pulse"
+sv = ["hdl/sv/event-scheduling/zero_pulse.sv"]
+vhdl = ["hdl/vhdl/event-scheduling/zero_pulse.vhd"]
+test = "tb/event-scheduling/test_zero_pulse.py"
+synthesis = false
+waivers = [{ check = "PROCASSINIT", reason = "The counter has no reset, so its starting value stands in the declaration." }]
+
+[[design]]
+top = "one_clock"
+sv = ["hdl/sv/event-scheduling/one_clock.sv"]
+vhdl = ["hdl/vhdl/event-scheduling/one_clock.vhd"]
+test = "tb/event-scheduling/test_one_clock.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/event-scheduling/one_clock_divided.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/event-scheduling/one_clock_divided.vhd"] },
+  { language = "sv", files = ["hdl/bugs/event-scheduling/one_clock_wrong_half.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/event-scheduling/one_clock_wrong_half.vhd"] },
+]
