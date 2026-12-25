@@ -1,0 +1,28 @@
+# Sequences and Properties Over Time: a counter of ones whose rules stretch over nine clocks.
+
+[[design]]
+top = "ones_watched"
+sv = ["hdl/sv/sva-sequences/serial_ones.sv", "hdl/sv/sva-sequences/ones_rules.sv", "hdl/sv/sva-sequences/ones_watched.sv"]
+vhdl = ["hdl/vhdl/sva-sequences/serial_ones.vhd", "hdl/vhdl/sva-sequences/ones_rules.vhd", "hdl/vhdl/sva-sequences/ones_watched.vhd"]
+simulators = ["verilator", "nvc", "ghdl"]
+test = "tb/sva-sequences/test_ones.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/sva-sequences/early_finish.sv", "hdl/sv/sva-sequences/ones_rules.sv", "hdl/sv/sva-sequences/ones_watched.sv"] },
+  { language = "sv", files = ["hdl/bugs/sva-sequences/early_offer.sv", "hdl/sv/sva-sequences/ones_rules.sv", "hdl/sv/sva-sequences/ones_watched.sv"] },
+  { language = "sv", files = ["hdl/bugs/sva-sequences/offer_dropped.sv", "hdl/sv/sva-sequences/ones_rules.sv", "hdl/sv/sva-sequences/ones_watched.sv"] },
+  { language = "sv", files = ["hdl/bugs/sva-sequences/ready_too_soon.sv", "hdl/sv/sva-sequences/ones_rules.sv", "hdl/sv/sva-sequences/ones_watched.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/sva-sequences/early_finish.vhd", "hdl/vhdl/sva-sequences/ones_rules.vhd", "hdl/vhdl/sva-sequences/ones_watched.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/sva-sequences/early_offer.vhd", "hdl/vhdl/sva-sequences/ones_rules.vhd", "hdl/vhdl/sva-sequences/ones_watched.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/sva-sequences/offer_dropped.vhd", "hdl/vhdl/sva-sequences/ones_rules.vhd", "hdl/vhdl/sva-sequences/ones_watched.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/sva-sequences/ready_too_soon.vhd", "hdl/vhdl/sva-sequences/ones_rules.vhd", "hdl/vhdl/sva-sequences/ones_watched.vhd"] },
+]
+
+# Ten forms of rule against a reference in Python. Icarus Verilog refuses them all, and VHDL has no such statement of its own.
+[[design]]
+top = "sequence_forms"
+sv = ["hdl/sv/sva-sequences/sequence_forms.sv"]
+simulators = ["verilator"]
+test = "tb/sva-sequences/test_forms.py"
+data = ["tb/sva-sequences/forms.py"]
+synthesis = false
