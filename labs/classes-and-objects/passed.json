@@ -1,0 +1,16 @@
+{
+  "files": {
+    "hdl/bugs/multiply-divide/serial_multiplier.sv": "8a942a75de4361b156d542d5f28c342455fdfeb2324b38dbede478b8553be915",
+    "hdl/bugs/testbenches-in-systemverilog/product_leaves.sv": "29bae6c88d139c7c3aa6bab88defb9788a7f4315840111645351d008903f3a76",
+    "hdl/sv/multiply-divide/serial_multiplier.sv": "2ad138dbd26b5eeb856e90d9873a7d18d193e0c58518e1cb44e36fc4fe090798",
+    "labs/classes-and-objects/lab.toml": "87001f2617e4faab0305c09ce14c7255d46382cfc28f033fd84a03796a414e4e",
+    "tb/classes-and-objects/classes_tb.sv": "aeeacc9d6b085972532069fd1cc4e7254e6a94e0b17ca21cbe8cebeae79361e6",
+    "tb/classes-and-objects/handles_tb.sv": "e8033f122dafb3787287d77164f361cc345e16a9e2f738931ab86060e1672004",
+    "tb/classes-and-objects/multiplications.sv": "9a1060b0ea42447f07c4c80d42cd49df9265e7ef6edbe11416c8b7fef28f1438",
+    "tb/classes-and-objects/virtual_forgotten.sv": "0aa6a5673d6ff058abfe89f4cff648d2cbd6a14e0c3fbd6241dc5093b86e7595"
+  },
+  "tools": {
+    "verilator": "5.054"
+  },
+  "date": "2026-12-25"
+}

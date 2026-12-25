@@ -1,0 +1,23 @@
+[[testbench]]
+top = "handles_tb"
+tb = ["tb/classes-and-objects/handles_tb.sv"]
+sv = ["tb/classes-and-objects/multiplications.sv"]
+bugs = [{ files = ["tb/classes-and-objects/virtual_forgotten.sv"] }]
+waivers = [
+  { check = "VARHIDDEN", reason = "The arguments of new carry the names of the members on purpose, and this. tells them apart" },
+]
+
+[[testbench]]
+top = "classes_tb"
+tb = ["tb/classes-and-objects/classes_tb.sv"]
+sv = ["tb/classes-and-objects/multiplications.sv", "hdl/sv/multiply-divide/serial_multiplier.sv"]
+bugs = [
+  { files = ["tb/classes-and-objects/multiplications.sv", "hdl/bugs/multiply-divide/serial_multiplier.sv"] },
+  { files = ["tb/classes-and-objects/multiplications.sv", "hdl/bugs/testbenches-in-systemverilog/product_leaves.sv"] },
+  { files = ["tb/classes-and-objects/virtual_forgotten.sv", "hdl/sv/multiply-divide/serial_multiplier.sv"] },
+]
+waivers = [
+  { check = "VARHIDDEN", reason = "The arguments of new carry the names of the members on purpose, and this. tells them apart" },
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not count a clocking block's outputs as used" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not count a clocking block's inputs as driven" },
+]
