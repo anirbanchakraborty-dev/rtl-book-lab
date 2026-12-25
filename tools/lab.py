@@ -73,6 +73,10 @@ class Design:
                 raise ValueError(f"{self.top}: a bug found in the gates needs gates = true")
             if not self.simulators_for(bug["language"]):
                 raise ValueError(f"{self.top}: no simulator runs the {bug['language']} bug")
+            wrong = set(bug.get("simulators", [])) - set(self.simulators_for(bug["language"]))
+            if wrong:
+                names = ", ".join(sorted(wrong))
+                raise ValueError(f"{self.top}: {names} does not run the {bug['language']} bug")
 
     def sources(self, language):
         return [*self.sv, *self.made] if language == "sv" else self.vhdl
@@ -82,6 +86,9 @@ class Design:
 
     def simulators_for(self, language):
         return [s for s in self.simulators if LANGUAGE[s] == language and self.sources(language)]
+
+    def simulators_for_bug(self, bug):
+        return [s for s in self.simulators_for(bug["language"]) if s in bug.get("simulators", [s])]
 
     def files(self):
         names = [*self.sv, *self.vhdl, *self.proof, *self.data]

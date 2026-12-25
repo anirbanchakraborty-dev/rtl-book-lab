@@ -74,7 +74,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `test` | the cocotb test file |
 | `simulators` | any of `verilator`, `icarus`, `nvc`, `ghdl` (all four by default); the lint stage leaves out the others too |
 | `parameters` | the settings to try, such as `[{ WIDTH = 8 }, { WIDTH = 1 }]`. Every stage but the proof runs at each of them |
-| `bugs` | versions with a planted bug, each with its language and files, and with the setting that shows the bug where that is not the first one |
+| `bugs` | versions with a planted bug, each with its language and files, with the setting that shows the bug where that is not the first one, and with `simulators` where only some of them can show it |
 | `synthesis` | `false` for code that only a simulator can run |
 | `gates` | whether to run the test again on the gates that Yosys makes. A bug marked `found = "gates"` has to pass as source and fail there |
 | `equivalence` | whether to prove that the two languages agree. Registers are paired by name, so a generate block carries the same label in both languages |

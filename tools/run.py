@@ -165,7 +165,7 @@ def bug(run, design):
     for index, entry in enumerate(design.bugs):
         if "found" in entry:
             continue  # the gates stage looks for this one
-        for simulator in design.simulators_for(entry["language"]):
+        for simulator in design.simulators_for_bug(entry):
 
             def job(entry=entry, simulator=simulator, index=index):
                 folder = run.workspace(design.folder, f"bug-{index}-{simulator}")
@@ -344,7 +344,7 @@ def gates(run, design):
 
         def bug_job(entry=entry, index=index):
             language = entry["language"]
-            for simulator in design.simulators_for(language):
+            for simulator in design.simulators_for_bug(entry):
                 folder = run.workspace(design.folder, f"gates-bug-{index}-{simulator}")
                 built, results, output = simulation(
                     run, design, simulator, design.with_bug(entry), folder, warnings_stop=False
