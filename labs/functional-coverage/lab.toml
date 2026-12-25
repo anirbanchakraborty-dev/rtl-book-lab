@@ -1,0 +1,30 @@
+[[design]]
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/functional-coverage/test_rounds.py"
+data = ["tb/functional-coverage/bins.py", "tb/functional-coverage/arbiter_coverage.py", "tb/functional-coverage/covered.py", "tb/constrained-random/traffic.py", "tb/constrained-random/seeds.py", "tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/functional-coverage/turn_slept.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/functional-coverage/turn_slept.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+]
+
+# The traffic of the last lab. It never reaches the bins in which the planted fault shows, so no fault is listed here.
+[[design]]
+top = "stream_arbiter"
+name = "before"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/functional-coverage/test_before.py"
+data = ["tb/functional-coverage/bins.py", "tb/functional-coverage/arbiter_coverage.py", "tb/functional-coverage/covered.py", "tb/constrained-random/traffic.py", "tb/constrained-random/seeds.py", "tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+
+# The same cross as a covergroup. Of the four simulators only Verilator runs one, and VHDL has no such statement.
+[[design]]
+top = "covered_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv", "hdl/sv/functional-coverage/covered_arbiter.sv"]
+simulators = ["verilator"]
+test = "tb/functional-coverage/test_covergroup.py"
+data = ["tb/functional-coverage/bins.py", "tb/functional-coverage/arbiter_coverage.py", "tb/functional-coverage/covered.py", "tb/constrained-random/traffic.py", "tb/constrained-random/seeds.py", "tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false

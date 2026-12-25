@@ -1,0 +1,33 @@
+{
+  "files": {
+    "hdl/bugs/functional-coverage/turn_slept.sv": "cc81effb7502d3e04f68e571a6cf7137979396c55767b6b5545a006007a317ea",
+    "hdl/bugs/functional-coverage/turn_slept.vhd": "bbb2fe9ea902af93e22f6ef5775437d9d6c6cb0d6e17809693b73198b36f908b",
+    "hdl/sv/arbiters/round_robin.sv": "b024ca3d845375d2a3f0d68dbd876a187302a78e62fe8d6ed64c2592ea3f2752",
+    "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
+    "hdl/sv/functional-coverage/covered_arbiter.sv": "38d7900e530c4bc51f9042e5bcf28fca110dcd2d63acdd32ef280f508d9549a3",
+    "hdl/vhdl/arbiters/round_robin.vhd": "8bd7d96d867f21f6372f15f150c89edc417181673119bf8ee40a293a80790eb2",
+    "hdl/vhdl/arbiters/stream_arbiter.vhd": "c24782a63335768f9a91e4619c8bef81738c446a5f5b2c57d409c54626b7363e",
+    "labs/functional-coverage/lab.toml": "ea8c9ec34e9d6bbf5e7703ead355b38b6d550d2eb9991b6ed56fbf7dde597784",
+    "tb/constrained-random/seeds.py": "e1a2e861940ada7736f0c89afb514dff80b26030344e76b8a3315d42a12b6775",
+    "tb/constrained-random/traffic.py": "eb5f633421ca56bfedfa8a6eb0f563904e3033325701bba25437478a0c896e3f",
+    "tb/drivers-and-monitors/stream.py": "dc180ed5dbc50418b4d90149d1de804f7256667a8dad5915f0e4c6da6fd2f3e9",
+    "tb/functional-coverage/arbiter_coverage.py": "34dcd58833bbfda6b57e2ddab43b0e22e72461b21d65281351c28c9499631ecb",
+    "tb/functional-coverage/bins.py": "9e8b03d113d4ecaf72894271fa66c3cacc0e4e100ddc487d2aab8da9db879d19",
+    "tb/functional-coverage/covered.py": "3be546da536b647e0b224c65e9db6e9a0e2ee78160c79036785821c112f2577f",
+    "tb/functional-coverage/test_before.py": "2680a955f281f28ce28ee7a771b3d49aee1d8d3804828b047fe8f40ed19b974f",
+    "tb/functional-coverage/test_covergroup.py": "f628503f63531e1caafaf6939631d7a272534f09d185a0a63e05563f5e43e623",
+    "tb/functional-coverage/test_rounds.py": "900ee963c1e228417b8074c6b51f639a0b1c236fe00c28b17c3acb77307b8f56",
+    "tb/scoreboards/bench.py": "7af9b408e1b0b3116d9edfd406be0673e0f3ae947b77db271e0f64cde102c05a",
+    "tb/scoreboards/scoreboard.py": "227f653831c08e25cc9adacc49120ec46567e19f005ded708afa4f47c3966676",
+    "tb/verification-plans/coverage_record.py": "56de01cc3f7cf647e529a61fa536088f9b2ca12bd54f4032ffb9b500e7bae4d5",
+    "tb/verification-plans/rules.py": "bf125f7d7ceace477f2de98438277912a8c617e97cbd225edfb13a25120358c4"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
