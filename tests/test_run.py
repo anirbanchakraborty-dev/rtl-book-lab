@@ -158,6 +158,19 @@ def test_a_vhdl_design_inside_a_systemverilog_top_is_converted():
     assert "ghdl" in record["tools"]
 
 
+def test_a_systemverilog_design_inside_a_vhdl_top_runs_under_its_own_name():
+    r = run("mixed")
+    assert "pass  convert holder-in-vhdl holder" in r.stdout, r.stdout + r.stderr
+    assert "pass  sim    holder-in-vhdl icarus" in r.stdout
+    assert "pass  gates  holder-in-vhdl" in r.stdout
+
+
+def test_two_designs_with_one_name_are_refused():
+    r = run("same_name")
+    assert r.returncode == 2
+    assert "two designs are named step" in r.stdout + r.stderr
+
+
 def test_a_vhdl_design_that_does_not_convert_is_a_failure():
     fails_with("mixed_broken", "FAIL  convert holder step")
     fails_with("mixed_broken", 'no declaration for "b"')

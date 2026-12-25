@@ -67,6 +67,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | Key | Meaning |
 | --- | --- |
 | `top` | name of the top module and entity |
+| `name` | what the runner calls the design and its build folder, `top` by default. Two designs with the same top need one |
 | `sv`, `vhdl` | source files, in the order they compile |
 | `vhdl_standard` | `"2008"`, the default, or `"2019"` for a design that needs the newer standard |
 | `converted` | VHDL designs inside a SystemVerilog one, such as `[{ top = "fifo", vhdl = ["fifo.vhd"], generics = { WIDTH = 12 } }]`. GHDL turns each into Verilog before the first stage |

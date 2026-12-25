@@ -20,6 +20,7 @@ LANGUAGE = {"verilator": "sv", "icarus": "sv", "nvc": "vhdl", "ghdl": "vhdl"}
 @dataclass
 class Design:
     top: str
+    name: str = ""  # what the runner calls the design, the top when empty
     sv: list[str] = field(default_factory=list)
     vhdl: list[str] = field(default_factory=list)
     vhdl_standard: str = "2008"
@@ -40,7 +41,7 @@ class Design:
 
     @property
     def label(self):
-        return " ".join([self.top, *setting(self.parameters)])
+        return " ".join([self.name or self.top, *setting(self.parameters)])
 
     @property
     def folder(self):
@@ -144,6 +145,10 @@ def load(folder):
     designs = [design for entry in table.get("design", []) for design in each_setting(entry)]
     if not designs:
         raise ValueError("lab.toml holds no [[design]]")
+    labels = [design.label for design in designs]
+    for label in labels:
+        if labels.count(label) > 1:
+            raise ValueError(f"two designs are named {label}")
     for design in designs:
         for name in design.files():
             if not (ROOT / name).is_file():

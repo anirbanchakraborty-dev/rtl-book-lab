@@ -1,0 +1,7 @@
+[[design]]
+top = "step"
+sv = ["tests/fixtures/mixed/step.sv"]
+
+[[design]]
+top = "step"
+sv = ["tests/fixtures/mixed/step.sv"]
