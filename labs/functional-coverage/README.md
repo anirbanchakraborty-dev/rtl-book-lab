@@ -16,6 +16,6 @@ uv run tools/run.py functional-coverage
 SEED=4 uv run tools/run.py functional-coverage --stage sim
 ```
 
-With `SEED` set, the tests of the goals are skipped, because one seed alone reaches too little.
+With `SEED` set, the tests of the goals are skipped, because the goals are set for the whole sweep.
 
 There is one faulty version of the round-robin arbiter in each language. It forgets whose turn it is after eight clocks without a request. The fault shows when at least two inputs then ask in the same clock.

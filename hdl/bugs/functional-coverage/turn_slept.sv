@@ -16,12 +16,13 @@ module round_robin #(
   assign first = later != 0 ? later : req;
   assign grant = first & (~first + 1'b1);
 
+  // listing:fault
   always_ff @(posedge clk) begin
     if (rst) begin
       above <= '0;
       quiet <= '0;
     end else if (req == 0) begin
-      // The planted fault: the eighth clock without a request puts the arbiter to sleep, and it forgets the turn.
+      // The planted fault: the eighth clock without a request clears the turn.
       if (quiet == 7) above <= '0;
       else quiet <= quiet + 1'b1;
     end else begin
@@ -29,5 +30,6 @@ module round_robin #(
       if (accept) above <= ~(grant | (grant - 1'b1));
     end
   end
+  // end:fault
 
 endmodule

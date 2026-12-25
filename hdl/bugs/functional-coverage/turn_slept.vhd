@@ -27,6 +27,7 @@ begin
   winner <= first and (not first + 1);
   grant  <= std_logic_vector(winner);
 
+  -- listing:fault
   process (clk)
   begin
     if rising_edge(clk) then
@@ -34,7 +35,7 @@ begin
         above <= (others => '0');
         quiet <= (others => '0');
       elsif unsigned(req) = 0 then
-        -- The planted fault: the eighth clock without a request puts the arbiter to sleep, and it forgets the turn.
+        -- The planted fault: the eighth clock without a request clears the turn.
         if quiet = 7 then
           above <= (others => '0');
         else
@@ -48,5 +49,6 @@ begin
       end if;
     end if;
   end process;
+  -- end:fault
 
 end architecture;

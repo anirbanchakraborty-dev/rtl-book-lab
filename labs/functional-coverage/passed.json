@@ -1,7 +1,7 @@
 {
   "files": {
-    "hdl/bugs/functional-coverage/turn_slept.sv": "cc81effb7502d3e04f68e571a6cf7137979396c55767b6b5545a006007a317ea",
-    "hdl/bugs/functional-coverage/turn_slept.vhd": "bbb2fe9ea902af93e22f6ef5775437d9d6c6cb0d6e17809693b73198b36f908b",
+    "hdl/bugs/functional-coverage/turn_slept.sv": "fed992e1cbab8de057a95d217c89a07b070e046a78b1f21680deac1aefef1bc7",
+    "hdl/bugs/functional-coverage/turn_slept.vhd": "a7620d721cba0d76ef403e66d589967b6767e26ed75f7c491a669e6f7b3de2a6",
     "hdl/sv/arbiters/round_robin.sv": "b024ca3d845375d2a3f0d68dbd876a187302a78e62fe8d6ed64c2592ea3f2752",
     "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
     "hdl/sv/functional-coverage/covered_arbiter.sv": "38d7900e530c4bc51f9042e5bcf28fca110dcd2d63acdd32ef280f508d9549a3",
