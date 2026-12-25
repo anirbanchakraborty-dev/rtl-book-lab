@@ -1,0 +1,22 @@
+{
+  "files": {
+    "hdl/bugs/mixed-language-projects/fields_swapped.vhd": "48eb66e1c72ac669ade2077f7de1825ea739f665407724138e178a56c7d47b0a",
+    "hdl/bugs/mixed-language-projects/lost_sign.sv": "40d5d334e03642aea33556b547dd2a01be0f319853bf6531cfe09d432adc2133",
+    "hdl/bugs/mixed-language-projects/lost_sign.vhd": "c8f59c581886d39b331b2445d5a8dfd28331594a26bd2f73e18c0c3beab6b76f",
+    "hdl/bugs/mixed-language-projects/narrow_wire.sv": "4dcd7bbb8d5f4ac882be1239d8483f363548e5e5b186ffb38b7fe7ebe070787c",
+    "hdl/sv/mixed-language-projects/reading_queue.sv": "664d25c6b92061322ca0baf59f82726e9bfa40d5b840296542d8be367c6982cb",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/vhdl/mixed-language-projects/reading_queue.vhd": "a9decf466b95e6f6dd4d6da9708b7fd67abfda7220fab92707343d31e2400e39",
+    "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
+    "labs/mixed-language-projects/lab.toml": "795896295dcb11356ec8b313afe0586298f389f4c12ee80e03a01b030bb9f5fa",
+    "tb/mixed-language-projects/test_reading_queue.py": "f8ff80141ac2c64a48e3e018c2e091c181c02d9b7837963221d7267eb256cb3f"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

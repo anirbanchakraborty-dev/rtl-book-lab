@@ -1,0 +1,27 @@
+# The SystemVerilog top with the VHDL FIFO inside, beside the same design in VHDL alone.
+[[design]]
+top = "reading_queue"
+sv = ["hdl/sv/mixed-language-projects/reading_queue.sv"]
+converted = [
+  { top = "fifo", vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd"], generics = { ADDR_BITS = 3, WIDTH = 10 } },
+]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd", "hdl/vhdl/mixed-language-projects/reading_queue.vhd"]
+test = "tb/mixed-language-projects/test_reading_queue.py"
+equivalence = true
+waivers = [
+  { check = "BLKSEQ", reason = "GHDL writes the FIFO's memory with a blocking assignment, and the word written in a clock is never the word read in it" },
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/mixed-language-projects/narrow_wire.sv"] },
+  { language = "sv", files = ["hdl/bugs/mixed-language-projects/lost_sign.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/mixed-language-projects/fields_swapped.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/mixed-language-projects/lost_sign.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd"] },
+]
+
+# The VHDL top with the SystemVerilog FIFO inside.
+[[design]]
+name = "vhdl_top"
+top = "reading_queue"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+converted = [{ top = "reading_queue", vhdl = ["hdl/vhdl/mixed-language-projects/reading_queue.vhd"] }]
+test = "tb/mixed-language-projects/test_reading_queue.py"
