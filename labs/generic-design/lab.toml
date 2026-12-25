@@ -1,0 +1,21 @@
+[[design]]
+top = "level_meter"
+sv = ["hdl/sv/generic-design/register_slice.sv", "hdl/sv/generic-design/peak_hold.sv", "hdl/sv/generic-design/level_meter.sv"]
+vhdl = ["hdl/vhdl/generic-design/meter_types.vhd", "hdl/vhdl/generic-design/slice_pkg.vhd", "hdl/vhdl/generic-design/peak_pkg.vhd", "hdl/vhdl/generic-design/level_meter.vhd"]
+test = "tb/generic-design/test_level_meter.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/generic-design/loads_always.sv", "hdl/sv/generic-design/peak_hold.sv", "hdl/sv/generic-design/level_meter.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/generic-design/meter_types.vhd", "hdl/bugs/generic-design/loads_always.vhd", "hdl/vhdl/generic-design/peak_pkg.vhd", "hdl/vhdl/generic-design/level_meter.vhd"] },
+  { language = "sv", files = ["hdl/sv/generic-design/register_slice.sv", "hdl/sv/generic-design/peak_hold.sv", "hdl/bugs/generic-design/unsigned_type.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/generic-design/meter_types.vhd", "hdl/vhdl/generic-design/slice_pkg.vhd", "hdl/vhdl/generic-design/peak_pkg.vhd", "hdl/bugs/generic-design/wrong_function.vhd"] },
+  { language = "sv", files = ["hdl/sv/generic-design/register_slice.sv", "hdl/sv/generic-design/peak_hold.sv", "hdl/bugs/generic-design/type_forgotten.sv"] },
+]
+
+# The same meter from entities with a type as a generic. GHDL 6.1.0 crashes on them, so it runs in NVC alone.
+[[design]]
+top = "level_meter_entities"
+vhdl = ["hdl/vhdl/generic-design/meter_types.vhd", "hdl/vhdl/generic-design/register_slice.vhd", "hdl/vhdl/generic-design/peak_hold.vhd", "hdl/vhdl/generic-design/level_meter_entities.vhd"]
+test = "tb/generic-design/test_level_meter.py"
+simulators = ["nvc"]
+synthesis = false

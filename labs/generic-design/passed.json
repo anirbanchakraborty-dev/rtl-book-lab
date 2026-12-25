@@ -1,0 +1,30 @@
+{
+  "files": {
+    "hdl/bugs/generic-design/loads_always.sv": "62ba6946effba247c6141f314348f98802d7b03831b4e078b88bb10604457d7d",
+    "hdl/bugs/generic-design/loads_always.vhd": "5a23a8bde78c0047110720ca0a15233b7512f359fc36288de0f388248f2747a9",
+    "hdl/bugs/generic-design/type_forgotten.sv": "50beec6d9136b4e2b43c4bbd90225815178180e10a818f94d75c57a0ca9394c4",
+    "hdl/bugs/generic-design/unsigned_type.sv": "cd55c93c765a297883a5bcfa46b14cf541091867dafb43cfa569474d85f80e13",
+    "hdl/bugs/generic-design/wrong_function.vhd": "23b92d98bf6c4043aa7e331a6cc9ba60aa5a549c4c18e577ce451e37d89452cd",
+    "hdl/sv/generic-design/level_meter.sv": "41f73ddad8a0ec7191d779c26e50128bb60cd2ac007c4167e7fa5ce702647ecc",
+    "hdl/sv/generic-design/peak_hold.sv": "bef4b6609483aa37b61ba4bd2c62776c447cb7c789b4c4457ba4675bc5a8f92b",
+    "hdl/sv/generic-design/register_slice.sv": "f901dfe1666a82f93319bc1765181d684ed2542b3fe1e65f7259176121e0b0f7",
+    "hdl/vhdl/generic-design/level_meter.vhd": "330b7e5a18ffd3859c51bc0e3977ac4f17626781f9cb6ff1f6b8167428f2f96e",
+    "hdl/vhdl/generic-design/level_meter_entities.vhd": "2935fd5da5210f2af50084795c394e686cb496e5bafbac09875b56899ddc9f78",
+    "hdl/vhdl/generic-design/meter_types.vhd": "1be2e55cfa0f4f0b461d4ad2fff4e2ff27375c382512320b354504f276a997f7",
+    "hdl/vhdl/generic-design/peak_hold.vhd": "e8bb2e4b53595c2a21d7a8d59ae520cb179534a207b7bd89b3859970c1b31f0d",
+    "hdl/vhdl/generic-design/peak_pkg.vhd": "7cf9a24bc4ca6f6ba36c3abafdacbda48d601c3eef5ba4ba800a1e42cb7283da",
+    "hdl/vhdl/generic-design/register_slice.vhd": "11ea0e01ac96d4adb1bba86c9dd99629a952b69a5b04b70748be9b2165d25567",
+    "hdl/vhdl/generic-design/slice_pkg.vhd": "46352eefc5eecc7cc747f2ddd49f28abd05e5a4ccccc66be86a677dadedd316c",
+    "labs/generic-design/lab.toml": "18278c55ff8cbe35f46ceb2de9d2842a3d89932261d39e0bc7eb5078f63b6c55",
+    "tb/generic-design/test_level_meter.py": "46aa0c05eae04c0d64d34a89225d16199a40a299a65be0763b1966ce876ce0be"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sv2v": "0.0.13",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
