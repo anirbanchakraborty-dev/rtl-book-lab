@@ -1,0 +1,31 @@
+# The lab of the chapter A Testbench in SystemVerilog.
+[[testbench]]
+top = "race_tb"
+tb = ["tb/testbenches-in-systemverilog/race_tb.sv"]
+sv = ["hdl/sv/testbenches-in-systemverilog/one_register.sv"]
+
+[[testbench]]
+top = "first_tb"
+tb = ["tb/testbenches-in-systemverilog/first_tb.sv"]
+sv = ["hdl/sv/multiply-divide/serial_multiplier.sv"]
+bugs = [
+  { files = ["hdl/bugs/testbenches-in-systemverilog/one_step_short.sv"] },
+  { files = ["hdl/bugs/testbenches-in-systemverilog/ready_too_early.sv"] },
+]
+
+[[testbench]]
+top = "multiplier_tb"
+tb = ["tb/testbenches-in-systemverilog/multiplier_tb.sv"]
+sv = ["hdl/sv/multiply-divide/serial_multiplier.sv"]
+bugs = [
+  { files = ["hdl/bugs/multiply-divide/serial_multiplier.sv"] },
+  { files = ["hdl/bugs/testbenches-in-systemverilog/one_step_short.sv"] },
+  { files = ["hdl/bugs/testbenches-in-systemverilog/ready_too_early.sv"] },
+  { files = ["hdl/bugs/testbenches-in-systemverilog/product_leaves.sv"] },
+  { files = ["hdl/bugs/testbenches-in-systemverilog/reset_forgets.sv"] },
+  { files = ["hdl/bugs/testbenches-in-systemverilog/never_done.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not count a clocking block's outputs as used" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not count a clocking block's inputs as driven" },
+]

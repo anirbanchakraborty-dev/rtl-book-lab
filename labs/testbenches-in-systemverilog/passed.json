@@ -1,0 +1,20 @@
+{
+  "files": {
+    "hdl/bugs/multiply-divide/serial_multiplier.sv": "8a942a75de4361b156d542d5f28c342455fdfeb2324b38dbede478b8553be915",
+    "hdl/bugs/testbenches-in-systemverilog/never_done.sv": "8c453544510d5618ea25e6517ed24d60397bdd00042fef3a1e9fd08f56458965",
+    "hdl/bugs/testbenches-in-systemverilog/one_step_short.sv": "255ec5d40ec62bbd02bf5c66b72d159f099d6d3f7fe4a9bd948b95a6ea1dbb50",
+    "hdl/bugs/testbenches-in-systemverilog/product_leaves.sv": "29bae6c88d139c7c3aa6bab88defb9788a7f4315840111645351d008903f3a76",
+    "hdl/bugs/testbenches-in-systemverilog/ready_too_early.sv": "76c9e54cb2986846dfd508d70f21cab614d423138633250dbb6b453b241f7090",
+    "hdl/bugs/testbenches-in-systemverilog/reset_forgets.sv": "503290f5fdb8f973b27d5846388264a83bdaa455822e348831a26b977e1ccf1e",
+    "hdl/sv/multiply-divide/serial_multiplier.sv": "2ad138dbd26b5eeb856e90d9873a7d18d193e0c58518e1cb44e36fc4fe090798",
+    "hdl/sv/testbenches-in-systemverilog/one_register.sv": "726027e1d521ff302fdc09c8e62f5847098b2c03c9240c3607b15bd074cbfef5",
+    "labs/testbenches-in-systemverilog/lab.toml": "e76a3438b47767fa0e604d2f272c69a4ad3b98ea66ebd53a0057abecf034646d",
+    "tb/testbenches-in-systemverilog/first_tb.sv": "d7c5fddcdf6400e87f86e9e15fe7f28cbcee61cf62ca558eea8c0079e9222b3a",
+    "tb/testbenches-in-systemverilog/multiplier_tb.sv": "a318811a52cb5646e1e542618c07092bd861b4f8781748fd6527ca54d48ff077",
+    "tb/testbenches-in-systemverilog/race_tb.sv": "391b66ea1a661b1cc1a9ea643a78b7e2092c679dd19415b63b6b45af58291809"
+  },
+  "tools": {
+    "verilator": "5.054"
+  },
+  "date": "2026-12-25"
+}
