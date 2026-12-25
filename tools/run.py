@@ -182,7 +182,7 @@ def bug(run, design):
                     return False, output + "\nthe test broke on the bug without an assertion failing"
                 return True, "caught"
 
-            yield f"{design.label} {simulator} {Path(entry['files'][0]).name}", job
+            yield f"{design.label} {simulator} {design.bug_name(entry)}", job
 
 
 PREPARE = "hierarchy -check -top {top}; proc; flatten; check -assert; memory_map; opt_clean"
@@ -364,7 +364,7 @@ def gates(run, design):
                 return False, output + "\nthe test broke on the bug without an assertion failing"
             return True, "passes as source, caught in the gates"
 
-        yield f"{design.label} {entry['language']} {Path(entry['files'][0]).name}", bug_job
+        yield f"{design.label} {entry['language']} {design.bug_name(entry)}", bug_job
 
 
 def same_names(run, design, side):

@@ -84,6 +84,11 @@ class Design:
     def with_bug(self, entry):
         return [*entry["files"], *(self.made if entry["language"] == "sv" else [])]
 
+    def bug_name(self, entry):
+        """The faulty file, which is the first one that the design itself doesn't use."""
+        own = {*self.sv, *self.vhdl}
+        return Path(next((f for f in entry["files"] if f not in own), entry["files"][0])).name
+
     def simulators_for(self, language):
         return [s for s in self.simulators if LANGUAGE[s] == language and self.sources(language)]
 

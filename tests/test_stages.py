@@ -39,3 +39,11 @@ def test_a_bug_that_names_a_simulator_of_the_other_language_is_refused():
     bugs = [{"language": "sv", "files": ["bug.sv"], "simulators": ["nvc"]}]
     with pytest.raises(ValueError, match="demo: nvc does not run the sv bug"):
         Design("demo", sv=["a.sv"], bugs=bugs)
+
+
+def test_a_bug_is_named_by_its_faulty_file():
+    design = Design("demo", sv=["hdl/part.sv", "hdl/demo.sv"], vhdl=["hdl/part.vhd", "hdl/demo.vhd"])
+    faulty = {"language": "vhdl", "files": ["hdl/part.vhd", "hdl/bugs/lost_word.vhd"]}
+    assert design.bug_name(faulty) == "lost_word.vhd"
+    assert design.bug_name({"language": "sv", "files": ["hdl/bugs/demo.sv"]}) == "demo.sv"
+    assert design.bug_name({"language": "sv", "files": ["hdl/part.sv"]}) == "part.sv"
