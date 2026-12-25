@@ -1,0 +1,29 @@
+# The number of bytes in a UTF-8 character, read from its first byte.
+[[design]]
+top = "utf8_length"
+sv = ["hdl/sv/coding-for-synthesis/utf8_length.sv"]
+vhdl = ["hdl/vhdl/coding-for-synthesis/utf8_length.vhd"]
+test = "tb/coding-for-synthesis/test_utf8_length.py"
+equivalence = true
+bugs = [
+  # Verilator has no unknown values, so only Icarus can show this one.
+  { language = "sv", files = ["hdl/bugs/coding-for-synthesis/casex.sv"], simulators = ["icarus"] },
+  { language = "sv", files = ["hdl/bugs/coding-for-synthesis/no_default.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/coding-for-synthesis/no_default.vhd"] },
+  { language = "sv", files = ["hdl/bugs/coding-for-synthesis/wide_pattern.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/coding-for-synthesis/wide_pattern.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/coding-for-synthesis/plain_case.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/coding-for-synthesis/dash_equal.vhd"] },
+]
+
+# The ones at the front of a byte, counted by a loop.
+[[design]]
+top = "leading_ones"
+sv = ["hdl/sv/coding-for-synthesis/leading_ones.sv"]
+vhdl = ["hdl/vhdl/coding-for-synthesis/leading_ones.vhd"]
+test = "tb/coding-for-synthesis/test_leading_ones.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/coding-for-synthesis/all_ones.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/coding-for-synthesis/all_ones.vhd"] },
+]

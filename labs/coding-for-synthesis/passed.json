@@ -1,0 +1,28 @@
+{
+  "files": {
+    "hdl/bugs/coding-for-synthesis/all_ones.sv": "aa7aa87818bd8b6e26309bcbd134b0a0bdbfce57593745034f7323072a2e76ae",
+    "hdl/bugs/coding-for-synthesis/all_ones.vhd": "b57cccf9d3b8bb2e9d4998066a78746547b64869564de2c1a2cd3434608e790d",
+    "hdl/bugs/coding-for-synthesis/casex.sv": "3a5b99f42bbb36bc02aba339766fddff941fcff62388d7c16f102bf12298f24e",
+    "hdl/bugs/coding-for-synthesis/dash_equal.vhd": "1ee31d1471859acc46b8b0f6366838e739be49b83c399162671e8517251e10bf",
+    "hdl/bugs/coding-for-synthesis/no_default.sv": "0cbc3335d093ff422cc01bf13aafe7078946bceec8a0541413d44ddcb85a4fee",
+    "hdl/bugs/coding-for-synthesis/no_default.vhd": "c00fdb306f0dd60ac918297e818834711b314babf320f33e1885667057bf79d6",
+    "hdl/bugs/coding-for-synthesis/plain_case.vhd": "313d5eecbc21c8b5b4a267ff7de8e2fac356429433e0b5873d125ad5eb179b00",
+    "hdl/bugs/coding-for-synthesis/wide_pattern.sv": "df7c91bdbc422f32a3d347ddeebcc2bad8aa2c4fc9106d4ced8b5d26b26265c8",
+    "hdl/bugs/coding-for-synthesis/wide_pattern.vhd": "8e3e568624d723121eb6d681af44e0d739efadf730825034a6269fe38460627a",
+    "hdl/sv/coding-for-synthesis/leading_ones.sv": "14d9ddeb3caa6618fe70d00180728b8e67b98aa2ea6db207e6a738f72fb6ad3b",
+    "hdl/sv/coding-for-synthesis/utf8_length.sv": "1958eeb122774c6ba6f47f5164141e90449fa670091327961822bba1af18e8dc",
+    "hdl/vhdl/coding-for-synthesis/leading_ones.vhd": "02f049627081867141bed59496d3dfabfa2d847bcd876bb5f2c951340972b530",
+    "hdl/vhdl/coding-for-synthesis/utf8_length.vhd": "999eeb2c7dc769891cc2f1374abae20f30c808051bcab9d2e4f63da26f132f66",
+    "labs/coding-for-synthesis/lab.toml": "ef962d3b9d53ac71f0c939cc7d36914397a7a396ff74e8f7706e31bd61784b08",
+    "tb/coding-for-synthesis/test_leading_ones.py": "2e0a92c7826bc46a1525346460227cbd1971243d4d86476b7fbf555094659888",
+    "tb/coding-for-synthesis/test_utf8_length.py": "605a529665e937ba0f97a373cfc8d7600142b45ba7ca63b02a6a44c7e98c1e01"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
