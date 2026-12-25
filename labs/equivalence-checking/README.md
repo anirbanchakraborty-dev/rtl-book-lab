@@ -9,7 +9,7 @@ Two counters for a garage with 12 places. `garage` works its output `full` out f
 | `false_start` | without the rule about the count, the solver starts from 13 cars and decides nothing |
 | `finds_facts` | another engine finds the missing fact alone |
 | `forgets_a_car`, `forgets_a_car_mixed` | the second counter forgets a car that leaves while another enters |
-| `netlist` | the cells made by synthesis agree with the first counter |
+| `netlist` | the cells made by synthesis from the second counter agree with its source |
 
 ```bash
 uv run tools/run.py equivalence-checking
