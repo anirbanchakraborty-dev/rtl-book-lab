@@ -1,0 +1,77 @@
+# The quick run: a few seeds, which must catch every fault that has been collected so far.
+[[design]]
+name = "quick"
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/regressions/test_quick.py"
+data = [
+  "tb/constrained-random/seeds.py",
+  "tb/constrained-random/test_weighted.py",
+  "tb/constrained-random/traffic.py",
+  "tb/drivers-and-monitors/stream.py",
+  "tb/functional-coverage/arbiter_coverage.py",
+  "tb/functional-coverage/bins.py",
+  "tb/functional-coverage/covered.py",
+  "tb/regressions/failures.py",
+  "tb/regressions/ranking.py",
+  "tb/regressions/rounds.py",
+  "tb/regressions/seed_lists.py",
+  "tb/regressions/streaks.py",
+  "tb/scoreboards/bench.py",
+  "tb/scoreboards/scoreboard.py",
+  "tb/verification-plans/coverage_record.py",
+  "tb/verification-plans/rules.py",
+]
+synthesis = false
+bugs = [
+  { language = "sv", files = ["hdl/bugs/verification-plans/counted_turn.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "sv", files = ["hdl/bugs/constrained-random/turn_kept.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "sv", files = ["hdl/bugs/functional-coverage/turn_slept.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "sv", files = ["hdl/bugs/debugging/short_mask.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "sv", files = ["hdl/bugs/regressions/long_run.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/verification-plans/counted_turn.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/constrained-random/turn_kept.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/functional-coverage/turn_slept.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/debugging/short_mask.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/regressions/long_run.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/stalled_turn.sv"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/constrained-random/repeat_dropped.sv"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/constrained-random/long_stall.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/stalled_turn.vhd"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/constrained-random/repeat_dropped.vhd"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/constrained-random/long_stall.vhd"] },
+]
+
+# The full run: all seeds. The planted design holds two faults at once.
+[[design]]
+name = "full"
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/regressions/test_full.py"
+data = [
+  "tb/constrained-random/seeds.py",
+  "tb/constrained-random/test_weighted.py",
+  "tb/constrained-random/traffic.py",
+  "tb/drivers-and-monitors/stream.py",
+  "tb/functional-coverage/arbiter_coverage.py",
+  "tb/functional-coverage/bins.py",
+  "tb/functional-coverage/covered.py",
+  "tb/regressions/failures.py",
+  "tb/regressions/ranking.py",
+  "tb/regressions/rounds.py",
+  "tb/regressions/seed_lists.py",
+  "tb/regressions/streaks.py",
+  "tb/scoreboards/bench.py",
+  "tb/scoreboards/scoreboard.py",
+  "tb/verification-plans/coverage_record.py",
+  "tb/verification-plans/rules.py",
+]
+synthesis = false
+bugs = [
+  { language = "sv", files = ["hdl/bugs/debugging/short_mask.sv", "hdl/bugs/constrained-random/repeat_dropped.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/debugging/short_mask.vhd", "hdl/bugs/constrained-random/repeat_dropped.vhd"] },
+]
