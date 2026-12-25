@@ -1,0 +1,17 @@
+# The joined design with contracts on its outer connections only.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal merge_two.sv ones_in_place.sv merged_ones.sv stream_contract.sv whole_proof.sv
+prep -top whole_proof
+
+[files]
+../../hdl/sv/interface-contracts/merge_two.sv
+../../hdl/sv/interface-contracts/ones_in_place.sv
+../../hdl/sv/interface-contracts/merged_ones.sv
+stream_contract.sv
+whole_proof.sv

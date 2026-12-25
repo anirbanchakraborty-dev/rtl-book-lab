@@ -1,0 +1,17 @@
+# The outer contracts say nothing about the count, so they miss the fault.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal offer_exchanged.sv ones_in_place.sv merged_ones.sv stream_contract.sv whole_proof.sv
+prep -top whole_proof
+
+[files]
+../../hdl/bugs/interface-contracts/offer_exchanged.sv
+../../hdl/sv/interface-contracts/ones_in_place.sv
+../../hdl/sv/interface-contracts/merged_ones.sv
+stream_contract.sv
+whole_proof.sv

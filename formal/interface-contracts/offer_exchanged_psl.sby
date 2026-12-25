@@ -1,0 +1,19 @@
+# The planted fault breaks the promise that an offered word stays.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py merge_proof offer_exchanged.vhd stream_contract.vhd merge_proof.vhd
+read -formal merge_proof.v
+prep -top merge_proof
+
+[files]
+../../tools/psl_rules.py
+../../hdl/bugs/interface-contracts/offer_exchanged.vhd
+stream_contract.vhd
+merge_proof.vhd

@@ -1,0 +1,20 @@
+# In the joined design the first input waits longer than nineteen clocks.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal merge_two.sv ones_in_place.sv merged_ones.sv stream_contract.sv whole_proof.sv
+chparam -set FIRST 19 whole_proof
+prep -top whole_proof
+
+[files]
+../../hdl/sv/interface-contracts/merge_two.sv
+../../hdl/sv/interface-contracts/ones_in_place.sv
+../../hdl/sv/interface-contracts/merged_ones.sv
+stream_contract.sv
+whole_proof.sv

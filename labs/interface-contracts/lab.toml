@@ -1,0 +1,48 @@
+# Interface contracts: what the two sides of a connection promise, checked one block at a time.
+
+[[design]]
+top = "merged_ones"
+sv = [
+  "hdl/sv/interface-contracts/merge_two.sv",
+  "hdl/sv/interface-contracts/ones_in_place.sv",
+  "hdl/sv/interface-contracts/merged_ones.sv",
+]
+vhdl = [
+  "hdl/vhdl/interface-contracts/merge_two.vhd",
+  "hdl/vhdl/interface-contracts/ones_in_place.vhd",
+  "hdl/vhdl/interface-contracts/merged_ones.vhd",
+]
+equivalence = true
+test = "tb/interface-contracts/test_merged.py"
+bugs = [
+  { language = "sv", files = [
+    "hdl/bugs/interface-contracts/offer_exchanged.sv",
+    "hdl/sv/interface-contracts/ones_in_place.sv",
+    "hdl/sv/interface-contracts/merged_ones.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/bugs/interface-contracts/offer_exchanged.vhd",
+    "hdl/vhdl/interface-contracts/ones_in_place.vhd",
+    "hdl/vhdl/interface-contracts/merged_ones.vhd",
+  ] },
+]
+proof = [
+  "formal/interface-contracts/counter.sby",
+  "formal/interface-contracts/counter_psl.sby",
+  "formal/interface-contracts/counter_limit.sby",
+  "formal/interface-contracts/counter_limit_psl.sby",
+  "formal/interface-contracts/counter_alone.sby",
+  "formal/interface-contracts/joint.sby",
+  "formal/interface-contracts/joint_psl.sby",
+  "formal/interface-contracts/joint_limit.sby",
+  "formal/interface-contracts/joint_limit_psl.sby",
+  "formal/interface-contracts/offers_first.sby",
+  "formal/interface-contracts/whole.sby",
+  "formal/interface-contracts/offer_exchanged.sby",
+  "formal/interface-contracts/offer_exchanged_psl.sby",
+  "formal/interface-contracts/offer_exchanged_whole.sby",
+  "formal/interface-contracts/slow_counter.sby",
+  "formal/interface-contracts/slow_counter_psl.sby",
+  "formal/interface-contracts/too_trusting.sby",
+  "formal/interface-contracts/too_trusting_whole.sby",
+]

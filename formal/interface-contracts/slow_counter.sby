@@ -1,0 +1,17 @@
+# The planted fault breaks the promise to take a word within twelve clocks.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal slow_counter.sv stream_contract.sv ones_proof.sv
+prep -top ones_proof
+
+[files]
+../../hdl/bugs/interface-contracts/slow_counter.sv
+stream_contract.sv
+ones_proof.sv

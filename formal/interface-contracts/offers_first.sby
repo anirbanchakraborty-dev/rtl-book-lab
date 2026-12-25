@@ -1,0 +1,16 @@
+# The rules of the source hold without any promise from the receiver.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal merge_two.sv stream_contract.sv merge_proof.sv
+chparam -set FIRST 0 -set WORDS 0 merge_proof
+prep -top merge_proof
+
+[files]
+../../hdl/sv/interface-contracts/merge_two.sv
+stream_contract.sv
+merge_proof.sv

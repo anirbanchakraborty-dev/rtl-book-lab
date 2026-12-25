@@ -1,0 +1,17 @@
+# The planted fault breaks the promise that an offered word stays.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal offer_exchanged.sv stream_contract.sv merge_proof.sv
+prep -top merge_proof
+
+[files]
+../../hdl/bugs/interface-contracts/offer_exchanged.sv
+stream_contract.sv
+merge_proof.sv

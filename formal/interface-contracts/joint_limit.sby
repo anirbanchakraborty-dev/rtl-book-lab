@@ -1,0 +1,16 @@
+# The first input can wait for all twenty-three clocks.
+[options]
+mode cover
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal merge_two.sv stream_contract.sv merge_proof.sv
+prep -top merge_proof
+
+[files]
+../../hdl/sv/interface-contracts/merge_two.sv
+stream_contract.sv
+merge_proof.sv

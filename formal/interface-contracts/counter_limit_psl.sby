@@ -1,0 +1,18 @@
+# The VHDL counter needs all twelve clocks of its promise.
+[options]
+mode cover
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py ones_proof ones_in_place.vhd stream_contract.vhd ones_proof.vhd
+read -formal ones_proof.v
+prep -top ones_proof
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/interface-contracts/ones_in_place.vhd
+stream_contract.vhd
+ones_proof.vhd

@@ -1,0 +1,16 @@
+# The joint relies on ten clocks, which nobody has promised. The proof can't notice.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal merge_two.sv stream_contract.sv merge_proof.sv
+chparam -set FIRST 19 -set WORDS 10 merge_proof
+prep -top merge_proof
+
+[files]
+../../hdl/sv/interface-contracts/merge_two.sv
+stream_contract.sv
+merge_proof.sv

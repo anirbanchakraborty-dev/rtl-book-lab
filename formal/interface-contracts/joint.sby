@@ -1,0 +1,15 @@
+# The joint keeps its side of all three contracts, for all time.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal merge_two.sv stream_contract.sv merge_proof.sv
+prep -top merge_proof
+
+[files]
+../../hdl/sv/interface-contracts/merge_two.sv
+stream_contract.sv
+merge_proof.sv

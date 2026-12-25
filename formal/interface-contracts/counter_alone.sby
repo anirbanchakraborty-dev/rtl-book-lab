@@ -1,0 +1,17 @@
+# Without the contract at its input, the counter gives a wrong count.
+[options]
+mode bmc
+depth 20
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal -DNO_INPUT_CONTRACT ones_in_place.sv stream_contract.sv ones_proof.sv
+prep -top ones_proof
+
+[files]
+../../hdl/sv/interface-contracts/ones_in_place.sv
+stream_contract.sv
+ones_proof.sv

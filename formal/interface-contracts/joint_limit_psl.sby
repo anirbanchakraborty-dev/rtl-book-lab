@@ -1,0 +1,18 @@
+# The first input of the VHDL joint can wait for all twenty-three clocks.
+[options]
+mode cover
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py merge_proof merge_two.vhd stream_contract.vhd merge_proof.vhd
+read -formal merge_proof.v
+prep -top merge_proof
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/interface-contracts/merge_two.vhd
+stream_contract.vhd
+merge_proof.vhd

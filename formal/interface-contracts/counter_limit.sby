@@ -1,0 +1,16 @@
+# The counter needs all twelve clocks of its promise.
+[options]
+mode cover
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal ones_in_place.sv stream_contract.sv ones_proof.sv
+prep -top ones_proof
+
+[files]
+../../hdl/sv/interface-contracts/ones_in_place.sv
+stream_contract.sv
+ones_proof.sv

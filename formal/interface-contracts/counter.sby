@@ -1,0 +1,15 @@
+# The counter keeps its side of both contracts, for all time.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal ones_in_place.sv stream_contract.sv ones_proof.sv
+prep -top ones_proof
+
+[files]
+../../hdl/sv/interface-contracts/ones_in_place.sv
+stream_contract.sv
+ones_proof.sv
