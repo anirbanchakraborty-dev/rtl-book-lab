@@ -1,0 +1,66 @@
+[[design]]
+top = "stream_arbiter"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/scoreboards/test_scoreboard.py"
+data = ["tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+parameters = [{ SOURCE_BITS = 2 }, { SOURCE_BITS = 3 }]
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/drivers-and-monitors/word_repeated.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/drivers-and-monitors/word_repeated.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/stalled_turn.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/stalled_turn.vhd"] },
+  { language = "sv", files = ["hdl/bugs/verification-plans/counted_turn.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/verification-plans/counted_turn.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/scoreboards/late_word.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/scoreboards/late_word.vhd"] },
+]
+
+# The scoreboard that leaves the order of the inputs open finds the lost and the repeated word.
+[[design]]
+top = "stream_arbiter"
+name = "per_input"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/scoreboards/test_per_input.py"
+data = ["tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+bugs = [
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/lost_word.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/lost_word.vhd"] },
+  { language = "sv", files = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/drivers-and-monitors/word_repeated.sv"] },
+  { language = "vhdl", files = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/drivers-and-monitors/word_repeated.vhd"] },
+]
+
+[[design]]
+top = "stream_arbiter"
+name = "per_input_stalled_turn"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/verification-plans/stalled_turn.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/verification-plans/stalled_turn.vhd"]
+test = "tb/scoreboards/test_per_input.py"
+data = ["tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
+
+[[design]]
+top = "stream_arbiter"
+name = "per_input_counted_turn"
+sv = ["hdl/bugs/verification-plans/counted_turn.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+vhdl = ["hdl/bugs/verification-plans/counted_turn.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd"]
+test = "tb/scoreboards/test_per_input.py"
+data = ["tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]
+
+[[design]]
+top = "stream_arbiter"
+name = "per_input_late_word"
+sv = ["hdl/sv/arbiters/round_robin.sv", "hdl/bugs/scoreboards/late_word.sv"]
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/bugs/scoreboards/late_word.vhd"]
+test = "tb/scoreboards/test_per_input.py"
+data = ["tb/scoreboards/bench.py", "tb/scoreboards/scoreboard.py", "tb/drivers-and-monitors/stream.py", "tb/verification-plans/rules.py", "tb/verification-plans/coverage_record.py"]
+synthesis = false
+waivers = [{ check = "DECLFILENAME", reason = "a faulty copy keeps the module name of the design" }]

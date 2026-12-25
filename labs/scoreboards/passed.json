@@ -1,0 +1,34 @@
+{
+  "files": {
+    "hdl/bugs/drivers-and-monitors/word_repeated.sv": "5fee8627db0f5497ffafe3fc224593a59bb620974a10890fd855fb2ba4ef0e9a",
+    "hdl/bugs/drivers-and-monitors/word_repeated.vhd": "5a816b383ca0a4e1eedeb8b9c85cfa7b46fa05fe406c518537406ef33f5d2eb5",
+    "hdl/bugs/scoreboards/late_word.sv": "14a3ff913bf82df8956f9715b6a50a02c3f13e773737e5996a82741623219f80",
+    "hdl/bugs/scoreboards/late_word.vhd": "962e4ee689fbf60b93dab9e7f7d527b0de5ba59bbe92a7a87605bd616001cd2d",
+    "hdl/bugs/verification-plans/counted_turn.sv": "150bd6a46a1a0fc44729beeb2a55b7dc72a5a45ae090f07cff8eadc2bef40471",
+    "hdl/bugs/verification-plans/counted_turn.vhd": "7934f6c88233890dad73c8c1eccb0c6d41430c294eefb6889f7e6916c13db071",
+    "hdl/bugs/verification-plans/lost_word.sv": "fc8eff0b456a6f9e448ea52c26435d6be0a6a36b71d74be23bf3bf043464b3a1",
+    "hdl/bugs/verification-plans/lost_word.vhd": "e5692501ee202907ab6f1b1ec2acd7ef76d4545a63d965adbbf4a282edb89da3",
+    "hdl/bugs/verification-plans/stalled_turn.sv": "95f3f9e046f3c99989491435ae907a4f04afe94963e10cae07a3dca579dc3876",
+    "hdl/bugs/verification-plans/stalled_turn.vhd": "62fb80399b3d77dbe755ddb81b990ed13d8b21685f884626d2b3f3e69d063b22",
+    "hdl/sv/arbiters/round_robin.sv": "b024ca3d845375d2a3f0d68dbd876a187302a78e62fe8d6ed64c2592ea3f2752",
+    "hdl/sv/arbiters/stream_arbiter.sv": "1879b5566bafaa48c53ccc27d7244274bce8f9eb658f556a38a64ff8881b691e",
+    "hdl/vhdl/arbiters/round_robin.vhd": "8bd7d96d867f21f6372f15f150c89edc417181673119bf8ee40a293a80790eb2",
+    "hdl/vhdl/arbiters/stream_arbiter.vhd": "c24782a63335768f9a91e4619c8bef81738c446a5f5b2c57d409c54626b7363e",
+    "labs/scoreboards/lab.toml": "0d542836259a10000deac0b16c2924b83f036c88bc2183c2b31bd9fc43126fca",
+    "tb/drivers-and-monitors/stream.py": "dc180ed5dbc50418b4d90149d1de804f7256667a8dad5915f0e4c6da6fd2f3e9",
+    "tb/scoreboards/bench.py": "7af9b408e1b0b3116d9edfd406be0673e0f3ae947b77db271e0f64cde102c05a",
+    "tb/scoreboards/scoreboard.py": "227f653831c08e25cc9adacc49120ec46567e19f005ded708afa4f47c3966676",
+    "tb/scoreboards/test_per_input.py": "214ac34086c48f6aa5f353f34a6cf8077d8b5ac80c569228a0198625dcf1cdfd",
+    "tb/scoreboards/test_scoreboard.py": "f0d601a22d6ab7204df49186c2c6e7de261b3a585b63646d2526e4b0d4c51287",
+    "tb/verification-plans/coverage_record.py": "56de01cc3f7cf647e529a61fa536088f9b2ca12bd54f4032ffb9b500e7bae4d5",
+    "tb/verification-plans/rules.py": "bf125f7d7ceace477f2de98438277912a8c617e97cbd225edfb13a25120358c4"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}
