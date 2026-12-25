@@ -1,0 +1,5 @@
+[[testbench]]
+top = "stuck_tb"
+tb = ["tests/fixtures/bench_stuck/stuck_tb.sv"]
+sv = ["tests/fixtures/bench/increment.sv"]
+bugs = [{ files = ["tests/fixtures/bench/increment_bug.sv"] }]

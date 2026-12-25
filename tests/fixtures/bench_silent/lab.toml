@@ -1,0 +1,3 @@
+[[testbench]]
+top = "silent_tb"
+tb = ["tests/fixtures/bench_silent/silent_tb.sv"]

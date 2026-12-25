@@ -112,6 +112,40 @@ class Design:
         return sorted(set(names))
 
 
+@dataclass
+class Testbench:
+    """A testbench written in SystemVerilog, which Verilator turns into a program of its own."""
+
+    top: str
+    tb: list = field(default_factory=list)
+    sv: list = field(default_factory=list)
+    bugs: list = field(default_factory=list)
+    waivers: list = field(default_factory=list)
+    data: list = field(default_factory=list)
+
+    def __post_init__(self):
+        if not self.tb:
+            raise ValueError(f"{self.top}: the testbench names no file of its own")
+        if not all(bug.get("files") for bug in self.bugs):
+            raise ValueError(f"{self.top}: a bug needs its files")
+        if not all(waiver.get("check") and waiver.get("reason") for waiver in self.waivers):
+            raise ValueError(f"{self.top}: a waiver needs a check and a reason")
+
+    @property
+    def label(self):
+        return self.top
+
+    def waived(self):
+        return [f"-Wno-{waiver['check']}" for waiver in self.waivers]
+
+    def bug_name(self, entry):
+        """The faulty file, which is the first one that the design itself doesn't use."""
+        return Path(next((f for f in entry["files"] if f not in self.sv), entry["files"][0])).name
+
+    def files(self):
+        return sorted({*self.tb, *self.sv, *self.data, *(name for bug in self.bugs for name in bug["files"])})
+
+
 def sby_files(path):
     """The source files named in the [files] section of a .sby file."""
     inside = False
@@ -157,20 +191,21 @@ def each_setting(entry):
 
 
 def load(folder):
-    """Every design in a lab folder's lab.toml, with each file it names present."""
+    """Every design and every testbench in a lab folder's lab.toml, with each file they name present."""
     table = tomllib.loads((folder / "lab.toml").read_text())
     designs = [design for entry in table.get("design", []) for design in each_setting(entry)]
-    if not designs:
-        raise ValueError("lab.toml holds no [[design]]")
-    labels = [design.label for design in designs]
+    testbenches = [Testbench(**entry) for entry in table.get("testbench", [])]
+    if not designs and not testbenches:
+        raise ValueError("lab.toml holds no [[design]] and no [[testbench]]")
+    labels = [item.label for item in [*designs, *testbenches]]
     for label in labels:
         if labels.count(label) > 1:
             raise ValueError(f"two designs are named {label}")
-    for design in designs:
+    for design in [*designs, *testbenches]:
         for name in design.files():
             if not (ROOT / name).is_file():
                 raise ValueError(f"{design.top}: {name} does not exist")
-    return designs
+    return designs, testbenches
 
 
 @dataclass

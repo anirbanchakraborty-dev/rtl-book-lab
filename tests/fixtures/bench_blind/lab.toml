@@ -1,0 +1,5 @@
+[[testbench]]
+top = "blind_tb"
+tb = ["tests/fixtures/bench_blind/blind_tb.sv"]
+sv = ["tests/fixtures/bench/increment.sv"]
+bugs = [{ files = ["tests/fixtures/bench/increment_bug.sv"] }]

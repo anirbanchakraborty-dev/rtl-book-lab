@@ -21,6 +21,8 @@ flowchart LR
   gates --> record
   synth --> equiv["proof that both languages agree"]
   bug --> record["passed.json"]
+  sv --> bench["a testbench in SystemVerilog, built by Verilator, and its planted bugs"]
+  bench --> record
   equiv --> record
   synth --> timing["timing report from nextpnr, for a design with a clock goal"]
   timing --> record
@@ -42,7 +44,7 @@ A reader working through a single Part needs fewer tools, and `tools/check-env.s
 uv run tools/run.py <slug>
 ```
 
-The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, measures the code coverage where a lab sets a goal, synthesizes both languages, counts the block RAMs where a lab names a number, runs the test again on the gates where a lab asks for it, runs the proofs, and checks each clock goal against the timing report of nextpnr. A bug that neither the test nor an assertion inside the design catches is a failure, and so are a test file in which no test ran and an assertion inside the design that fires while the test passes. A proof file that looks only a number of steps ahead prints `no failure in 40 steps` where a complete proof prints `proved`. Two options shorten the wait: `--fast` leaves out the proofs, the equivalence checks and the timing report, and `--stage sim` runs one stage alone.
+The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, builds and runs each testbench written in SystemVerilog, measures the code coverage where a lab sets a goal, synthesizes both languages, counts the block RAMs where a lab names a number, runs the test again on the gates where a lab asks for it, runs the proofs, and checks each clock goal against the timing report of nextpnr. A bug that neither the test nor an assertion inside the design catches is a failure, and so are a test file in which no test ran and an assertion inside the design that fires while the test passes. A proof file that looks only a number of steps ahead prints `no failure in 40 steps` where a complete proof prints `proved`. Two options shorten the wait: `--fast` leaves out the proofs, the equivalence checks and the timing report, and `--stage sim` runs one stage alone.
 
 When every stage has passed, the run writes `passed.json` beside the lab, with the hash of each file it used and the version of each tool. The book takes its listings only from files that match that record. The hashes are taken before the first stage, and a file that changes while the run is under way fails it. A failed run removes the record and leaves its logs in `build/`.
 
@@ -87,9 +89,20 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `waivers` | Verilator warnings to silence, each with its reason |
 | `data` | files that the design or its test reads, such as the contents of a ROM. Each tool finds a copy in the folder it runs from, and a change in one of them asks for a new run |
 
+A testbench written in SystemVerilog has a `[[testbench]]` table of its own, and a lab may hold such tables and no `[[design]]`. Verilator turns the testbench and its design into one program, which must stop without an error and print a line that begins with `pass`. On each planted bug the program must stop with an error of its own, from `$error`, `$fatal` or an assertion. With `WAVES=1` the program is started with `+waves`, and a testbench that looks for that word records its signals.
+
+| Key | Meaning |
+| --- | --- |
+| `top` | name of the testbench module |
+| `tb` | the testbench's files, in the order they are compiled |
+| `sv` | the design's files, compiled before the testbench. A testbench can do without them |
+| `bugs` | planted bugs, each with the `files` that take the place of the design's |
+| `waivers` | Verilator warnings to silence, each with its reason |
+| `data` | files that the testbench reads |
+
 ## Layout
 
-The tools are in `tools/` and their own tests in `tests/`, which `uv run pytest` runs. Designs go in `hdl/sv/` and `hdl/vhdl/`, planted bugs in `hdl/bugs/`, cocotb tests in `tb/` and proofs in `formal/`, each with one folder per chapter. The book's waveform figures are in `figures/`, and `trials/` holds small experiments that show what each tool can do for the later Parts.
+The tools are in `tools/` and their own tests in `tests/`, which `uv run pytest` runs. Designs go in `hdl/sv/` and `hdl/vhdl/`, planted bugs in `hdl/bugs/`, cocotb tests and SystemVerilog testbenches in `tb/` and proofs in `formal/`, each with one folder per chapter. The book's waveform figures are in `figures/`, and `trials/` holds small experiments that show what each tool can do for the later Parts.
 
 ## Licence
 

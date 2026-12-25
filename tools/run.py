@@ -15,6 +15,7 @@ import dataclasses
 import datetime
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -25,7 +26,7 @@ from pathlib import Path
 import lab
 
 ROOT = lab.ROOT
-STAGES = ["lint", "sim", "bug", "coverage", "synth", "ram", "gates", "equiv", "proof", "timing"]
+STAGES = ["lint", "sim", "bug", "bench", "coverage", "synth", "ram", "gates", "equiv", "proof", "timing"]
 SLOW = {"equiv", "proof", "timing"}
 LIMIT = 900  # seconds before one tool is given up on
 VERSION = {
@@ -51,7 +52,7 @@ FIRED = {
 class Lab:
     def __init__(self, folder):
         self.folder = folder
-        self.designs = lab.load(folder)
+        self.designs, self.testbenches = lab.load(folder)
         self.build = ROOT / "build" / folder.name
         self.used = set()
 
@@ -195,6 +196,55 @@ def bug(run, design):
                 return True, "caught"
 
             yield f"{design.label} {simulator} {design.bug_name(entry)}", job
+
+
+def program(run, testbench, sources, folder, warnings_stop=True):
+    """Build a SystemVerilog testbench into a program and run it. Returns (built, ended well, output)."""
+    command = ["verilator", "--binary", "--timing", "--assert", "-Wall", "--quiet", "--timescale", "1ns/1ps"]
+    command += ["--x-initial", "unique", *testbench.waived(), "--top-module", testbench.top]
+    command += ["--Mdir", folder / "work", "-o", testbench.top, *([] if warnings_stop else ["-Wno-fatal"])]
+    waves = ["+waves"] if os.environ.get("WAVES") else []
+    if waves:
+        command.append("--trace-vcd")
+    for name in testbench.data:
+        shutil.copy(ROOT / name, folder)
+    built, output = run.tool([*command, *absolute([*sources, *testbench.tb])], folder)
+    if not built:
+        return False, False, output
+    start = [folder / "work" / testbench.top, "+verilator+rand+reset+2", "+verilator+seed+7", *waves]
+    ended, output = run.tool(start, folder, cwd=folder)
+    return True, ended, output
+
+
+def bench(run, testbench):
+    """Run a testbench written in SystemVerilog on its design, then on each planted bug."""
+
+    def job():
+        folder = run.workspace(testbench.top, "bench")
+        built, ended, output = program(run, testbench, testbench.sv, folder)
+        if not built or not ended:
+            return False, output
+        said = re.search(r"^pass\b.*", output, re.MULTILINE)
+        if not said:
+            return False, output + "\nthe program ended without a line that begins with pass"
+        return True, said.group()
+
+    yield testbench.label, job
+
+    for index, entry in enumerate(testbench.bugs):
+
+        def bug_job(entry=entry, index=index):
+            folder = run.workspace(testbench.top, f"bug-{index}")
+            built, ended, output = program(run, testbench, entry["files"], folder, warnings_stop=False)
+            if not built:
+                return False, output + "\nbug did not run"
+            if FIRED["verilator"].search(output):
+                return True, "caught"
+            if ended and re.search(r"^pass\b", output, re.MULTILINE):
+                return False, "bug not caught"
+            return False, output + "\nthe program broke on the bug without an error of its own"
+
+        yield f"{testbench.label} {testbench.bug_name(entry)}", bug_job
 
 
 def coverage(run, design):
@@ -531,7 +581,7 @@ def timing(run, design):
 def hashes(run):
     """The hash of every file the lab names."""
     names = {str((run.folder / "lab.toml").relative_to(ROOT))}
-    for design in run.designs:
+    for design in [*run.designs, *run.testbenches]:
         names.update(design.files())
     found = {}
     for name in sorted(names):
@@ -585,7 +635,7 @@ def main():
         waiting = [
             (stage, label, pool.submit(job))
             for stage in stages
-            for design in run.designs
+            for design in (run.testbenches if stage == "bench" else run.designs)
             for label, job in globals()[stage](run, design)
         ]
         for stage, label, future in waiting:
