@@ -269,3 +269,38 @@ def test_a_table_read_from_a_file_becomes_a_block_ram():
 def test_the_wrong_number_of_block_rams_fails():
     fails_with("two_rams", "FAIL  ram    squares sv")
     fails_with("two_rams", "1 block RAM, goal 2")
+
+
+def test_coverage_reports_every_kind_it_measures():
+    r = run("covered")
+    assert r.returncode == 0, r.stdout
+    assert "pass  coverage counter verilator: line 100.0 %" in r.stdout
+    assert "pass  coverage counter nvc: statement 100.0 %, branch 100.0 %, toggle" in r.stdout
+    assert "average" not in r.stdout
+
+
+def test_coverage_keeps_the_source_with_its_counts():
+    run("covered")
+    marked = ROOT / "build" / "covered" / "counter" / "coverage-verilator" / "annotated" / "counter.sv"
+    assert "point: type=branch" in marked.read_text()
+
+
+def test_coverage_does_not_count_the_random_start():
+    run("still")
+    marked = ROOT / "build" / "still" / "holder" / "coverage-verilator" / "annotated" / "holder.sv"
+    bits = [line for line in marked.read_text().splitlines() if "comment=q[" in line]
+    assert len(bits) == 16
+    assert all(line.startswith("-000000") for line in bits), bits
+
+
+def test_coverage_below_its_goal_fails():
+    fails_with("half_covered", "branch 83.3 % is below the goal of 100 %")
+
+
+def test_coverage_of_a_kind_the_simulator_does_not_measure_fails():
+    fails_with("wrong_kind", "nvc gives no figure for line")
+
+
+def test_coverage_leaves_nothing_beside_the_labs():
+    run("half_covered")
+    assert not (ROOT / "work").exists()

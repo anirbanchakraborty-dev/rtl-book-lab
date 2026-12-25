@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STANDARDS = ("2008", "2019")
 LANGUAGE = {"verilator": "sv", "icarus": "sv", "nvc": "vhdl", "ghdl": "vhdl"}
+MEASURES = ("verilator", "nvc")  # the simulators that record code coverage
 
 
 @dataclass
@@ -35,6 +36,7 @@ class Design:
     clock: float = 0  # the goal in MHz for the timing stage, 0 for none
     waivers: list[dict] = field(default_factory=list)
     data: list[str] = field(default_factory=list)
+    coverage: dict = field(default_factory=dict)  # for each simulator, the goal in percent for each kind
     parameters: dict = field(default_factory=dict)  # one setting; load() makes a design of each
     converted: list[dict] = field(default_factory=list)  # VHDL designs inside the SystemVerilog one
     made: list[str] = field(default_factory=list)  # the Verilog files the runner made of them
@@ -77,6 +79,9 @@ class Design:
             if wrong:
                 names = ", ".join(sorted(wrong))
                 raise ValueError(f"{self.top}: {names} does not run the {bug['language']} bug")
+        for simulator in self.coverage:
+            if simulator not in MEASURES:
+                raise ValueError(f"{self.top}: {simulator} measures no coverage")
 
     def sources(self, language):
         return [*self.sv, *self.made] if language == "sv" else self.vhdl
@@ -216,6 +221,9 @@ def simulate(job):
     if job["simulator"] == "verilator" and not job["warnings_stop"]:
         # A planted bug may also earn a warning. The question here is whether the test finds it.
         settings["build_args"].append("-Wno-fatal")
+    if job["coverage"] and job["simulator"] == "verilator":
+        settings["build_args"].append("--coverage")
+    record = ["--cover=statement,branch,expression,toggle", f"--cover-file={build / 'coverage.ncdb'}"]
     runner = get_runner(job["simulator"])
     runner.build(
         sources=[ROOT / name for name in job["files"]],
@@ -227,15 +235,19 @@ def simulate(job):
     )
     (build / "built").touch()
     # The seed is fixed, so that a failure can be run again.
-    random_start = ["+verilator+rand+reset+2", "+verilator+seed+7"]
+    start = ["+verilator+rand+reset+2", "+verilator+seed+7"]
+    if job["coverage"]:
+        # A random start would count as a change of the bits it sets, and no test caused it.
+        start = ["+verilator+rand+reset+0"]
     runner.test(
-        plusargs=random_start if job["simulator"] == "verilator" else [],
+        plusargs=start if job["simulator"] == "verilator" else [],
         hdl_toplevel=job["top"],
         test_module=test.stem,
         build_dir=build,
         test_dir=build,
         results_xml=str(build / "results.xml"),
         **({"test_args": [job["standard"]]} if job["simulator"] == "ghdl" else {}),
+        **({"elab_args": record} if job["simulator"] == "nvc" and job["coverage"] else {}),
         **({"timescale": ("1ns", "1ps")} if "timescale" in settings else {}),
     )
 

@@ -1,0 +1,8 @@
+[[design]]
+top = "counter"
+sv = ["tests/fixtures/good/counter.sv"]
+vhdl = ["tests/fixtures/good/counter.vhd"]
+test = "tests/fixtures/good/test_counter.py"
+simulators = ["verilator", "nvc"]
+synthesis = false
+coverage = { nvc = { line = 100 } }

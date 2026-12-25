@@ -1,0 +1,7 @@
+[[design]]
+top = "holder"
+sv = ["tests/fixtures/still/holder.sv"]
+test = "tests/fixtures/still/test_still.py"
+simulators = ["verilator"]
+synthesis = false
+coverage = { verilator = { line = 100 } }

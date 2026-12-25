@@ -13,6 +13,8 @@ flowchart LR
   sv["SystemVerilog"] --> sim["one cocotb test on four simulators"]
   vhdl["VHDL"] --> sim
   sim --> bug["the same test on a planted bug, which it must catch"]
+  sim --> coverage["code coverage from Verilator and NVC, for a design with a goal"]
+  coverage --> record
   sv --> synth["synthesis with Yosys"]
   vhdl --> synth
   synth --> gates["the same test on the gates, for a lab that asks"]
@@ -40,7 +42,7 @@ A reader working through a single Part needs fewer tools, and `tools/check-env.s
 uv run tools/run.py <slug>
 ```
 
-The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, synthesizes both languages, counts the block RAMs where a lab names a number, runs the test again on the gates where a lab asks for it, runs the proofs, and checks each clock goal against the timing report of nextpnr. A bug that the test does not catch is a failure, and so is a test file in which no test ran. Two options shorten the wait: `--fast` leaves out the proofs and the timing report, and `--stage sim` runs one stage alone.
+The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, measures the code coverage where a lab sets a goal, synthesizes both languages, counts the block RAMs where a lab names a number, runs the test again on the gates where a lab asks for it, runs the proofs, and checks each clock goal against the timing report of nextpnr. A bug that the test does not catch is a failure, and so is a test file in which no test ran. Two options shorten the wait: `--fast` leaves out the proofs and the timing report, and `--stage sim` runs one stage alone.
 
 When every stage has passed, the run writes `passed.json` beside the lab, with the hash of each file it used and the version of each tool. The book takes its listings only from files that match that record. The hashes are taken before the first stage, and a file that changes while the run is under way fails it. A failed run removes the record and leaves its logs in `build/`.
 
@@ -77,6 +79,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `bugs` | versions with a planted bug, each with its language and files, with the setting that shows the bug where that is not the first one, and with `simulators` where only some of them can show it |
 | `synthesis` | `false` for code that only a simulator can run |
 | `gates` | whether to run the test again on the gates that Yosys makes. A bug marked `found = "gates"` has to pass as source and fail there |
+| `coverage` | the least code coverage in percent that the test must reach, for each simulator and kind, as in `{ verilator = { line = 100, branch = 100 }, nvc = { statement = 100 } }`. Verilator measures `line`, `toggle`, `branch` and `expr`, NVC `statement`, `branch`, `toggle` and `expression`. The marked source is written to `coverage-verilator/annotated/` in the design's build folder, and NVC's pages to `coverage-nvc/report/` |
 | `equivalence` | whether to prove that the two languages agree. Registers are paired by name, so a generate block carries the same label in both languages |
 | `proof` | SymbiYosys files to run |
 | `block_rams` | how many block RAMs the memories must take on an iCE40 |

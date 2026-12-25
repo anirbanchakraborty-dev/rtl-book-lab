@@ -25,7 +25,7 @@ from pathlib import Path
 import lab
 
 ROOT = lab.ROOT
-STAGES = ["lint", "sim", "bug", "synth", "ram", "gates", "equiv", "proof", "timing"]
+STAGES = ["lint", "sim", "bug", "coverage", "synth", "ram", "gates", "equiv", "proof", "timing"]
 SLOW = {"equiv", "proof", "timing"}
 LIMIT = 900  # seconds before one tool is given up on
 VERSION = {
@@ -122,7 +122,7 @@ def lint(run, design):
             yield f"{design.label} ghdl", ghdl
 
 
-def simulation(run, design, simulator, files, folder, warnings_stop=True):
+def simulation(run, design, simulator, files, folder, warnings_stop=True, coverage=False):
     """One simulation: (did it build, its results, its output)."""
     run.used.add(simulator)
     place_data(design, folder)
@@ -133,6 +133,7 @@ def simulation(run, design, simulator, files, folder, warnings_stop=True):
         "test": design.test,
         "build": str(folder),
         "warnings_stop": warnings_stop,
+        "coverage": coverage,
         "waived": design.waived(),
         "parameters": design.parameters,
         "standard": design.standard(simulator),
@@ -183,6 +184,41 @@ def bug(run, design):
                 return True, "caught"
 
             yield f"{design.label} {simulator} {design.bug_name(entry)}", job
+
+
+def coverage(run, design):
+    """The test once more with coverage switched on, and its figures against the goals."""
+    for simulator, goals in design.coverage.items():
+
+        def job(simulator=simulator, goals=goals):
+            folder = run.workspace(design.folder, f"coverage-{simulator}")
+            files = design.sources(lab.LANGUAGE[simulator])
+            built, results, output = simulation(run, design, simulator, files, folder, coverage=True)
+            if not built or results.ran == 0 or results.failed:
+                return False, output + "\nthe test did not pass, so its coverage says nothing"
+            if simulator == "verilator":
+                data = folder / "coverage.dat"
+                annotate = ["--annotate", folder / "annotated", "--annotate-all", "--annotate-min", "1"]
+                run.tool(["verilator_coverage", *annotate, "--annotate-points", data], folder)
+                passed, output = run.tool(["verilator_coverage", "--report", "summary", data], folder)
+            else:
+                report = ["nvc", "--cover-report", "-o", folder / "report", folder / "coverage.ncdb"]
+                passed, output = run.tool(report, folder, cwd=folder)  # NVC makes a library where it starts
+            if not passed:
+                return False, output
+            # A kind with nothing to cover is left out. NVC prints a figure for the top first, then one for each part.
+            found = {}
+            for kind, reached, total in re.findall(r"(\w+)\s*:\s+[\d.]+\s*%\s*\(\s*(\d+)/\s*(\d+)\)", output):
+                if int(total) and kind != "average":
+                    found.setdefault(kind, 100 * int(reached) / int(total))
+            for kind, goal in goals.items():
+                if kind not in found:
+                    return False, f"{simulator} gives no figure for {kind}"
+                if found[kind] < goal:
+                    return False, f"{kind} {found[kind]:.1f} % is below the goal of {goal} %"
+            return True, ", ".join(f"{kind} {percent:.1f} %" for kind, percent in found.items())
+
+        yield f"{design.label} {simulator}", job
 
 
 PREPARE = "hierarchy -check -top {top}; proc; flatten; check -assert; memory_map; opt_clean"

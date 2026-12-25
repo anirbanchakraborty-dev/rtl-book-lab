@@ -47,3 +47,14 @@ def test_a_bug_is_named_by_its_faulty_file():
     assert design.bug_name(faulty) == "lost_word.vhd"
     assert design.bug_name({"language": "sv", "files": ["hdl/bugs/demo.sv"]}) == "demo.sv"
     assert design.bug_name({"language": "sv", "files": ["hdl/part.sv"]}) == "part.sv"
+
+
+def test_only_a_design_with_a_coverage_goal_is_measured():
+    assert labels(run.coverage, Design("demo", sv=["a.sv"], test="t.py")) == []
+    design = Design("demo", sv=["a.sv"], test="t.py", coverage={"verilator": {"line": 100}})
+    assert labels(run.coverage, design) == ["demo verilator"]
+
+
+def test_coverage_in_a_simulator_that_has_none_is_refused():
+    with pytest.raises(ValueError, match="demo: icarus measures no coverage"):
+        Design("demo", sv=["a.sv"], test="t.py", coverage={"icarus": {"line": 100}})
