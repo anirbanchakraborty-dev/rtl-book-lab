@@ -140,6 +140,13 @@ def test_a_design_in_vhdl_2019_passes_every_stage():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
+def test_lint_leaves_out_a_tool_the_design_does_not_name():
+    r = run("one_simulator")
+    assert "pass  lint   any_type nvc" in r.stdout, r.stdout + r.stderr
+    assert "any_type ghdl" not in r.stdout
+    assert r.returncode == 0
+
+
 def test_a_vhdl_standard_the_tools_lack_is_refused():
     r = run("wrong_standard")
     assert r.returncode == 2

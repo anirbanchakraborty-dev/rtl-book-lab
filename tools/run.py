@@ -116,8 +116,10 @@ def lint(run, design):
             folder = run.workspace(design.folder, "lint-ghdl")
             return run.tool(["ghdl", "-a", design.standard("ghdl"), f"--workdir={folder}", *absolute(design.vhdl)], folder)
 
-        yield f"{design.label} nvc", nvc
-        yield f"{design.label} ghdl", ghdl
+        if "nvc" in design.simulators:
+            yield f"{design.label} nvc", nvc
+        if "ghdl" in design.simulators:
+            yield f"{design.label} ghdl", ghdl
 
 
 def simulation(run, design, simulator, files, folder, warnings_stop=True):

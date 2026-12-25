@@ -70,7 +70,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `sv`, `vhdl` | source files, in the order they compile |
 | `vhdl_standard` | `"2008"`, the default, or `"2019"` for a design that needs the newer standard |
 | `test` | the cocotb test file |
-| `simulators` | any of `verilator`, `icarus`, `nvc`, `ghdl` (all four by default) |
+| `simulators` | any of `verilator`, `icarus`, `nvc`, `ghdl` (all four by default); the lint stage leaves out the others too |
 | `parameters` | the settings to try, such as `[{ WIDTH = 8 }, { WIDTH = 1 }]`. Every stage but the proof runs at each of them |
 | `bugs` | versions with a planted bug, each with its language and files, and with the setting that shows the bug where that is not the first one |
 | `synthesis` | `false` for code that only a simulator can run |

@@ -1,0 +1,7 @@
+# GHDL 6.1.0 crashes on an entity with a type as a generic, so the design names NVC alone.
+[[design]]
+top = "any_type"
+vhdl = ["tests/fixtures/one_simulator/any_type.vhd"]
+test = "tests/fixtures/one_simulator/test_any_type.py"
+simulators = ["nvc"]
+synthesis = false
