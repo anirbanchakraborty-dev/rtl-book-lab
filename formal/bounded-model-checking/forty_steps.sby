@@ -1,0 +1,16 @@
+# The rules hold in the first forty steps, whatever the inputs do.
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal serial_ones.sv
+read -formal ones_checks.sv
+prep -top ones_checks
+
+[files]
+../../hdl/sv/sva-sequences/serial_ones.sv
+ones_checks.sv

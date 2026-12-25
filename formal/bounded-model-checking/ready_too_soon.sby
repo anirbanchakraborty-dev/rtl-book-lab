@@ -1,0 +1,17 @@
+# A fault of the previous labs, found without a test.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal ready_too_soon.sv
+read -formal ones_checks.sv
+prep -top ones_checks
+
+[files]
+../../hdl/bugs/sva-sequences/ready_too_soon.sv
+ones_checks.sv

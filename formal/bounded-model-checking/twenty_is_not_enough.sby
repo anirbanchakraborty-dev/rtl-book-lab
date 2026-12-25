@@ -1,0 +1,16 @@
+# The result is thrown away too late for a depth of twenty, so this finds nothing.
+[options]
+mode bmc
+depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal offer_times_out.sv
+read -formal ones_checks.sv
+prep -top ones_checks
+
+[files]
+../../hdl/bugs/bounded-model-checking/offer_times_out.sv
+ones_checks.sv

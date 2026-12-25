@@ -1,0 +1,17 @@
+# Without a reset at the start the registers may hold anything, and a rule fails at once.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal serial_ones.sv
+read -formal -DNO_RESET_FIRST ones_checks.sv
+prep -top ones_checks
+
+[files]
+../../hdl/sv/sva-sequences/serial_ones.sv
+ones_checks.sv

@@ -1,0 +1,21 @@
+# The PSL rules hold in the first forty steps.
+[options]
+mode bmc
+depth 40
+skip 1
+
+[engines]
+smtbmc yices
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py ones_with_psl serial_ones.vhd ones_properties.vhd ones_with_psl.vhd
+read -formal ones_with_psl.v
+read -formal start_with_reset.sv
+prep -top start_with_reset
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/sva-sequences/serial_ones.vhd
+../../hdl/vhdl/psl-for-vhdl/ones_properties.vhd
+../../hdl/vhdl/psl-for-vhdl/ones_with_psl.vhd
+start_with_reset.sv

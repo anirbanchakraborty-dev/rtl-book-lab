@@ -1,0 +1,18 @@
+# The same fault with starting values, found once a reset comes while the counter is busy.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal reset_misses_busy.sv
+read -formal -DNO_RESET_FIRST ones_checks.sv
+prep -top ones_checks
+setundef -init -zero
+
+[files]
+../../hdl/bugs/bounded-model-checking/reset_misses_busy.sv
+ones_checks.sv

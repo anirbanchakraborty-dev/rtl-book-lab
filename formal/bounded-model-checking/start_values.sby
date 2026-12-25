@@ -1,0 +1,17 @@
+# Every register starts at 0, and the reset may come at any time or never.
+[options]
+mode bmc
+depth 40
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal serial_ones.sv
+read -formal -DNO_RESET_FIRST ones_checks.sv
+prep -top ones_checks
+setundef -init -zero
+
+[files]
+../../hdl/sv/sva-sequences/serial_ones.sv
+ones_checks.sv

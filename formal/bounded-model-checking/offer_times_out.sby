@@ -1,0 +1,17 @@
+# The same circuit with more steps.
+[options]
+mode bmc
+depth 40
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal offer_times_out.sv
+read -formal ones_checks.sv
+prep -top ones_checks
+
+[files]
+../../hdl/bugs/bounded-model-checking/offer_times_out.sv
+ones_checks.sv

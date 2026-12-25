@@ -462,6 +462,20 @@ def equiv(run, design):
     yield f"{design.label} sv = vhdl", job
 
 
+def verdict(sby):
+    """What a run of this .sby file has shown when it ends as the file expects."""
+    option = dict(re.findall(r"^(mode|depth|expect)\s+(\w+)", sby, re.M))
+    if option.get("expect") == "fail":
+        return "a counterexample, as expected"
+    if option["mode"] == "cover":
+        return "every cover reached"
+    depth = int(option.get("depth", 20))
+    # A circuit without registers has no later step, so one step covers everything it can do.
+    if option["mode"] == "bmc" and depth > 1:
+        return f"no failure in {depth} steps"
+    return "proved"
+
+
 def proof(run, design):
     for name in design.proof:
 
@@ -469,8 +483,7 @@ def proof(run, design):
             path = ROOT / name
             folder = run.workspace(design.folder, f"proof-{path.stem}")
             passed, output = run.tool(["sby", "-f", "-d", folder / "work", path.name], folder, cwd=path.parent)
-            wanted = re.search(r"^expect\s+fail\b", path.read_text(), re.M)
-            return passed, ("a counterexample, as expected" if wanted else "proved") if passed else output
+            return passed, verdict(path.read_text()) if passed else output
 
         yield f"{design.label} {Path(name).name}", job
 
