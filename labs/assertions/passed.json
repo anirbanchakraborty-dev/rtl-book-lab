@@ -1,0 +1,31 @@
+{
+  "files": {
+    "hdl/bugs/assertions/always_ready.sv": "8936cff26b0eb2b813b5169cc13a0ff054f9aff71eb9b1b20f3b9d3e5f2e68e3",
+    "hdl/bugs/assertions/always_ready.vhd": "019c155c09ae73e3eb3dcf429ede394d5750fa06f451533e8349317689c534f3",
+    "hdl/bugs/assertions/count_rises.sv": "f7e2dda88a7576885586abe5f016e08c9cc3689dba6961d1b7717fd33757c6ee",
+    "hdl/bugs/assertions/count_rises.vhd": "0df84b8b966262eb5ed2fc7b16b876f46f54077e2387e24d7ad8e39b000a3f4b",
+    "hdl/bugs/assertions/full_overwrite.sv": "e8a3f60885e6e37df203bbf920c83c3feab4ae5ffdcef2ae4571239385d9547f",
+    "hdl/bugs/assertions/full_overwrite.vhd": "4821fd50bc38be35729221e78a449a6099c80d1e8750adff1439c1973ce28056",
+    "hdl/bugs/assertions/offer_withdrawn.sv": "ce0c6bb3fa478310be0265abc0fb0ab93a9606b3f154acc0ce0e1d4b244ff450",
+    "hdl/bugs/assertions/offer_withdrawn.vhd": "9edfada6940fa38870cb92d208eb0f79306cdca4f8227f972607926effaac0a7",
+    "hdl/bugs/assertions/read_ahead.sv": "b7ec96611d9e9febc077dd3e09d70b4455c2f05f399ed47674cdcc5421949e08",
+    "hdl/bugs/assertions/read_ahead.vhd": "15fe2b047a40bf67845dbcdf2be2b891bfb1b7a652bb28d4ee9189770435b893",
+    "hdl/sv/assertions/fifo_checked.sv": "e7647878c414c6c36f370fb3b3b821400e27249391d323cd761b0ba9bd635cdf",
+    "hdl/sv/assertions/fifo_watched.sv": "9f33d3d2bc5bd3d183c9400bfbb94f3bafef041a0acc36f5871c6625a2422a6e",
+    "hdl/sv/assertions/handshake_checks.sv": "a87535126baea01eb350e4ae5b3b3618044f30fea64d6c2ac2b600b7a88d3d3b",
+    "hdl/vhdl/assertions/fifo_checked.vhd": "9aa7ac946469abff04e42c22dd4a188fd6c4c0951624f87a07507c73b552ab1c",
+    "hdl/vhdl/assertions/fifo_watched.vhd": "5b03984cb087230a89d6aff8af724db9c1a92e9b5fbf6f91bf1748c594b39a5f",
+    "hdl/vhdl/assertions/handshake_checks.vhd": "6b2c17df3fd9f5a92c73e71347890af7ae34fa582d8cd3a1c8490c35d9dac422",
+    "labs/assertions/lab.toml": "d99cd25fa5bf70808b383c5ed25d1179cddf8197c71df39820e430f66c8bdb0a",
+    "tb/assertions/test_words.py": "f3b6d876e80b72f2e2df9e8801fe54c60c9c4d8617659dd2fff281aba9f8865a"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sv2v": "0.0.13",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-24"
+}

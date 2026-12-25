@@ -1,0 +1,29 @@
+[[design]]
+top = "fifo_checked"
+sv = ["hdl/sv/assertions/fifo_checked.sv"]
+vhdl = ["hdl/vhdl/assertions/fifo_checked.vhd"]
+test = "tb/assertions/test_words.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/assertions/count_rises.sv"] },
+  { language = "sv", files = ["hdl/bugs/assertions/always_ready.sv"] },
+  { language = "sv", files = ["hdl/bugs/assertions/read_ahead.sv"] },
+  { language = "sv", files = ["hdl/bugs/assertions/full_overwrite.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/assertions/count_rises.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/assertions/always_ready.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/assertions/read_ahead.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/assertions/full_overwrite.vhd"] },
+]
+
+[[design]]
+top = "fifo_watched"
+sv = ["hdl/sv/assertions/fifo_checked.sv", "hdl/sv/assertions/handshake_checks.sv", "hdl/sv/assertions/fifo_watched.sv"]
+vhdl = ["hdl/vhdl/assertions/fifo_checked.vhd", "hdl/vhdl/assertions/handshake_checks.vhd", "hdl/vhdl/assertions/fifo_watched.vhd"]
+test = "tb/assertions/test_words.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/assertions/full_overwrite.sv", "hdl/sv/assertions/handshake_checks.sv", "hdl/sv/assertions/fifo_watched.sv"] },
+  { language = "sv", files = ["hdl/bugs/assertions/offer_withdrawn.sv", "hdl/sv/assertions/handshake_checks.sv", "hdl/sv/assertions/fifo_watched.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/assertions/full_overwrite.vhd", "hdl/vhdl/assertions/handshake_checks.vhd", "hdl/vhdl/assertions/fifo_watched.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/assertions/offer_withdrawn.vhd", "hdl/vhdl/assertions/handshake_checks.vhd", "hdl/vhdl/assertions/fifo_watched.vhd"] },
+]
