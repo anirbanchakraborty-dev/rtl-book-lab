@@ -8,7 +8,7 @@ entity stream_contract is
   generic (
     WIDTH    : positive := 8;
     SOURCE   : boolean  := true;
-    PATIENCE : natural  := 0
+    PATIENCE : natural range 0 to 255 := 0
   );
   port (
     clk   : in std_logic;

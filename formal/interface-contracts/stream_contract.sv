@@ -59,4 +59,7 @@ module stream_contract #(
   end
   // end:sides
 
+  // The register `refused` counts to 255 and then starts again.
+  if (PATIENCE > 255) $error("PATIENCE has to be 255 or less");
+
 endmodule
