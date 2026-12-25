@@ -1,0 +1,10 @@
+[[design]]
+top = "limit"
+sv = ["tests/fixtures/own_check/limit.sv"]
+vhdl = ["tests/fixtures/own_check/limit.vhd"]
+test = "tests/fixtures/own_check/test_limit.py"
+synthesis = false
+bugs = [
+  { language = "sv", files = ["tests/fixtures/own_check/limit.sv"] },
+  { language = "vhdl", files = ["tests/fixtures/own_check/limit.vhd"] },
+]

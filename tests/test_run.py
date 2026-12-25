@@ -304,3 +304,18 @@ def test_coverage_of_a_kind_the_simulator_does_not_measure_fails():
 def test_coverage_leaves_nothing_beside_the_labs():
     run("half_covered")
     assert not (ROOT / "work").exists()
+
+
+def test_a_check_inside_the_design_fails_the_run_in_every_simulator():
+    r = run("own_check")
+    assert r.returncode == 1
+    for simulator in ("verilator", "icarus", "nvc", "ghdl"):
+        assert f"FAIL  sim    limit {simulator}" in r.stdout, r.stdout + r.stderr
+    assert r.stdout.count("a check in the design fired") == 4, r.stdout
+
+
+def test_a_bug_that_only_a_check_in_the_design_sees_is_caught():
+    r = run("own_check")
+    for simulator in ("verilator", "icarus", "nvc", "ghdl"):
+        assert f"pass  bug    limit {simulator}" in r.stdout, r.stdout + r.stderr
+    assert r.stdout.count("caught by a check in the design") == 4, r.stdout

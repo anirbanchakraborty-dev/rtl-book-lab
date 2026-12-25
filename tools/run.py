@@ -38,6 +38,15 @@ VERSION = {
     "sby": ["sby", "--version"],
 }
 
+# The line each simulator prints when an assertion written inside the design fires. Only Verilator stops there;
+# with the others the test goes on and can pass.
+FIRED = {
+    "verilator": re.compile(r"Assertion failed in"),
+    "icarus": re.compile(r"^(ERROR|FATAL): \S+:\d+:", re.MULTILINE),
+    "nvc": re.compile(r"^[*]{2} (Error|Failure): \d+\w+[+]\d+:", re.MULTILINE),
+    "ghdl": re.compile(r":@\w+:\((psl )?assertion (error|failure)\):"),
+}
+
 
 class Lab:
     def __init__(self, folder):
@@ -155,6 +164,8 @@ def sim(run, design):
                     return False, "did not build\n" + output
                 if results.ran == 0:
                     return False, output + "\nno tests ran"
+                if FIRED[simulator].search(output):
+                    return False, output + "\na check in the design fired"
                 return results.failed == 0, f"{results.passed} of {results.ran} tests passed\n" + (
                     output if results.failed else ""
                 )
@@ -175,10 +186,10 @@ def bug(run, design):
                 )
                 if not built or results.ran == 0:
                     return False, output + "\nbug did not run"
+                if results.assertion_failures == 0 and FIRED[simulator].search(output):
+                    return True, "caught by a check in the design"
                 if results.failed == 0:
                     return False, "bug not caught"
-                if results.assertion_failures == 0 and "Assertion failed in" in output:
-                    return True, "caught by a check in the design"
                 if results.assertion_failures == 0:
                     return False, output + "\nthe test broke on the bug without an assertion failing"
                 return True, "caught"
