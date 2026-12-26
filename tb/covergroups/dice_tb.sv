@@ -4,8 +4,8 @@ module dice_tb;
   // listing:group
   covergroup throws with function sample (die_t red, die_t blue);
     option.per_instance = 1;
-    red_die: coverpoint red {bins face[] = {[1 : 6]}; illegal_bins no_face = default;}
-    blue_die: coverpoint blue {bins face[] = {[1 : 6]}; illegal_bins no_face = default;}
+    red_die: coverpoint red {bins face[] = {[1 : 6]}; illegal_bins no_face = {0, 7};}
+    blue_die: coverpoint blue {bins face[] = {[1 : 6]}; illegal_bins no_face = {0, 7};}
     total: coverpoint int'(red) + int'(blue) {
       bins low = {[2 : 6]}; bins seven = {7}; bins high = {[8 : 12]};
     }

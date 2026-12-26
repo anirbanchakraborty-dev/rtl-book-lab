@@ -7,7 +7,7 @@
     "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
     "labs/covergroups/lab.toml": "158b003eb202bd27857d2196f26e7aa25876960f191250fc71119266e39de0f0",
     "tb/covergroups/covered_tb.sv": "322e94ba2fe14b19f875d3b26134bc9010171a6eecf571a8449f0472cdb8aeaf",
-    "tb/covergroups/dice_tb.sv": "19fe4283a849c3f2fc317a731fa90b14de4b759f524d21cec9776f0401da8daf",
+    "tb/covergroups/dice_tb.sv": "e8bf85e5b03e0235d1d3036255c9fa8f3c1328149beb0fcb1919d8716df41041",
     "tb/covergroups/fifo_coverage.sv": "8f9de7f70abaaceae525a3f6f76ca89d002167914dff74dc95bf850b7d22520d",
     "tb/randomization-and-constraints/phases.sv": "802b49b3f6249943b63452da9cf31438c5681ad096eeaf8da3edb66a9f37f455"
   },
