@@ -1,0 +1,4 @@
+[[testbench]]
+top = "cover_tb"
+tb = ["tests/fixtures/bench_cover/cover_tb.sv"]
+coverage = true

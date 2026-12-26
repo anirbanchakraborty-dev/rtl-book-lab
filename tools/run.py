@@ -206,6 +206,8 @@ def program(run, testbench, sources, folder, warnings_stop=True):
     waves = ["+waves"] if os.environ.get("WAVES") else []
     if waves:
         command.append("--trace-vcd")
+    if testbench.coverage:
+        command.append("--coverage-user")
     for name in testbench.data:
         shutil.copy(ROOT / name, folder)
     built, output = run.tool([*command, *absolute([*sources, *testbench.tb])], folder)

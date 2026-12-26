@@ -99,6 +99,7 @@ A testbench written in SystemVerilog has a `[[testbench]]` table of its own, and
 | `bugs` | planted bugs, each with the `files` that take the place of the design's |
 | `waivers` | Verilator warnings to silence, each with its reason |
 | `data` | files that the testbench reads |
+| `coverage` | `true` makes the program write what its covergroups have counted to `coverage.dat` |
 
 ## Layout
 

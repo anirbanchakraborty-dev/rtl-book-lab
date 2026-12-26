@@ -60,3 +60,11 @@ def test_a_testbench_records_its_waves_when_asked():
     r = subprocess.run(command, cwd=ROOT, env={**os.environ, "WAVES": "1"}, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     assert waves.is_file()
+
+
+def test_a_testbench_leaves_its_coverage_when_asked():
+    assert run("bench_cover").returncode == 0
+    counts = (ROOT / "build" / "bench_cover" / "cover_tb" / "bench" / "coverage.dat").read_text()
+    assert "left" in counts and "right" in counts
+    run("bench")
+    assert not (ROOT / "build" / "bench" / "increment_tb" / "bench" / "coverage.dat").exists()

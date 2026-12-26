@@ -122,6 +122,7 @@ class Testbench:
     bugs: list = field(default_factory=list)
     waivers: list = field(default_factory=list)
     data: list = field(default_factory=list)
+    coverage: bool = False
 
     def __post_init__(self):
         if not self.tb:
