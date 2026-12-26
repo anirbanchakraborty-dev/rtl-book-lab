@@ -1,0 +1,14 @@
+[[testbench]]
+top = "tiny_tb"
+tb = ["tb/why-uvm/tiny_tb.sv"]
+sv = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/why-uvm/tiny_lib.sv", "tb/why-uvm/fifo_parts.sv", "tb/why-uvm/bursty.sv", "hdl/sv/synchronous-fifo/fifo.sv"]
+bugs = [
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/why-uvm/tiny_lib.sv", "tb/why-uvm/fifo_parts.sv", "tb/why-uvm/bursty.sv", "hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/why-uvm/tiny_lib.sv", "tb/why-uvm/fifo_parts.sv", "tb/why-uvm/bursty.sv", "hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/why-uvm/tiny_lib.sv", "tb/why-uvm/fifo_parts.sv", "tb/why-uvm/bursty.sv", "hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/why-uvm/tiny_lib.sv", "tb/why-uvm/fifo_parts.sv", "tb/why-uvm/bursty.sv", "hdl/bugs/covergroups/long_streak.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+  { check = "VARHIDDEN", reason = "a constructor argument has the name of the property it sets" },
+]

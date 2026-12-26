@@ -1,0 +1,20 @@
+{
+  "files": {
+    "hdl/bugs/covergroups/long_streak.sv": "351c71a377522a83d2a3362393095b9248e92ee836840f69fc961b6821cfc18a",
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/synchronous-fifo/fifo.sv": "b11bab59da32d93a521b37db7a647d951411e30ea34cb84b9daedaefa0c4ba34",
+    "hdl/bugs/threads-and-mailboxes/stays_full.sv": "5e78e54f2e6ccca2e05e539ea1d13015d3a34ad045159cd0fb4b2557048149cb",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "labs/why-uvm/lab.toml": "755cb6116b21e77d69db005c495cfd0626e1ddb627a3b9a9859dd43c798a256b",
+    "tb/layered-testbench/stream_if.sv": "7bd19fda94e327ef0fd736e6fefbd5555b140aba9931e492e8a21e2808bd4c19",
+    "tb/layered-testbench/stream_parts.sv": "b19b8890678e568f36bf86e69a619575b52ccd3eceed159f3be56d1145c99d9a",
+    "tb/why-uvm/bursty.sv": "e657a1fe2a0944b2fd6561865a43f6cf35dd89f5887dd68885513e2b01399bd6",
+    "tb/why-uvm/fifo_parts.sv": "88c8ceb311091e828d725f99076ddfd8ad959d59382a634816200fb13429ac2a",
+    "tb/why-uvm/tiny_lib.sv": "cb09eeacc03e505eb0f0333dd3563df42fee34789be8ce6df39fb99736c3b104",
+    "tb/why-uvm/tiny_tb.sv": "c0484617406bef19d15a1128b8324cb6cf8cb68e8753c318cf468c5873d5aadf"
+  },
+  "tools": {
+    "verilator": "5.054"
+  },
+  "date": "2026-12-25"
+}
