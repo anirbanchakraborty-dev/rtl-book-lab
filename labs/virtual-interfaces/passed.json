@@ -6,7 +6,7 @@
     "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
     "hdl/sv/valid-ready-handshakes/skid_buffer.sv": "f742e3cde92c44d853c1b78f6e31de1437d83325738df5852e6fd876a90f4f9f",
     "labs/virtual-interfaces/lab.toml": "4f6b7504a1c4fbb0eddb6f8ff0465bef2661a9be0a305ff09fffa8b7a0f16fcd",
-    "tb/virtual-interfaces/chain_tb.sv": "d9ef4623e2ffd3caca2023b7c5d33687d4f22f5ee8e6e3fa2704b34e5cc89998",
+    "tb/virtual-interfaces/chain_tb.sv": "1208697cabbae9524b708b8645509ccc68d803745386e601a0c88f68e4ffdea8",
     "tb/virtual-interfaces/link_if.sv": "6c88e23a4e444418a1182b84c48bacb676e741044da9af8fd225e72ef7d1ece3",
     "tb/virtual-interfaces/link_parts.sv": "c30de3a9620887eb63fe42921fd2bb7edb352448de5f38c015c3728b946f71ef",
     "tb/virtual-interfaces/variable_tb.sv": "49de19a4c9e9332924db11bc27874c4ef589abea6679d7099185dd3e768ce43a"

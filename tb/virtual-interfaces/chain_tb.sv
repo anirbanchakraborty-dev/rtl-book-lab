@@ -41,6 +41,13 @@ module chain_tb;
     forever #5 clk = !clk;
   end
 
+  initial begin
+    if ($test$plusargs("waves")) begin
+      $dumpfile("chain_tb.vcd");
+      $dumpvars(0, chain_tb);
+    end
+  end
+
   // listing:objects
   mailbox #(word_t) to_send;
   sender sends;
