@@ -1,0 +1,20 @@
+[[testbench]]
+top = "processes_tb"
+tb = ["tb/threads-and-mailboxes/processes_tb.sv"]
+waivers = [
+  { check = "ZERODLY", reason = "the delay is an argument, and no call passes 0" },
+]
+
+[[testbench]]
+top = "parts_tb"
+tb = ["tb/threads-and-mailboxes/parts_tb.sv"]
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+bugs = [
+  { files = ["hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { files = ["hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+  { files = ["hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not count a clocking block's outputs as used" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not count a clocking block's inputs as driven" },
+]

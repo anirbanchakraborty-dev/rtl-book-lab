@@ -1,0 +1,15 @@
+{
+  "files": {
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/synchronous-fifo/fifo.sv": "b11bab59da32d93a521b37db7a647d951411e30ea34cb84b9daedaefa0c4ba34",
+    "hdl/bugs/threads-and-mailboxes/stays_full.sv": "5e78e54f2e6ccca2e05e539ea1d13015d3a34ad045159cd0fb4b2557048149cb",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "labs/threads-and-mailboxes/lab.toml": "d5901ac19b5c56060f1a35853f0cf0811251182e551f429565508596e5534bcc",
+    "tb/threads-and-mailboxes/parts_tb.sv": "5a871e4b51f001a316465fa96f6c217c2ae4e35fd6920be1f26fde7a62b702ef",
+    "tb/threads-and-mailboxes/processes_tb.sv": "85fdad577a3feba5ed1338e412cdb8461b9c466d60d32f491c8c170876a28a5d"
+  },
+  "tools": {
+    "verilator": "5.054"
+  },
+  "date": "2026-12-25"
+}
