@@ -37,7 +37,7 @@ jobs:
             echo "PATH=$PATH:/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_ENV"
             export PATH="$PATH:/home/linuxbrew/.linuxbrew/bin"
           fi
-          brew install verilator icarus-verilog nvc yosys sby yices2 sv2v nextpnr-ice40 uv
+          brew install verilator icarus-verilog nvc yosys sby yices2 z3 sv2v nextpnr-ice40 uv
 
       - name: Install GHDL from its own release
         run: |

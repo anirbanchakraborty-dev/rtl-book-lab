@@ -1,0 +1,16 @@
+{
+  "files": {
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/synchronous-fifo/fifo.sv": "b11bab59da32d93a521b37db7a647d951411e30ea34cb84b9daedaefa0c4ba34",
+    "hdl/bugs/threads-and-mailboxes/stays_full.sv": "5e78e54f2e6ccca2e05e539ea1d13015d3a34ad045159cd0fb4b2557048149cb",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "labs/randomization-and-constraints/lab.toml": "6980a057c0fda0413ee49735b32f81a21008bf32e3d7f3d9910ad6257ca63cf7",
+    "tb/randomization-and-constraints/phases.sv": "802b49b3f6249943b63452da9cf31438c5681ad096eeaf8da3edb66a9f37f455",
+    "tb/randomization-and-constraints/phases_tb.sv": "b764218e6693e62b49d771043e1caab2a3d8ac08596c10298170e3e1dd3603f4",
+    "tb/randomization-and-constraints/rules_tb.sv": "28fe65a86e780f9f317295650f0f71b54fe3554a3a6abb66cd2c5a4010c76117"
+  },
+  "tools": {
+    "verilator": "5.054"
+  },
+  "date": "2026-12-25"
+}

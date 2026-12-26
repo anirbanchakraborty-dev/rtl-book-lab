@@ -13,6 +13,6 @@ uv	0.14.0	all	uv --version	brew install uv
 nextpnr-ice40	-	II,III,X	-	brew install nextpnr-ice40
 icepack	-	II,III,X	-	brew install icestorm
 sv2v	0.0.13	III,IV,V,VI,VII,VIII,IX,X,XI	sv2v --version	brew install sv2v
-z3	5.5.0	VI,XI	z3 --version	brew install z3
+z3	5.5.0	VI,VII,XI	z3 --version	brew install z3
 gawk	5.4.2	XI	gawk --version	brew install gawk
 mcy	-	XI	-	build it from https://github.com/YosysHQ/mcy (commit 5a2cad0c)

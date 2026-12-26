@@ -1,0 +1,20 @@
+[[testbench]]
+top = "rules_tb"
+tb = ["tb/randomization-and-constraints/rules_tb.sv"]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not count a use through a handle, or by the solver, as a use of a random property" },
+]
+
+[[testbench]]
+top = "phases_tb"
+tb = ["tb/randomization-and-constraints/phases_tb.sv"]
+sv = ["tb/randomization-and-constraints/phases.sv", "hdl/sv/synchronous-fifo/fifo.sv"]
+bugs = [
+  { files = ["tb/randomization-and-constraints/phases.sv", "hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/randomization-and-constraints/phases.sv", "hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+  { files = ["tb/randomization-and-constraints/phases.sv", "hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not count a clocking block's outputs as used" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not count a clocking block's inputs as driven" },
+]
