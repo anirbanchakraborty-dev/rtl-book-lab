@@ -1,0 +1,15 @@
+{
+  "files": {
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/queues-and-arrays/one_place_lost.sv": "71f9281212cab78adc7fae783bf249529279f88f8f50d7034a8782225e685f23",
+    "hdl/bugs/synchronous-fifo/fifo.sv": "b11bab59da32d93a521b37db7a647d951411e30ea34cb84b9daedaefa0c4ba34",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "labs/queues-and-arrays/lab.toml": "fbfc030c8ccbcb305d41d943989c950f326ce1b94fdd7cdb15cd6713607bac0f",
+    "tb/queues-and-arrays/containers_tb.sv": "7be7811fe57091b64cda3b9bbfa7b28dee2171c6158027c55b2909532e315f55",
+    "tb/queues-and-arrays/fifo_tb.sv": "3e9de9d34db69540a0872ba8e3d3292a02bee18d2a15f17db956a0e5be59fe70"
+  },
+  "tools": {
+    "verilator": "5.054"
+  },
+  "date": "2026-12-25"
+}

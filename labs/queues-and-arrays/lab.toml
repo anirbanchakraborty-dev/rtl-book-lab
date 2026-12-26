@@ -1,0 +1,17 @@
+[[testbench]]
+top = "containers_tb"
+tb = ["tb/queues-and-arrays/containers_tb.sv"]
+
+[[testbench]]
+top = "fifo_tb"
+tb = ["tb/queues-and-arrays/fifo_tb.sv"]
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+bugs = [
+  { files = ["hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { files = ["hdl/bugs/queues-and-arrays/one_place_lost.sv"] },
+  { files = ["hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not count a clocking block's outputs as used" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not count a clocking block's inputs as driven" },
+]
