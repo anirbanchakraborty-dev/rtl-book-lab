@@ -74,7 +74,7 @@ package tiny_lib;
         if (busy == 0) break;
       end
       #50;
-      if (busy != 0) say(ERROR, $sformatf("%0d jobs are unfinished at the time limit", busy));
+      if (busy != 0) say(ERROR, $sformatf("%0d jobs are unfinished at the end", busy));
       disable fork;
     endtask
     // end:lifetime

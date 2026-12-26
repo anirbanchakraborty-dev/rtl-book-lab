@@ -1,4 +1,4 @@
-// A test from another team: it changes the traffic and touches no file of the testbench.
+// A test from another team: it changes the traffic by replacing two parts of the bench.
 package bursty;
   import tiny_lib::*;
   import fifo_parts::*;

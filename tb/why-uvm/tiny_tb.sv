@@ -1,4 +1,4 @@
-// Two tests of the synchronous FIFO on a library of a hundred lines.
+// Two tests of the synchronous FIFO on a library of about 130 lines.
 module tiny_tb;
   import tiny_lib::*;
   import fifo_parts::*;
