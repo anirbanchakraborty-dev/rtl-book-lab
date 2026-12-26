@@ -1,0 +1,16 @@
+[[testbench]]
+top = "layered_tb"
+tb = ["tb/layered-testbench/layered_tb.sv"]
+sv = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "tb/layered-testbench/fifo_env.sv", "hdl/sv/synchronous-fifo/fifo.sv"]
+bugs = [
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "tb/layered-testbench/fifo_env.sv", "hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "tb/layered-testbench/fifo_env.sv", "hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "tb/layered-testbench/fifo_env.sv", "hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/layered-testbench/stream_parts.sv", "tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "tb/layered-testbench/fifo_env.sv", "hdl/bugs/covergroups/long_streak.sv"] },
+]
+coverage = true
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+  { check = "UNDRIVEN", reason = "the class phase comes along with the covergroups and nothing here makes one" },
+  { check = "VARHIDDEN", reason = "a constructor argument has the name of the property it sets" },
+]
