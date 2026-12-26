@@ -1,6 +1,6 @@
 # Covergroups, Bins and Crosses
 
-The lab of the chapter [Covergroups, Bins and Crosses](https://dranirbanchakraborty.com/learn/rtl-design-and-verification/covergroups).
+Covergroups that record which traffic a test has produced, and phases drawn until no pair of rates is missing. The design is `fifo` from the lab `synchronous-fifo`.
 
 | File in `tb/covergroups/` | What it shows |
 | --- | --- |
