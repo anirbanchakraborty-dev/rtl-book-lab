@@ -68,3 +68,40 @@ def test_a_testbench_leaves_its_coverage_when_asked():
     assert "left" in counts and "right" in counts
     run("bench")
     assert not (ROOT / "build" / "bench" / "increment_tb" / "bench" / "coverage.dat").exists()
+
+
+# Each of these builds UVM, which takes about half a minute on a laptop and several on GitHub's machines.
+slow = pytest.mark.skipif("CI" in os.environ, reason="UVM is built on the author's Mac, not on GitHub")
+
+
+@slow
+def test_every_uvm_test_runs_and_its_bug_is_caught():
+    r = run("bench_uvm")
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "bench  increment_uvm_tb: pass: low_test, high_test" in r.stdout
+    assert "bench  increment_uvm_tb increment_bug.sv: caught by low_test" in r.stdout
+    record = json.loads((FIX / "bench_uvm" / "passed.json").read_text())
+    assert set(record["tools"]) == {"uvm", "verilator"}
+
+
+@slow
+def test_a_uvm_testbench_is_judged_by_its_error_counts():
+    # Verilator's program ends with exit code 0 even when UVM has counted a fatal error.
+    r = run("bench_uvm_wrong")
+    assert r.returncode == 1
+    assert "FAIL  bench  increment_uvm_tb" in r.stdout
+    assert "nobody_test: 0 errors, 1 fatal" in r.stdout
+    assert "pass  bench  blind_uvm_tb: pass: blind_test" in r.stdout
+    assert "FAIL  bench  blind_uvm_tb increment_bug.sv" in r.stdout
+    assert "bug not caught" in r.stdout
+
+
+def test_fast_leaves_out_uvm():
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "run.py"), str(FIX / "bench_uvm"), "--fast"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "increment_uvm_tb" not in r.stdout

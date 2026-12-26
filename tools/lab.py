@@ -123,6 +123,7 @@ class Testbench:
     waivers: list = field(default_factory=list)
     data: list = field(default_factory=list)
     coverage: bool = False
+    uvm: list = field(default_factory=list)  # the names of its UVM tests, if it is one
 
     def __post_init__(self):
         if not self.tb:

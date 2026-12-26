@@ -1,7 +1,7 @@
 """Run a lab through its checks, and record what passed.
 
     uv run tools/run.py <slug>                 every stage, then the record
-    uv run tools/run.py <slug> --fast          leave out equiv, proof and timing
+    uv run tools/run.py <slug> --fast          leave out equiv, proof, timing and UVM
     uv run tools/run.py <slug> --stage lint    one stage only
 
 A lab is a folder in labs/ holding a lab.toml; a path to such a folder works
@@ -24,6 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import lab
+import uvm
 
 ROOT = lab.ROOT
 STAGES = ["lint", "sim", "bug", "bench", "coverage", "synth", "ram", "gates", "equiv", "proof", "timing"]
@@ -208,14 +209,36 @@ def program(run, testbench, sources, folder, warnings_stop=True):
         command.append("--trace-vcd")
     if testbench.coverage:
         command.append("--coverage-user")
+    if testbench.uvm:
+        fetched, output = uvm.fetch(run, folder)
+        if not fetched:
+            return False, False, output
+        command += uvm.build_options()
     for name in testbench.data:
         shutil.copy(ROOT / name, folder)
     built, output = run.tool([*command, *absolute([*sources, *testbench.tb])], folder)
     if not built:
         return False, False, output
+    if testbench.uvm:
+        return True, *uvm_tests(run, testbench, folder, waves)
     start = [folder / "work" / testbench.top, "+verilator+rand+reset+2", "+verilator+seed+7", *waves]
     ended, output = run.tool(start, folder, cwd=folder)
     return True, ended, output
+
+
+def uvm_tests(run, testbench, folder, waves):
+    """Run the program once for each of its UVM tests, until one fails. Returns (all passed, output)."""
+    for test in testbench.uvm:
+        place = folder / test
+        place.mkdir()
+        for name in testbench.data:
+            shutil.copy(ROOT / name, place)
+        start = [folder / "work" / testbench.top, "+verilator+rand+reset+2", "+verilator+seed+7", *waves]
+        ended, output = run.tool([*start, f"+UVM_TESTNAME={test}", "+UVM_NO_RELNOTES"], place, cwd=place)
+        passed, counts = uvm.verdict(output)
+        if not ended or not passed:
+            return False, output + f"\n{test}: {counts}"
+    return True, "pass: " + ", ".join(testbench.uvm)
 
 
 def bench(run, testbench):
@@ -240,6 +263,9 @@ def bench(run, testbench):
             built, ended, output = program(run, testbench, entry["files"], folder, warnings_stop=False)
             if not built:
                 return False, output + "\nbug did not run"
+            counted = re.search(r"^(\w+): \d+ errors, \d+ fatal$", output, re.MULTILINE)
+            if testbench.uvm and counted:
+                return True, f"caught by {counted.group(1)}"
             if FIRED["verilator"].search(output):
                 return True, "caught"
             if ended and re.search(r"^pass\b", output, re.MULTILINE):
@@ -599,6 +625,8 @@ def record(run, files):
         output = subprocess.run(VERSION[name], capture_output=True, text=True)
         found = re.search(r"\d+(\.\d+)+", output.stdout + output.stderr)
         tools[name] = found.group() if found else "unknown"
+    if any(testbench.uvm for testbench in run.testbenches):
+        tools["uvm"] = uvm.COMMIT[:7]
     return {
         "files": files,
         "tools": tools,
@@ -609,7 +637,7 @@ def record(run, files):
 def main():
     parser = argparse.ArgumentParser(description="Run a lab through its checks.")
     parser.add_argument("lab", help="a lab's name in labs/, or the path of its folder")
-    parser.add_argument("--fast", action="store_true", help="leave out equiv, proof and timing")
+    parser.add_argument("--fast", action="store_true", help="leave out equiv, proof, timing and UVM")
     parser.add_argument("--stage", choices=STAGES, help="run one stage only")
     options = parser.parse_args()
 
@@ -623,6 +651,7 @@ def main():
         return 2
 
     stages = [options.stage] if options.stage else [s for s in STAGES if not (options.fast and s in SLOW)]
+    benches = [testbench for testbench in run.testbenches if not (options.fast and testbench.uvm)]
     failed = 0
     # Hashed before the first stage, so the record names the files the tools read.
     before = hashes(run)
@@ -637,7 +666,7 @@ def main():
         waiting = [
             (stage, label, pool.submit(job))
             for stage in stages
-            for design in (run.testbenches if stage == "bench" else run.designs)
+            for design in (benches if stage == "bench" else run.designs)
             for label, job in globals()[stage](run, design)
         ]
         for stage, label, future in waiting:

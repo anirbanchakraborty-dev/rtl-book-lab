@@ -1,0 +1,21 @@
+[[testbench]]
+top = "increment_uvm_tb"
+tb = ["tests/fixtures/bench_uvm/increment_uvm_tb.sv"]
+sv = ["tests/fixtures/bench/increment.sv"]
+uvm = ["low_test", "nobody_test"]
+waivers = [
+  { check = "DECLFILENAME", reason = "the package and the module share a file" },
+  { check = "UNDRIVEN", reason = "driven through a virtual interface" },
+  { check = "UNUSEDSIGNAL", reason = "read through a virtual interface" },
+]
+
+[[testbench]]
+top = "blind_uvm_tb"
+tb = ["tests/fixtures/bench_uvm_wrong/blind_uvm_tb.sv"]
+sv = ["tests/fixtures/bench/increment.sv"]
+uvm = ["blind_test"]
+waivers = [
+  { check = "DECLFILENAME", reason = "the package and the module share a file" },
+  { check = "UNUSEDSIGNAL", reason = "this testbench looks at nothing" },
+]
+bugs = [{ files = ["tests/fixtures/bench/increment_bug.sv"] }]
