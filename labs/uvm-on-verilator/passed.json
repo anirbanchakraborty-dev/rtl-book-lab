@@ -1,0 +1,20 @@
+{
+  "files": {
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/synchronous-fifo/fifo.sv": "b11bab59da32d93a521b37db7a647d951411e30ea34cb84b9daedaefa0c4ba34",
+    "hdl/bugs/threads-and-mailboxes/stays_full.sv": "5e78e54f2e6ccca2e05e539ea1d13015d3a34ad045159cd0fb4b2557048149cb",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/sv/synchronous-fifo/fifo_count.sv": "65915ce1f8a4b081b9d4729a7d915858dcc32c3f800c6499d86cc90fdb0be974",
+    "hdl/sv/synchronous-fifo/fifo_ram.sv": "67e6e7d804d1d33ef845812f4d51cee185bfc23b90a8c283a779d1e3056fa4af",
+    "labs/uvm-on-verilator/lab.toml": "cac6335e8fbdeb9f2396c02af460570f8268bce2008827413ed0eaffa1c849fd",
+    "tb/layered-testbench/stream_if.sv": "7bd19fda94e327ef0fd736e6fefbd5555b140aba9931e492e8a21e2808bd4c19",
+    "tb/uvm-on-verilator/fifo_tests.sv": "7bb4d5b074153a0a8de9894c72e4a68e25cf417266f2e1560b4bf66ac8e33c43",
+    "tb/uvm-on-verilator/fifo_uvm_tb.sv": "4e99fe548de24cf608ddd49941a1f381051f63c1ce80cdcb1fb7d8c1145c748a",
+    "tb/uvm-on-verilator/hello_tb.sv": "54f97b03a21e2c13ec89941cb206b98b0a6cc40c72c9bdaeeb2f7329ea0c4827"
+  },
+  "tools": {
+    "verilator": "5.054",
+    "uvm": "656f20d"
+  },
+  "date": "2026-12-25"
+}

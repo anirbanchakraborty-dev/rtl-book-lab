@@ -1,0 +1,18 @@
+[[testbench]]
+top = "hello_tb"
+tb = ["tb/uvm-on-verilator/hello_tb.sv"]
+uvm = ["hello_test"]
+
+[[testbench]]
+top = "fifo_uvm_tb"
+tb = ["tb/uvm-on-verilator/fifo_uvm_tb.sv"]
+sv = ["tb/layered-testbench/stream_if.sv", "tb/uvm-on-verilator/fifo_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv"]
+uvm = ["single_test", "fill_test"]
+bugs = [
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-on-verilator/fifo_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-on-verilator/fifo_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-on-verilator/fifo_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+]
