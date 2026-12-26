@@ -1,0 +1,28 @@
+[[testbench]]
+top = "variable_tb"
+tb = ["tb/virtual-interfaces/variable_tb.sv"]
+sv = ["tb/virtual-interfaces/link_if.sv"]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "this testbench needs only the data of a link" },
+  { check = "UNDRIVEN", reason = "this testbench needs only the data of a link" },
+]
+
+[[testbench]]
+top = "chain_tb"
+tb = ["tb/virtual-interfaces/chain_tb.sv"]
+sv = [
+  "tb/virtual-interfaces/link_if.sv",
+  "tb/virtual-interfaces/link_parts.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/valid-ready-handshakes/skid_buffer.sv",
+]
+bugs = [
+  { files = ["tb/virtual-interfaces/link_if.sv", "tb/virtual-interfaces/link_parts.sv", "hdl/bugs/queues-and-arrays/full_ignored.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv"] },
+  { files = ["tb/virtual-interfaces/link_if.sv", "tb/virtual-interfaces/link_parts.sv", "hdl/sv/synchronous-fifo/fifo.sv", "hdl/bugs/valid-ready-handshakes/skid_buffer.sv"] },
+  { files = ["tb/virtual-interfaces/link_if.sv", "tb/virtual-interfaces/link_parts.sv", "hdl/bugs/threads-and-mailboxes/stays_full.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+  { check = "VARHIDDEN", reason = "a constructor argument has the name of the property it sets" },
+  { check = "PINCONNECTEMPTY", reason = "the test does not use the number of words in the FIFO" },
+]

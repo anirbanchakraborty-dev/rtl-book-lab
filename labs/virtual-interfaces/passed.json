@@ -1,0 +1,18 @@
+{
+  "files": {
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/threads-and-mailboxes/stays_full.sv": "5e78e54f2e6ccca2e05e539ea1d13015d3a34ad045159cd0fb4b2557048149cb",
+    "hdl/bugs/valid-ready-handshakes/skid_buffer.sv": "568f4b4a50092da863b933d89d611a374eee7eb45a9614fef136284ae953dc55",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/sv/valid-ready-handshakes/skid_buffer.sv": "f742e3cde92c44d853c1b78f6e31de1437d83325738df5852e6fd876a90f4f9f",
+    "labs/virtual-interfaces/lab.toml": "4f6b7504a1c4fbb0eddb6f8ff0465bef2661a9be0a305ff09fffa8b7a0f16fcd",
+    "tb/virtual-interfaces/chain_tb.sv": "d9ef4623e2ffd3caca2023b7c5d33687d4f22f5ee8e6e3fa2704b34e5cc89998",
+    "tb/virtual-interfaces/link_if.sv": "6c88e23a4e444418a1182b84c48bacb676e741044da9af8fd225e72ef7d1ece3",
+    "tb/virtual-interfaces/link_parts.sv": "c30de3a9620887eb63fe42921fd2bb7edb352448de5f38c015c3728b946f71ef",
+    "tb/virtual-interfaces/variable_tb.sv": "a1b22ad3fd558efdc78031a1551a14e526b99d41fd900522113077ceeb95fe2f"
+  },
+  "tools": {
+    "verilator": "5.054"
+  },
+  "date": "2026-12-25"
+}
