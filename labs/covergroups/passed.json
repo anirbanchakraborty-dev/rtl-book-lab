@@ -1,0 +1,18 @@
+{
+  "files": {
+    "hdl/bugs/covergroups/long_streak.sv": "351c71a377522a83d2a3362393095b9248e92ee836840f69fc961b6821cfc18a",
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/synchronous-fifo/fifo.sv": "b11bab59da32d93a521b37db7a647d951411e30ea34cb84b9daedaefa0c4ba34",
+    "hdl/bugs/threads-and-mailboxes/stays_full.sv": "5e78e54f2e6ccca2e05e539ea1d13015d3a34ad045159cd0fb4b2557048149cb",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "labs/covergroups/lab.toml": "158b003eb202bd27857d2196f26e7aa25876960f191250fc71119266e39de0f0",
+    "tb/covergroups/covered_tb.sv": "322e94ba2fe14b19f875d3b26134bc9010171a6eecf571a8449f0472cdb8aeaf",
+    "tb/covergroups/dice_tb.sv": "19fe4283a849c3f2fc317a731fa90b14de4b759f524d21cec9776f0401da8daf",
+    "tb/covergroups/fifo_coverage.sv": "8f9de7f70abaaceae525a3f6f76ca89d002167914dff74dc95bf850b7d22520d",
+    "tb/randomization-and-constraints/phases.sv": "802b49b3f6249943b63452da9cf31438c5681ad096eeaf8da3edb66a9f37f455"
+  },
+  "tools": {
+    "verilator": "5.054"
+  },
+  "date": "2026-12-25"
+}

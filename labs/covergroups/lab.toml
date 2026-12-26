@@ -1,0 +1,19 @@
+[[testbench]]
+top = "dice_tb"
+tb = ["tb/covergroups/dice_tb.sv"]
+
+[[testbench]]
+top = "covered_tb"
+tb = ["tb/covergroups/covered_tb.sv"]
+sv = ["tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "hdl/sv/synchronous-fifo/fifo.sv"]
+bugs = [
+  { files = ["tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+  { files = ["tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+  { files = ["tb/randomization-and-constraints/phases.sv", "tb/covergroups/fifo_coverage.sv", "hdl/bugs/covergroups/long_streak.sv"] },
+]
+coverage = true
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not count a clocking block's outputs as used" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not count a clocking block's inputs as driven" },
+]
