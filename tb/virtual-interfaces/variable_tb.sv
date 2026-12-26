@@ -20,6 +20,7 @@ module variable_tb;
     $display("pins.data is %h", pins.data);
 
     pins.data = 8'h33;
+    #1;
     $display("left has %h, right has %h", left.data, right.data);
     // end:variable
 
