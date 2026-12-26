@@ -65,7 +65,7 @@ package tiny_lib;
     // listing:lifetime
     task live();
       busy = 0;
-      said.delete();
+      said = '{default: 0};
       build_all();
       connect_all();
       start_all();
