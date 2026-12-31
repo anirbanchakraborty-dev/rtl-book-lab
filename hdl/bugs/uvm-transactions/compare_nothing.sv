@@ -35,6 +35,7 @@ package fifo_items;
     virtual function bit do_compare(uvm_object rhs, uvm_comparer comparer);
       fifo_item that;
       if (!$cast(that, rhs)) return 0;
+      // gap is left out on purpose: no wire of the FIFO carries it
       return super.do_compare(rhs, comparer);
     endfunction
     // end:compare
@@ -87,8 +88,8 @@ package fifo_items;
       super.do_copy(rhs);
       items.delete();
       foreach (that.items[i]) begin
-        fifo_item twin = new(that.items[i].get_name());
-        twin.copy(that.items[i]);
+        fifo_item twin;
+        if (!$cast(twin, that.items[i].clone())) `uvm_fatal("COPY", "an item has another type")
         items.push_back(twin);
       end
     endfunction

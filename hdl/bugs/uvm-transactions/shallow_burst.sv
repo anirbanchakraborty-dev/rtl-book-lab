@@ -35,6 +35,7 @@ package fifo_items;
     virtual function bit do_compare(uvm_object rhs, uvm_comparer comparer);
       fifo_item that;
       if (!$cast(that, rhs)) return 0;
+      // gap is left out on purpose: no wire of the FIFO carries it
       return super.do_compare(rhs, comparer) && data === that.data;
     endfunction
     // end:compare
