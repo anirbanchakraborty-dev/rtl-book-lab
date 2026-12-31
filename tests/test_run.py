@@ -330,3 +330,9 @@ def test_a_check_in_the_design_leaves_no_trace_in_the_circuit():
 def test_random_numbers_of_python_repeat():
     r = run("seeded")
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_an_error_in_the_log_of_a_passing_test_is_reported():
+    r = run("logged_error")
+    assert r.returncode != 0, r.stdout + r.stderr
+    assert "a passing test logged an error" in r.stdout, r.stdout

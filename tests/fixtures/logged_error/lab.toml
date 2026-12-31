@@ -1,0 +1,6 @@
+[[design]]
+top = "counter"
+sv = ["tests/fixtures/good/counter.sv"]
+vhdl = ["tests/fixtures/good/counter.vhd"]
+test = "tests/fixtures/logged_error/test_logged.py"
+synthesis = false

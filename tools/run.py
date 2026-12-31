@@ -42,6 +42,8 @@ VERSION = {
 
 # The line each simulator prints when an assertion written inside the design fires. Only Verilator stops there;
 # with the others the test goes on and can pass.
+# A library may log an error and go on, and the test still passes.
+LOGGED = re.compile(r"\bERROR\b")
 FIRED = {
     "verilator": re.compile(r"Assertion failed in"),
     "icarus": re.compile(r"^(ERROR|FATAL): \S+:\d+:", re.MULTILINE),
@@ -168,6 +170,8 @@ def sim(run, design):
                     return False, output + "\nno tests ran"
                 if FIRED[simulator].search(output):
                     return False, output + "\na check in the design fired"
+                if results.failed == 0 and LOGGED.search(output):
+                    return False, output + "\na passing test logged an error"
                 return results.failed == 0, f"{results.passed} of {results.ran} tests passed\n" + (
                     output if results.failed else ""
                 )
