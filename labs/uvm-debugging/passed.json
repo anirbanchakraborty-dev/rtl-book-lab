@@ -1,0 +1,38 @@
+{
+  "files": {
+    "hdl/bugs/pyuvm/stays_full.vhd": "375a764eaec616c30a529c4deac6bfd227a6cc51dd28d7bc27b8fca5392a021a",
+    "hdl/bugs/uvm-debugging/deaf_comparer.sv": "dfbe0eebb06c61b8acf13d7e1333b282f42de3b40efbc76080b41a6b8189430b",
+    "hdl/bugs/uvm-debugging/hasty_end.sv": "4bbff614f074c446591534bfc51319d98dd8e7eb057c046c9ce7a1c1edc95e31",
+    "hdl/bugs/uvm-debugging/never_dropped.sv": "036506c4d3f0e7eb5338414a50a1a75e4b1a49c9ccee91ff90ce4d1f884c9e6a",
+    "hdl/bugs/uvm-debugging/never_raised.sv": "76ede23af705232c9326b3cd628bf83b8099867d5a27e92bbc9995e067422ee2",
+    "hdl/bugs/uvm-debugging/stays_full.sv": "610f7402f9380094970a1adf101f2deaaa8ab3f95049dec540778da8577ebfdc",
+    "hdl/bugs/uvm-debugging/waits_for_answer.sv": "bf7c02bf32f6d967164b49fa755b01cd959484e1d61fa692388f0a8967909bfa",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/sv/synchronous-fifo/fifo_count.sv": "65915ce1f8a4b081b9d4729a7d915858dcc32c3f800c6499d86cc90fdb0be974",
+    "hdl/sv/synchronous-fifo/fifo_ram.sv": "67e6e7d804d1d33ef845812f4d51cee185bfc23b90a8c283a779d1e3056fa4af",
+    "hdl/sv/valid-ready-handshakes/skid_buffer.sv": "f742e3cde92c44d853c1b78f6e31de1437d83325738df5852e6fd876a90f4f9f",
+    "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
+    "hdl/vhdl/synchronous-fifo/fifo_count.vhd": "89eaecf8f633abbe2d1b0aec14114976b51bca1481c7045c8aeae6aa34aa213b",
+    "hdl/vhdl/synchronous-fifo/fifo_ram.vhd": "2a5910092f3a7caa48d283726054b1d9457a4da61582b7d7a2229a2744f0d2a0",
+    "labs/uvm-debugging/lab.toml": "4769dee81e95f3a1a6381757509b7f140889db5664efa6be796a89670522c317",
+    "tb/layered-testbench/stream_if.sv": "7bd19fda94e327ef0fd736e6fefbd5555b140aba9931e492e8a21e2808bd4c19",
+    "tb/uvm-agents/stream_items.sv": "f91c04614496fcd265c4922cf864082084105fac5bd1d1b96447d7a52cbbb795",
+    "tb/uvm-agents/stream_parts.sv": "0d1e5cfdf4f462be5b88ffa47f57819f27bf36a6d2b2f3fc8b43e325adad464b",
+    "tb/uvm-analysis/link_envs.sv": "ce8379a64667b06e704ea7085e21cc5d564db75a7b7bc88bef28b89b585370d1",
+    "tb/uvm-analysis/link_parts.sv": "46aa7665f46d8b1a20fda8898d605d10efd70aecf46285c4d25148bfe888676c",
+    "tb/uvm-analysis/listeners.sv": "524822c0668c9f5b47e83d0e22b254d791ea675178d10202cb3e191fa16398fd",
+    "tb/uvm-debugging/patient.vhd": "d2eb9c96aae4bacccc4cebbd4f7b13ee310412c72bed577c93b4c178c33326f6",
+    "tb/uvm-debugging/patient_envs.sv": "831e4705e12f4af0b731d6b7c51cdbe4be49ca4340c9ab5862f59d16f3b7ba89",
+    "tb/uvm-debugging/patient_tb.sv": "4c9fbc40b5c40badeddbaee28fdc2ce3b4c9e330f037da103046c531d6e23d22",
+    "tb/uvm-debugging/patient_tests.sv": "4f5d92ad4a775797db718f240f60667c66ad5a544cda676232569568455cda06",
+    "tb/uvm-debugging/watchers.sv": "475848d44bfc20d5f90d713e79ee69c7a67c4981934a3886255b2ff151c20992",
+    "tb/uvm-sequences/stream_sequences.sv": "d41765360c771cc02affb13102a07412d0be7af937b2f8d4a944904dbafe2de8"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "uvm": "656f20d"
+  },
+  "date": "2026-12-31"
+}
