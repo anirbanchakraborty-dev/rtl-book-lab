@@ -1,0 +1,21 @@
+[[testbench]]
+top = "covered_tb"
+tb = ["tb/uvm-coverage/covered_tb.sv"]
+sv = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "tb/uvm-coverage/calc_coverage.sv", "tb/uvm-coverage/covered_envs.sv", "tb/uvm-coverage/steered_parts.sv", "tb/uvm-coverage/covered_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/sv/uvm-scoreboards/calculator.sv"]
+uvm = ["random_test", "closing_test"]
+coverage = true
+bugs = [
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "tb/uvm-coverage/calc_coverage.sv", "tb/uvm-coverage/covered_envs.sv", "tb/uvm-coverage/steered_parts.sv", "tb/uvm-coverage/covered_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-scoreboards/lost_carry.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "tb/uvm-coverage/calc_coverage.sv", "tb/uvm-coverage/covered_envs.sv", "tb/uvm-coverage/steered_parts.sv", "tb/uvm-coverage/covered_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-coverage/clipped_product.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "tb/uvm-coverage/calc_coverage.sv", "tb/uvm-coverage/covered_envs.sv", "tb/uvm-coverage/steered_parts.sv", "tb/uvm-coverage/covered_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-coverage/short_count.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "tb/uvm-coverage/bugs/never_cleared.sv", "tb/uvm-coverage/covered_envs.sv", "tb/uvm-coverage/steered_parts.sv", "tb/uvm-coverage/covered_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/sv/uvm-scoreboards/calculator.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "tb/uvm-coverage/calc_coverage.sv", "tb/uvm-coverage/bugs/not_connected.sv", "tb/uvm-coverage/steered_parts.sv", "tb/uvm-coverage/covered_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/sv/uvm-scoreboards/calculator.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not see that an interface signal or an item is written through a handle" },
+]
+
+[[vhdl_bench]]
+top = "aim_at_holes"
+vhdl = ["tb/uvm-coverage/aim_at_holes.vhd"]
