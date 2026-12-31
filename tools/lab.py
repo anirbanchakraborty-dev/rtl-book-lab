@@ -316,6 +316,7 @@ def simulate(job):
         start = ["+verilator+rand+reset+0"]
     runner.test(
         plusargs=start if job["simulator"] == "verilator" else [],
+        seed=7,  # the random numbers of Python
         hdl_toplevel=job["top"],
         test_module=test.stem,
         build_dir=build,

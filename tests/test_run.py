@@ -325,3 +325,8 @@ def test_a_check_in_the_design_leaves_no_trace_in_the_circuit():
     done = run("check_synthesized")
     assert done.returncode == 0, done.stdout
     assert "pass  equiv  below sv = vhdl" in done.stdout
+
+
+def test_random_numbers_of_python_repeat():
+    r = run("seeded")
+    assert r.returncode == 0, r.stdout + r.stderr
