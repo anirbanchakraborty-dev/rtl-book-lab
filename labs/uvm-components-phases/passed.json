@@ -1,0 +1,25 @@
+{
+  "files": {
+    "hdl/bugs/synchronous-fifo/fifo.sv": "b11bab59da32d93a521b37db7a647d951411e30ea34cb84b9daedaefa0c4ba34",
+    "hdl/bugs/threads-and-mailboxes/stays_full.sv": "5e78e54f2e6ccca2e05e539ea1d13015d3a34ad045159cd0fb4b2557048149cb",
+    "hdl/bugs/uvm-components-phases/drops_early.sv": "0be2e7373beca0d8b75370c1a66ef1b951832649035832ebb5db2bfc04fd9c60",
+    "hdl/bugs/uvm-components-phases/no_objection.sv": "645ea080fdb13cf1f74055560d353913739cf09af58871e939ab733378abc0c9",
+    "hdl/bugs/uvm-components-phases/swapped.sv": "263be547c81bad57d34b2bec76cbecaa5d0839a4ea197d25da2acab34de0ecc4",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/sv/synchronous-fifo/fifo_count.sv": "65915ce1f8a4b081b9d4729a7d915858dcc32c3f800c6499d86cc90fdb0be974",
+    "hdl/sv/synchronous-fifo/fifo_ram.sv": "67e6e7d804d1d33ef845812f4d51cee185bfc23b90a8c283a779d1e3056fa4af",
+    "labs/uvm-components-phases/lab.toml": "409b37d366bb06b3b5567ae6fc3697759eb758c9ee506e7094f75f01bb9aa8a4",
+    "tb/layered-testbench/stream_if.sv": "7bd19fda94e327ef0fd736e6fefbd5555b140aba9931e492e8a21e2808bd4c19",
+    "tb/uvm-components-phases/fifo_env.sv": "f0989989e2f046cecef145373b910a363ec03689a9687c82656a58fa7fab1f6a",
+    "tb/uvm-components-phases/fifo_env_tb.sv": "00274d298a8ddc828119227796adbf85db9c05c8f8eedd0993e32f0181d64638",
+    "tb/uvm-components-phases/fifo_env_tests.sv": "793fc01837db92194c84f87a5019dc6aea0bdf48b13e796d127c6e4eef7a3aef",
+    "tb/uvm-components-phases/phase_tb.sv": "be4a1c7434de7eb30a64eb3bc0bacc94f9a267c54492c6b9858ee9e23bc08c45",
+    "tb/uvm-components-phases/phase_tests.sv": "9c04e27684bd14a2985d3033218951c097592feb397abe4aec5dc3bda836e4f3",
+    "tb/uvm-transactions/fifo_items.sv": "4cbadc31ad61b425877a328b137a571ffd5d21e437ad4cc54cd12e93230f9502"
+  },
+  "tools": {
+    "verilator": "5.054",
+    "uvm": "656f20d"
+  },
+  "date": "2026-12-31"
+}

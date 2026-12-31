@@ -1,0 +1,22 @@
+[[testbench]]
+top = "phase_tb"
+tb = ["tb/uvm-components-phases/phase_tests.sv", "tb/uvm-components-phases/phase_tb.sv"]
+uvm = ["order_test"]
+
+[[testbench]]
+top = "fifo_env_tb"
+tb = ["tb/uvm-components-phases/fifo_env_tb.sv"]
+sv = ["tb/layered-testbench/stream_if.sv", "tb/uvm-transactions/fifo_items.sv", "tb/uvm-components-phases/fifo_env.sv", "tb/uvm-components-phases/fifo_env_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv"]
+uvm = ["short_test", "long_test"]
+bugs = [
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-transactions/fifo_items.sv", "hdl/bugs/uvm-components-phases/swapped.sv", "tb/uvm-components-phases/fifo_env_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-transactions/fifo_items.sv", "tb/uvm-components-phases/fifo_env.sv", "hdl/bugs/uvm-components-phases/no_objection.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-transactions/fifo_items.sv", "tb/uvm-components-phases/fifo_env.sv", "hdl/bugs/uvm-components-phases/drops_early.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-transactions/fifo_items.sv", "tb/uvm-components-phases/fifo_env.sv", "tb/uvm-components-phases/fifo_env_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/bugs/synchronous-fifo/fifo.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-transactions/fifo_items.sv", "tb/uvm-components-phases/fifo_env.sv", "tb/uvm-components-phases/fifo_env_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+  { check = "WIDTHEXPAND", reason = "the field macros of UVM combine flags declared with different widths" },
+  { check = "WIDTHTRUNC", reason = "the field macros use those flags as conditions, and randomize returns an int" },
+]
