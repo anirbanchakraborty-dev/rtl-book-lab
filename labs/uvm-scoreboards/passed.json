@@ -1,0 +1,32 @@
+{
+  "files": {
+    "hdl/bugs/multiply-divide/serial_multiplier.sv": "8a942a75de4361b156d542d5f28c342455fdfeb2324b38dbede478b8553be915",
+    "hdl/bugs/uvm-scoreboards/lost_carry.sv": "3c3871fcfc59570df5263113a0d3091e8880a2261a75c29f5383cf7918ce5025",
+    "hdl/bugs/uvm-scoreboards/question_first.sv": "be89e4604bc6949d27e6d9ad30f97a1c47e27cb330673e5859cc3aa861e78049",
+    "hdl/bugs/uvm-scoreboards/steals_output.sv": "196c85b1e14cd92605ffa9c4ab2467040a0f728e54b2aeee41136c70b1092b77",
+    "hdl/bugs/uvm-scoreboards/wrong_label.sv": "30f1b20f61bf1803b4951890f013b1ee7b0383a1dd7e211a87466ea5f3238f4b",
+    "hdl/bugs/uvm-scoreboards/wrong_scoreboard.sv": "164b2684e271654107af9e47abc79fff479f7092617964f39838c85f90314b06",
+    "hdl/sv/multiply-divide/serial_multiplier.sv": "2ad138dbd26b5eeb856e90d9873a7d18d193e0c58518e1cb44e36fc4fe090798",
+    "hdl/sv/uvm-scoreboards/calculator.sv": "c4a726cb8945336d0fd42d698da04ba69f5622cd79ddd3121d493391bdbbb9df",
+    "hdl/vhdl/multiply-divide/serial_multiplier.vhd": "82f84460b31ac022423b3d0c8da89cba080f3eb4afa5a3aee8c57ae0fb0b4b95",
+    "hdl/vhdl/uvm-scoreboards/calculator.vhd": "83691c2760e7663e0332fdbf64d07c97f8797d83ca43069bd47d20298dac6820",
+    "labs/uvm-scoreboards/lab.toml": "25da9040dfa280edc66315a10a1e273f7ce7f1b8881c76f1c921cf50129328bd",
+    "tb/uvm-scoreboards/calc_checks.sv": "e411d061722f1097ca42c13118ab584f493ecb75fb2fa4c24303bb35337868cd",
+    "tb/uvm-scoreboards/calc_envs.sv": "0e2d70cd618457ba11da5112146510e648bf838572001e708ddffde88d062355",
+    "tb/uvm-scoreboards/calc_if.sv": "9c01b63d274cc330c4b4f8f91b97594bc89b120b2e837907f434c25f22be7f17",
+    "tb/uvm-scoreboards/calc_items.sv": "e9d76bc13db9010139c8df44130dc8e7f83a4696619424310bbd50ef642e74f9",
+    "tb/uvm-scoreboards/calc_parts.sv": "f88ea61dc661069e518175d26e73a723e613d1e983d44eb78c04382ba8483ea1",
+    "tb/uvm-scoreboards/calc_tb.sv": "8d52109164ee45bf966faf249d0d85a3980c886c8dd38734e1e378d25a2134c7",
+    "tb/uvm-scoreboards/calc_tests.sv": "eee9716af0a2f3a228e11597d1c53dd768193015d8154c1aff7e72c6da708422",
+    "tb/uvm-scoreboards/test_calculator.py": "55588a2fe08d754ec85a963424f52222df53a5bfbb541c11c1d44e4c53c6e73e"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72",
+    "uvm": "656f20d"
+  },
+  "date": "2026-12-31"
+}

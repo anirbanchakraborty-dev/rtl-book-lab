@@ -1,0 +1,29 @@
+[[design]]
+top = "calculator"
+sv = ["hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/sv/uvm-scoreboards/calculator.sv"]
+vhdl = ["hdl/vhdl/multiply-divide/serial_multiplier.vhd", "hdl/vhdl/uvm-scoreboards/calculator.vhd"]
+test = "tb/uvm-scoreboards/test_calculator.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-scoreboards/wrong_label.sv"] },
+  { language = "sv", files = ["hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-scoreboards/steals_output.sv"] },
+  { language = "sv", files = ["hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-scoreboards/lost_carry.sv"] },
+]
+
+[[testbench]]
+top = "calc_tb"
+tb = ["tb/uvm-scoreboards/calc_tb.sv"]
+sv = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/sv/uvm-scoreboards/calculator.sv"]
+uvm = ["products_test", "mixed_test"]
+bugs = [
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-scoreboards/wrong_label.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-scoreboards/steals_output.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/bugs/uvm-scoreboards/lost_carry.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "hdl/bugs/multiply-divide/serial_multiplier.sv", "hdl/sv/uvm-scoreboards/calculator.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "tb/uvm-scoreboards/calc_checks.sv", "tb/uvm-scoreboards/calc_envs.sv", "hdl/bugs/uvm-scoreboards/wrong_scoreboard.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/sv/uvm-scoreboards/calculator.sv"] },
+  { files = ["tb/uvm-scoreboards/calc_if.sv", "tb/uvm-scoreboards/calc_items.sv", "tb/uvm-scoreboards/calc_parts.sv", "hdl/bugs/uvm-scoreboards/question_first.sv", "tb/uvm-scoreboards/calc_envs.sv", "tb/uvm-scoreboards/calc_tests.sv", "hdl/sv/multiply-divide/serial_multiplier.sv", "hdl/sv/uvm-scoreboards/calculator.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not see that an interface signal or an item is written through a handle" },
+]
