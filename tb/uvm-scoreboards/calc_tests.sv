@@ -19,11 +19,12 @@ package calc_tests;
 
     virtual task body();
       for (int i = 0; i < count; i++) begin
+        bit product = $urandom_range(1, 100) <= products;
         req = question::type_id::create("req");
         start_item(req);
         if (req.randomize() with {
               tag == i[3:0];
-              times dist {1 := products, 0 := 100 - products};
+              times == product;
             } == 0)
           `uvm_fatal("RANDOM", "the constraints contradict each other")
         finish_item(req);
