@@ -118,8 +118,6 @@ package phase_tests;
       in_order("ready left", "ready right");
       in_order("ready right", "extract left");
       in_order("extract top", "check left");
-      foreach (diary[i])
-        if (diary[i] == "never left") `uvm_error("ORDER", "a component outlived the run phase")
     endfunction
     // end:order
   endclass

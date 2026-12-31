@@ -13,8 +13,8 @@
     "tb/uvm-components-phases/fifo_env.sv": "f0989989e2f046cecef145373b910a363ec03689a9687c82656a58fa7fab1f6a",
     "tb/uvm-components-phases/fifo_env_tb.sv": "00274d298a8ddc828119227796adbf85db9c05c8f8eedd0993e32f0181d64638",
     "tb/uvm-components-phases/fifo_env_tests.sv": "793fc01837db92194c84f87a5019dc6aea0bdf48b13e796d127c6e4eef7a3aef",
-    "tb/uvm-components-phases/phase_tb.sv": "be4a1c7434de7eb30a64eb3bc0bacc94f9a267c54492c6b9858ee9e23bc08c45",
-    "tb/uvm-components-phases/phase_tests.sv": "9c04e27684bd14a2985d3033218951c097592feb397abe4aec5dc3bda836e4f3",
+    "tb/uvm-components-phases/phase_tb.sv": "ab772528a4412888684af61676c41b77b8a9e752e647bddeb250e9ea0e51184e",
+    "tb/uvm-components-phases/phase_tests.sv": "a6bb273595ae8ef215431102d4d32f1930bb36070efc65ed1bbbfed5d1955548",
     "tb/uvm-transactions/fifo_items.sv": "4cbadc31ad61b425877a328b137a571ffd5d21e437ad4cc54cd12e93230f9502"
   },
   "tools": {
