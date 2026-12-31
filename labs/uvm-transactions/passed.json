@@ -1,0 +1,17 @@
+{
+  "files": {
+    "hdl/bugs/uvm-transactions/compare_nothing.sv": "59f6faba2ed952c290a73aa5d24b5a744a848f99eb33e254df21c867874cca70",
+    "hdl/bugs/uvm-transactions/gap_forgotten.sv": "0257b7913df95f27c997e86975dbdc7c7dcb89c640475b0d52b4dc55ff943c97",
+    "hdl/bugs/uvm-transactions/shallow_burst.sv": "29b6b49eb674c38b3fbae534e2090ebec2d734e1375d9e6092bce4849948f904",
+    "labs/uvm-transactions/lab.toml": "18c66e5f10187110041c066040c8dc1f9fca98caec00e343372abc7be97aeeb8",
+    "tb/uvm-transactions/cpu_time.cc": "921e306b95026228c7886c65000c87c817b7d71e93c11de70f0b80a1ad80375e",
+    "tb/uvm-transactions/fifo_items.sv": "5a56957ff6d41eb742ae8d95636765ee52ddaca80c0d9c658aa76a81c0f539ac",
+    "tb/uvm-transactions/item_tests.sv": "425e50f91052079f8bdc8f30bfda43f6683a55b0c6bb38885d2450692f97b1c9",
+    "tb/uvm-transactions/items_tb.sv": "5593b241fb8919c7cf6fbd7a15de69207298ffccdcd17e96100f8faa2d2c6046"
+  },
+  "tools": {
+    "verilator": "5.054",
+    "uvm": "656f20d"
+  },
+  "date": "2026-12-31"
+}

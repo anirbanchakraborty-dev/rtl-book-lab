@@ -1,0 +1,15 @@
+[[testbench]]
+top = "items_tb"
+tb = ["tb/uvm-transactions/cpu_time.cc", "tb/uvm-transactions/item_tests.sv", "tb/uvm-transactions/items_tb.sv"]
+sv = ["tb/uvm-transactions/fifo_items.sv"]
+uvm = ["object_test", "burst_test", "cost_test"]
+bugs = [
+  { files = ["hdl/bugs/uvm-transactions/gap_forgotten.sv"] },
+  { files = ["hdl/bugs/uvm-transactions/shallow_burst.sv"] },
+  { files = ["hdl/bugs/uvm-transactions/compare_nothing.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the field macros of UVM declare local_size__ in every class and use it only for arrays" },
+  { check = "WIDTHEXPAND", reason = "the field macros of UVM combine flags declared with different widths" },
+  { check = "WIDTHTRUNC", reason = "the field macros use those flags as conditions, and randomize returns an int" },
+]
