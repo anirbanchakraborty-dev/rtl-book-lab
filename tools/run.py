@@ -199,6 +199,11 @@ def bug(run, design):
             yield f"{design.label} {simulator} {design.bug_name(entry)}", job
 
 
+# What NVC and GHDL print for `report "pass"`, and for a report or an assertion of severity error or failure.
+REPORTED_PASS = re.compile(r"(\*\* Note: .*|\(report note\)): pass\b", re.MULTILINE)
+VHDL_FAILURE = re.compile(r"\*\* (Error|Failure|Fatal): \d+|\((report|assertion) (error|failure)\)")
+
+
 def program(run, testbench, sources, folder, warnings_stop=True):
     """Build a SystemVerilog testbench into a program and run it. Returns (built, ended well, output)."""
     command = ["verilator", "--binary", "--timing", "--assert", "-Wall", "--quiet", "--timescale", "1ns/1ps"]
@@ -241,8 +246,63 @@ def uvm_tests(run, testbench, folder, waves):
     return True, "pass: " + ", ".join(testbench.uvm)
 
 
+def vhdl_program(run, testbench, simulator, sources, folder):
+    """Analyze, elaborate and run a testbench written in VHDL. Returns (built, ended well, output)."""
+    for name in testbench.data:
+        shutil.copy(ROOT / name, folder)
+    standard, sources = testbench.standard(simulator), absolute(sources)
+    if simulator == "nvc":
+        library = f"--work=work:{folder / 'work'}"
+        steps = [["nvc", standard, library, *step] for step in (["-a", *sources], ["-e", testbench.top])]
+        start = ["nvc", standard, library, "-r", testbench.top]
+    else:
+        options = [standard, f"--workdir={folder}"]
+        steps = [["ghdl", "-a", *options, *sources], ["ghdl", "-e", *options, testbench.top]]
+        start = ["ghdl", "-r", *options, testbench.top]
+    for step in steps:
+        built, output = run.tool(step, folder, cwd=folder)
+        if not built:
+            return False, False, output
+    ended, output = run.tool(start, folder, cwd=folder)
+    return True, ended, output
+
+
+def vhdl_bench(run, testbench):
+    """Run a testbench written in VHDL on its design, then on each planted bug, in every simulator it names."""
+    for simulator in testbench.simulators:
+
+        def job(simulator=simulator):
+            folder = run.workspace(testbench.top, simulator)
+            built, ended, output = vhdl_program(run, testbench, simulator, testbench.vhdl, folder)
+            if not built or not ended:
+                return False, output
+            if not REPORTED_PASS.search(output):
+                return False, output + "\nthe program ended without reporting pass"
+            return True, "pass"
+
+        yield f"{testbench.label} {simulator}", job
+
+        for index, entry in enumerate(testbench.bugs):
+
+            def bug_job(simulator=simulator, entry=entry, index=index):
+                folder = run.workspace(testbench.top, f"{simulator}-bug-{index}")
+                built, ended, output = vhdl_program(run, testbench, simulator, entry["files"], folder)
+                if not built:
+                    return False, output + "\nbug did not run"
+                if VHDL_FAILURE.search(output):
+                    return True, "caught"
+                if ended and REPORTED_PASS.search(output):
+                    return False, "bug not caught"
+                return False, output + "\nthe program broke on the bug without an error of its own"
+
+            yield f"{testbench.label} {simulator} {testbench.bug_name(entry)}", bug_job
+
+
 def bench(run, testbench):
-    """Run a testbench written in SystemVerilog on its design, then on each planted bug."""
+    """Run a testbench on its design, then on each planted bug."""
+    if isinstance(testbench, lab.VhdlBench):
+        yield from vhdl_bench(run, testbench)
+        return
 
     def job():
         folder = run.workspace(testbench.top, "bench")

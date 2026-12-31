@@ -148,6 +148,43 @@ class Testbench:
         return sorted({*self.tb, *self.sv, *self.data, *(name for bug in self.bugs for name in bug["files"])})
 
 
+@dataclass
+class VhdlBench:
+    """A testbench written in VHDL, run in each of its simulators. It must report the word pass."""
+
+    top: str
+    vhdl: list = field(default_factory=list)  # in the order of analysis
+    simulators: list = field(default_factory=lambda: ["nvc", "ghdl"])
+    vhdl_standard: str = "2008"
+    bugs: list = field(default_factory=list)
+    data: list = field(default_factory=list)
+
+    uvm = ()  # it has no UVM tests
+
+    def __post_init__(self):
+        if not self.vhdl:
+            raise ValueError(f"{self.top}: the testbench names no file of its own")
+        if self.vhdl_standard not in STANDARDS:
+            raise ValueError(f"{self.top}: no VHDL standard {self.vhdl_standard}, only {' and '.join(STANDARDS)}")
+        if not self.simulators or set(self.simulators) - {"nvc", "ghdl"}:
+            raise ValueError(f"{self.top}: a testbench in VHDL runs in nvc, in ghdl or in both")
+        if not all(bug.get("files") for bug in self.bugs):
+            raise ValueError(f"{self.top}: a bug needs its files")
+
+    def standard(self, tool):
+        return "--std=" + (self.vhdl_standard if tool == "nvc" else self.vhdl_standard[2:])
+
+    @property
+    def label(self):
+        return self.top
+
+    def bug_name(self, entry):
+        return Path(next((f for f in entry["files"] if f not in self.vhdl), entry["files"][0])).name
+
+    def files(self):
+        return sorted({*self.vhdl, *self.data, *(name for bug in self.bugs for name in bug["files"])})
+
+
 def sby_files(path):
     """The source files named in the [files] section of a .sby file."""
     inside = False
@@ -197,6 +234,7 @@ def load(folder):
     table = tomllib.loads((folder / "lab.toml").read_text())
     designs = [design for entry in table.get("design", []) for design in each_setting(entry)]
     testbenches = [Testbench(**entry) for entry in table.get("testbench", [])]
+    testbenches += [VhdlBench(**entry) for entry in table.get("vhdl_bench", [])]
     if not designs and not testbenches:
         raise ValueError("lab.toml holds no [[design]] and no [[testbench]]")
     labels = [item.label for item in [*designs, *testbenches]]

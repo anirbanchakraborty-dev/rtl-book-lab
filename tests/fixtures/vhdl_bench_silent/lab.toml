@@ -1,0 +1,3 @@
+[[vhdl_bench]]
+top = "plus_one_tb"
+vhdl = ["tests/fixtures/vhdl_bench/plus_one.vhd", "tests/fixtures/vhdl_bench_silent/plus_one_tb.vhd"]

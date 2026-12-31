@@ -1,0 +1,4 @@
+[[vhdl_bench]]
+top = "plus_one_tb"
+vhdl = ["tests/fixtures/vhdl_bench/plus_one.vhd", "tests/fixtures/vhdl_bench/plus_one_tb.vhd"]
+bugs = [{ files = ["tests/fixtures/vhdl_bench/plus_one_bug.vhd", "tests/fixtures/vhdl_bench/plus_one_tb.vhd"] }]
