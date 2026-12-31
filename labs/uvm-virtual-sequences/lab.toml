@@ -1,0 +1,23 @@
+[[testbench]]
+top = "arbiter_tb"
+tb = ["tb/uvm-virtual-sequences/arbiter_tb.sv"]
+sv = ["tb/layered-testbench/stream_if.sv", "tb/uvm-virtual-sequences/tagged_if.sv", "tb/uvm-virtual-sequences/turns_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-analysis/link_parts.sv", "tb/uvm-virtual-sequences/arbiter_parts.sv", "tb/uvm-virtual-sequences/arbiter_checks.sv", "tb/uvm-virtual-sequences/arbiter_plans.sv", "tb/uvm-virtual-sequences/arbiter_envs.sv", "tb/uvm-virtual-sequences/arbiter_tests.sv", "hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"]
+uvm = ["apart_test", "meeting_test", "crowd_test"]
+bugs = [
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-virtual-sequences/tagged_if.sv", "tb/uvm-virtual-sequences/turns_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-analysis/link_parts.sv", "tb/uvm-virtual-sequences/arbiter_parts.sv", "tb/uvm-virtual-sequences/arbiter_checks.sv", "tb/uvm-virtual-sequences/arbiter_plans.sv", "tb/uvm-virtual-sequences/arbiter_envs.sv", "tb/uvm-virtual-sequences/arbiter_tests.sv", "hdl/sv/arbiters/round_robin.sv", "hdl/bugs/uvm-virtual-sequences/late_source.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-virtual-sequences/tagged_if.sv", "tb/uvm-virtual-sequences/turns_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-analysis/link_parts.sv", "tb/uvm-virtual-sequences/arbiter_parts.sv", "tb/uvm-virtual-sequences/arbiter_checks.sv", "tb/uvm-virtual-sequences/arbiter_plans.sv", "tb/uvm-virtual-sequences/arbiter_envs.sv", "tb/uvm-virtual-sequences/arbiter_tests.sv", "hdl/sv/arbiters/round_robin.sv", "hdl/bugs/uvm-virtual-sequences/full_house.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-virtual-sequences/tagged_if.sv", "tb/uvm-virtual-sequences/turns_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-analysis/link_parts.sv", "tb/uvm-virtual-sequences/arbiter_parts.sv", "tb/uvm-virtual-sequences/arbiter_checks.sv", "tb/uvm-virtual-sequences/arbiter_plans.sv", "tb/uvm-virtual-sequences/arbiter_envs.sv", "tb/uvm-virtual-sequences/arbiter_tests.sv", "hdl/bugs/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-virtual-sequences/tagged_if.sv", "tb/uvm-virtual-sequences/turns_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-analysis/link_parts.sv", "tb/uvm-virtual-sequences/arbiter_parts.sv", "tb/uvm-virtual-sequences/arbiter_checks.sv", "hdl/bugs/uvm-virtual-sequences/in_a_row.sv", "tb/uvm-virtual-sequences/arbiter_envs.sv", "tb/uvm-virtual-sequences/arbiter_tests.sv", "hdl/sv/arbiters/round_robin.sv", "hdl/sv/arbiters/stream_arbiter.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+  { check = "UNDRIVEN", reason = "Verilator 5.054 does not see that an interface signal is written through a handle" },
+  { check = "WIDTHTRUNC", reason = "the field macros use those flags as conditions, and randomize returns an int" },
+]
+
+[[vhdl_bench]]
+top = "together"
+vhdl = ["hdl/vhdl/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd", "tb/uvm-virtual-sequences/together.vhd"]
+bugs = [
+  { files = ["hdl/bugs/arbiters/round_robin.vhd", "hdl/vhdl/arbiters/stream_arbiter.vhd", "tb/uvm-virtual-sequences/together.vhd"] },
+]
