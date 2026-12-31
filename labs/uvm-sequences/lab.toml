@@ -1,0 +1,17 @@
+[[testbench]]
+top = "sequence_tb"
+tb = ["tb/uvm-sequences/sequence_tb.sv"]
+sv = ["tb/layered-testbench/stream_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-agents/chain_tests.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-sequences/sequence_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv"]
+uvm = ["sparse_test", "steady_test", "crossing_test", "mixed_test"]
+bugs = [
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-agents/stream_items.sv", "hdl/bugs/uvm-agents/ignores_ready.sv", "tb/uvm-agents/chain_tests.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-sequences/sequence_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-agents/chain_tests.sv", "hdl/bugs/uvm-sequences/never_finished.sv", "tb/uvm-sequences/sequence_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-agents/chain_tests.sv", "hdl/bugs/uvm-sequences/contradiction.sv", "tb/uvm-sequences/sequence_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-agents/chain_tests.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-sequences/sequence_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/bugs/queues-and-arrays/full_ignored.sv", "hdl/sv/valid-ready-handshakes/skid_buffer.sv"] },
+  { files = ["tb/layered-testbench/stream_if.sv", "tb/uvm-agents/stream_items.sv", "tb/uvm-agents/stream_parts.sv", "tb/uvm-agents/chain_tests.sv", "tb/uvm-sequences/stream_sequences.sv", "tb/uvm-sequences/sequence_tests.sv", "hdl/sv/synchronous-fifo/fifo_ram.sv", "hdl/sv/synchronous-fifo/fifo_count.sv", "hdl/sv/synchronous-fifo/fifo.sv", "hdl/bugs/valid-ready-handshakes/skid_buffer.sv"] },
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "Verilator 5.054 does not see that the clocking block is read through a virtual interface" },
+  { check = "WIDTHEXPAND", reason = "the field macros of UVM combine flags declared with different widths" },
+  { check = "WIDTHTRUNC", reason = "the field macros use those flags as conditions, and randomize returns an int" },
+]

@@ -1,0 +1,26 @@
+{
+  "files": {
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/uvm-agents/ignores_ready.sv": "afe76397035447d61f7f288984084dde9befcf478146464d421ceabccbd4e393",
+    "hdl/bugs/uvm-sequences/contradiction.sv": "e6399c83e2bd52f0bd3932b42394568b9e4430cb5d4e55c7359b2381e00301c8",
+    "hdl/bugs/uvm-sequences/never_finished.sv": "f4877bcca3e7fa4a44f5c1047461ccce07098f3a4a98fc3a697474721cb31815",
+    "hdl/bugs/valid-ready-handshakes/skid_buffer.sv": "568f4b4a50092da863b933d89d611a374eee7eb45a9614fef136284ae953dc55",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/sv/synchronous-fifo/fifo_count.sv": "65915ce1f8a4b081b9d4729a7d915858dcc32c3f800c6499d86cc90fdb0be974",
+    "hdl/sv/synchronous-fifo/fifo_ram.sv": "67e6e7d804d1d33ef845812f4d51cee185bfc23b90a8c283a779d1e3056fa4af",
+    "hdl/sv/valid-ready-handshakes/skid_buffer.sv": "f742e3cde92c44d853c1b78f6e31de1437d83325738df5852e6fd876a90f4f9f",
+    "labs/uvm-sequences/lab.toml": "a341ece583cfcd7581802cc6788bc307b341406d15d6936f7f30f6cec4a39ff5",
+    "tb/layered-testbench/stream_if.sv": "7bd19fda94e327ef0fd736e6fefbd5555b140aba9931e492e8a21e2808bd4c19",
+    "tb/uvm-agents/chain_tests.sv": "ef04217f6362d39774e04491d193492f09ba40e8d9505373a20348e18b65a1e0",
+    "tb/uvm-agents/stream_items.sv": "f91c04614496fcd265c4922cf864082084105fac5bd1d1b96447d7a52cbbb795",
+    "tb/uvm-agents/stream_parts.sv": "0d1e5cfdf4f462be5b88ffa47f57819f27bf36a6d2b2f3fc8b43e325adad464b",
+    "tb/uvm-sequences/sequence_tb.sv": "0868ed7ca953f32f6f0c8bd5350148b5538cbaf10c225f5443767ea067366626",
+    "tb/uvm-sequences/sequence_tests.sv": "b82cadcb26014cb49a742b31b1120a3540cf6a43db52b6a2b00371d3ce7ca506",
+    "tb/uvm-sequences/stream_sequences.sv": "d41765360c771cc02affb13102a07412d0be7af937b2f8d4a944904dbafe2de8"
+  },
+  "tools": {
+    "verilator": "5.054",
+    "uvm": "656f20d"
+  },
+  "date": "2026-12-31"
+}
