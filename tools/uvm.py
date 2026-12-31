@@ -52,7 +52,7 @@ def build_options():
 
 def verdict(output):
     """What UVM's summary says: (passed, one line). The program's exit code is 0 even after a fatal error."""
-    counts = [re.search(rf"^UVM_{kind} :\s+(\d+)", output, re.MULTILINE) for kind in ("ERROR", "FATAL")]
+    counts = [re.search(rf"^UVM_{kind} :\s*(\d+)", output, re.MULTILINE) for kind in ("ERROR", "FATAL")]
     if not all(counts):
         return False, "the program ended without UVM's summary"
     errors, fatals = (int(count.group(1)) for count in counts)
