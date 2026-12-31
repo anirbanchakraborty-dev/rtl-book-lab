@@ -1,0 +1,28 @@
+{
+  "files": {
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/uvm-analysis/changes_item.sv": "e8c69a45dbbe91a6de2df84b3ba9654a984a77207ba138e934f404bd4dacc4d2",
+    "hdl/bugs/uvm-analysis/not_connected.sv": "55e176f552efac39408ff9c65a3afc0a78d3c4a85a778c953ea06e0cf083df76",
+    "hdl/bugs/uvm-analysis/same_object.sv": "2a2a1327df49b47fe7ebbcddbde47dac130188399056c529830642791448c2d6",
+    "hdl/bugs/valid-ready-handshakes/skid_buffer.sv": "568f4b4a50092da863b933d89d611a374eee7eb45a9614fef136284ae953dc55",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/sv/synchronous-fifo/fifo_count.sv": "65915ce1f8a4b081b9d4729a7d915858dcc32c3f800c6499d86cc90fdb0be974",
+    "hdl/sv/synchronous-fifo/fifo_ram.sv": "67e6e7d804d1d33ef845812f4d51cee185bfc23b90a8c283a779d1e3056fa4af",
+    "hdl/sv/valid-ready-handshakes/skid_buffer.sv": "f742e3cde92c44d853c1b78f6e31de1437d83325738df5852e6fd876a90f4f9f",
+    "labs/uvm-analysis/lab.toml": "251c01a563110c8f6815c4b022e5e3a75c615788a27885426c5b06073017fb1e",
+    "tb/layered-testbench/stream_if.sv": "7bd19fda94e327ef0fd736e6fefbd5555b140aba9931e492e8a21e2808bd4c19",
+    "tb/uvm-agents/stream_items.sv": "f91c04614496fcd265c4922cf864082084105fac5bd1d1b96447d7a52cbbb795",
+    "tb/uvm-agents/stream_parts.sv": "0d1e5cfdf4f462be5b88ffa47f57819f27bf36a6d2b2f3fc8b43e325adad464b",
+    "tb/uvm-analysis/link_envs.sv": "ce8379a64667b06e704ea7085e21cc5d564db75a7b7bc88bef28b89b585370d1",
+    "tb/uvm-analysis/link_parts.sv": "46aa7665f46d8b1a20fda8898d605d10efd70aecf46285c4d25148bfe888676c",
+    "tb/uvm-analysis/link_tb.sv": "ab1a0870b04afef7d0d552e27246e4b384cd0b293cd5a9a25cac03892e2d9ee8",
+    "tb/uvm-analysis/link_tests.sv": "59df6239a18f59a05c7b325fe106d030077b8b9f3f1fdcbf14f49c98df15b770",
+    "tb/uvm-analysis/listeners.sv": "524822c0668c9f5b47e83d0e22b254d791ea675178d10202cb3e191fa16398fd",
+    "tb/uvm-sequences/stream_sequences.sv": "d41765360c771cc02affb13102a07412d0be7af937b2f8d4a944904dbafe2de8"
+  },
+  "tools": {
+    "verilator": "5.054",
+    "uvm": "656f20d"
+  },
+  "date": "2026-12-31"
+}
