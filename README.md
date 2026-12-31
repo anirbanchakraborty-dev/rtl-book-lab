@@ -100,6 +100,7 @@ A testbench written in SystemVerilog has a `[[testbench]]` table of its own, and
 | `waivers` | Verilator warnings to silence, each with its reason |
 | `data` | files that the testbench reads |
 | `coverage` | `true` makes the program write what its covergroups have counted to `coverage.dat` |
+| `uvm` | the names of the UVM tests to run, for a testbench built on UVM. The first run downloads the copy of the UVM library that Verilator's authors maintain, at one fixed commit, into `build/`. The testbench is then judged by UVM's own report instead of the `pass` line: a test fails on any `UVM_ERROR` or `UVM_FATAL`, and each planted bug has to be caught by at least one of the named tests |
 
 ## Layout
 
