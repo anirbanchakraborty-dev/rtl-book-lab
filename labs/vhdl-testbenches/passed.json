@@ -9,7 +9,7 @@
     "hdl/vhdl/synchronous-fifo/fifo_ram.vhd": "2a5910092f3a7caa48d283726054b1d9457a4da61582b7d7a2229a2744f0d2a0",
     "labs/vhdl-testbenches/lab.toml": "1b67ae007658176af436d4ae92742f07a8b8f078bae7cc3770f9cd19782ea31e",
     "tb/vhdl-testbenches/fifo_bench.vhd": "0cdcc7bd393da7806fe10706bf501daf90f4ff8e41b669526b2873fa20e9632f",
-    "tb/vhdl-testbenches/fifo_script.vhd": "6bbaac370f967da1e2c21662d57f2920c020d69e946c9e057dad7adf354202b9",
+    "tb/vhdl-testbenches/fifo_script.vhd": "9b672d24f0f259195a968df46442cc006d6e9adf5ba77f5c1b6f51792261522a",
     "tb/vhdl-testbenches/late_clock.vhd": "e46667179bb8751466b68e0f69030e3fd661fcec5981c6052c67ec4013cde063",
     "tb/vhdl-testbenches/script.txt": "791e538535a46afede4c9b5a4b2bed45d42815d202b4f8f8d53cd79e08b34ca4"
   },
@@ -17,5 +17,5 @@
     "ghdl": "6.1.0",
     "nvc": "1.23.1"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }
