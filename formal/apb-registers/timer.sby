@@ -1,0 +1,18 @@
+# The timer keeps its side of the APB contract, and reads return what the writes left.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal apb_port.sv timer_registers.sv timer_core.sv apb_timer.sv apb_contract.sv timer_proof.sv
+prep -top timer_proof
+
+[files]
+../../hdl/sv/apb-registers/apb_port.sv
+../../hdl/sv/apb-registers/timer_registers.sv
+../../hdl/sv/apb-registers/timer_core.sv
+../../hdl/sv/apb-registers/apb_timer.sv
+apb_contract.sv
+timer_proof.sv

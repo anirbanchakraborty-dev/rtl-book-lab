@@ -1,0 +1,78 @@
+# A timer whose registers a program reaches over APB.
+
+[[design]]
+top = "apb_timer"
+sv = [
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/apb-registers/timer_registers.sv",
+  "hdl/sv/apb-registers/timer_core.sv",
+  "hdl/sv/apb-registers/apb_timer.sv",
+]
+vhdl = [
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/apb-registers/timer_registers.vhd",
+  "hdl/vhdl/apb-registers/timer_core.vhd",
+  "hdl/vhdl/apb-registers/apb_timer.vhd",
+]
+equivalence = true
+test = "tb/apb-registers/test_apb_timer.py"
+data = ["tb/apb-registers/apb_agent.py"]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the upper bits of a write reach no register" },
+  { check = "PINCONNECTEMPTY", reason = "no register of the timer changes when it is read" },
+]
+bugs = [
+  { language = "sv", files = [
+    "hdl/sv/apb-registers/apb_port.sv",
+    "hdl/bugs/apb-registers/lost_event.sv",
+    "hdl/sv/apb-registers/timer_core.sv",
+    "hdl/sv/apb-registers/apb_timer.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/vhdl/apb-registers/apb_port.vhd",
+    "hdl/bugs/apb-registers/lost_event.vhd",
+    "hdl/vhdl/apb-registers/timer_core.vhd",
+    "hdl/vhdl/apb-registers/apb_timer.vhd",
+  ] },
+  { language = "sv", files = [
+    "hdl/sv/apb-registers/apb_port.sv",
+    "hdl/bugs/apb-registers/strobe_ignored.sv",
+    "hdl/sv/apb-registers/timer_core.sv",
+    "hdl/sv/apb-registers/apb_timer.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/vhdl/apb-registers/apb_port.vhd",
+    "hdl/bugs/apb-registers/strobe_ignored.vhd",
+    "hdl/vhdl/apb-registers/timer_core.vhd",
+    "hdl/vhdl/apb-registers/apb_timer.vhd",
+  ] },
+  { language = "sv", files = [
+    "hdl/bugs/apb-registers/setup_write.sv",
+    "hdl/sv/apb-registers/timer_registers.sv",
+    "hdl/sv/apb-registers/timer_core.sv",
+    "hdl/sv/apb-registers/apb_timer.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/bugs/apb-registers/setup_write.vhd",
+    "hdl/vhdl/apb-registers/timer_registers.vhd",
+    "hdl/vhdl/apb-registers/timer_core.vhd",
+    "hdl/vhdl/apb-registers/apb_timer.vhd",
+  ] },
+  { language = "sv", files = [
+    "hdl/bugs/apb-registers/silent_refusal.sv",
+    "hdl/sv/apb-registers/timer_registers.sv",
+    "hdl/sv/apb-registers/timer_core.sv",
+    "hdl/sv/apb-registers/apb_timer.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/bugs/apb-registers/silent_refusal.vhd",
+    "hdl/vhdl/apb-registers/timer_registers.vhd",
+    "hdl/vhdl/apb-registers/timer_core.vhd",
+    "hdl/vhdl/apb-registers/apb_timer.vhd",
+  ] },
+]
+proof = [
+  "formal/apb-registers/event.sby",
+  "formal/apb-registers/timer.sby",
+  "formal/apb-registers/timer_psl.sby",
+]

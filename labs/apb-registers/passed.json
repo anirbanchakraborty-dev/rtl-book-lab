@@ -1,0 +1,41 @@
+{
+  "files": {
+    "formal/apb-registers/apb_contract.sv": "6aab2d6c5671726549162a14395af073e884ef621d62feddc3e5ee83f69c975f",
+    "formal/apb-registers/apb_contract.vhd": "4608914634ebfc3125f6aac843c081edeb576a8348800327323efe5c9841e31c",
+    "formal/apb-registers/event.sby": "0a3581b257519030df537726af0f4109e68eda4a1f3705b6b65b25a5db616d42",
+    "formal/apb-registers/event_proof.sv": "589e6c0c72940ed51946e891a211aff2fc1c71e3e9ba6b050ed97d4a8f6d1086",
+    "formal/apb-registers/timer.sby": "bdd3dfb59ef9da6803f082a1eced8686d962f6eb9570d88ce42f1544dbdac4ad",
+    "formal/apb-registers/timer_proof.sv": "e60ebb7db7d67dd934eb8328650da2fbe1abeda0fb5ead23c1793c8ddd6e2122",
+    "formal/apb-registers/timer_proof.vhd": "3abf65e93af127cf3291541e3dc29dd6d6187b167ec1e5082327ce5ca4c0ccfd",
+    "formal/apb-registers/timer_psl.sby": "51bcded9ba8ff5ecd30ec859fbf9feb28096ad28bf093a522afc87529775a53b",
+    "hdl/bugs/apb-registers/lost_event.sv": "a65aff5c9b3547abf625ec29d06750363e009a9898b981fc19144705b67c24c0",
+    "hdl/bugs/apb-registers/lost_event.vhd": "1aaf8e3f731e8eabe6bfba7ebce8d26598248e22b6960bdfef44e0ec4a78340f",
+    "hdl/bugs/apb-registers/setup_write.sv": "ae3169ad43df375230a5e8a23e5a2ddfdccd7c0acf922798493e021966571c3c",
+    "hdl/bugs/apb-registers/setup_write.vhd": "ce17af1e213e42eea531b457e76ff8dc0a44eac33c4230edf50f1cecaffcc0a4",
+    "hdl/bugs/apb-registers/silent_refusal.sv": "b8745d6dd67886716a73d854c5515a9c670543559b8cc2035259984fea08fb19",
+    "hdl/bugs/apb-registers/silent_refusal.vhd": "81d57a6a1a35180ed8e23b3dcbf357d4021663a45f25e500c9eca33ddcf0399d",
+    "hdl/bugs/apb-registers/strobe_ignored.sv": "389c33d3911b6ce0e0bbc393f760b0a0e3e328d5d88305515555db114299d240",
+    "hdl/bugs/apb-registers/strobe_ignored.vhd": "b2a7538f60daac951bc35674a4e39144fd4548cc5b86881eab32e7159f6b5352",
+    "hdl/sv/apb-registers/apb_port.sv": "a88331e7a34f9ad01c06f504b0b604f5560827bee6bd9c91257bd6717b5dea01",
+    "hdl/sv/apb-registers/apb_timer.sv": "730da1b931ccd2198e6e8b3164ffb266d295c4ff08ac41aa673586c1af43d168",
+    "hdl/sv/apb-registers/timer_core.sv": "971a66e8919957d37256d4f31e3ac02386906d2604e0191ce67870b7163f59ce",
+    "hdl/sv/apb-registers/timer_registers.sv": "ede0569456891b05f741aab7da3220c367c8e389926fed4f5f096e4a05f6c49a",
+    "hdl/vhdl/apb-registers/apb_port.vhd": "1658ad40d2d49ac6eb23c7a7f906e926569756b5e88d9307201288ea947cdb41",
+    "hdl/vhdl/apb-registers/apb_timer.vhd": "1ac97922bd7b944ad095c444af3c7b29fc86c92105e297339205aa82c2a9f8d2",
+    "hdl/vhdl/apb-registers/timer_core.vhd": "25eb0d1f31b4ca41ed847e93735d7f4487f7b771220f3e16ac89e30b9828af13",
+    "hdl/vhdl/apb-registers/timer_registers.vhd": "ccf65a58124a7452d9251210687470ac46fa0c9fd27232e6cc5e41796181949b",
+    "labs/apb-registers/lab.toml": "54b37294b3d25f5bfc5133403523bd1c3cf92de92bb02eec7fdcad83b1912f1b",
+    "tb/apb-registers/apb_agent.py": "95a7271dad822b8f3c3689724017076bb12589e2994838f88535a777635a2b42",
+    "tb/apb-registers/test_apb_timer.py": "652760a8a0cea1d6d20d2b32df782daa9e6b7805c00aad7b8f80250fe90c1a6e",
+    "tools/psl_rules.py": "3380493543e656ed9ab32c935c04a5d1d10ad0e42a0fd72fdb43596a0688eae4"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sby": "0.72",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-31"
+}

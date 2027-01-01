@@ -1,0 +1,14 @@
+# An event of the timer stays in STATUS until the program clears it.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal timer_registers.sv event_proof.sv
+prep -top event_proof
+
+[files]
+../../hdl/sv/apb-registers/timer_registers.sv
+event_proof.sv

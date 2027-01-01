@@ -1,0 +1,20 @@
+# The VHDL timer keeps its side of the APB contract, with the rules in PSL.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py timer_proof apb_port.vhd timer_registers.vhd timer_core.vhd apb_timer.vhd apb_contract.vhd timer_proof.vhd
+read -formal timer_proof.v
+prep -top timer_proof
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/apb-registers/apb_port.vhd
+../../hdl/vhdl/apb-registers/timer_registers.vhd
+../../hdl/vhdl/apb-registers/timer_core.vhd
+../../hdl/vhdl/apb-registers/apb_timer.vhd
+apb_contract.vhd
+timer_proof.vhd
