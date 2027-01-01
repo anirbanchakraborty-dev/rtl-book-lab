@@ -1,0 +1,97 @@
+[[design]]
+top = "apb_timer"
+sv = [
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/apb-registers/timer_registers.sv",
+  "hdl/sv/apb-registers/timer_core.sv",
+  "hdl/sv/apb-registers/apb_timer.sv",
+]
+vhdl = [
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/apb-registers/timer_registers.vhd",
+  "hdl/vhdl/apb-registers/timer_core.vhd",
+  "hdl/vhdl/apb-registers/apb_timer.vhd",
+]
+test = "tb/apb-verification-component/test_timer.py"
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the upper bits of a write reach no register" },
+  { check = "PINCONNECTEMPTY", reason = "no register of the timer changes when it is read" },
+]
+synthesis = false
+data = [
+  "tb/apb-verification-component/apb_vc/__init__.py",
+  "tb/apb-verification-component/apb_vc/config.py",
+  "tb/apb-verification-component/apb_vc/item.py",
+  "tb/apb-verification-component/apb_vc/parts.py",
+  "tb/apb-verification-component/apb_vc/checker.py",
+  "tb/apb-verification-component/apb_vc/agent.py",
+  "tb/register-models/register_model.py",
+  "tb/register-models/timer.toml",
+]
+
+[[design]]
+top = "apb_mailbox"
+sv = [
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-verification-component/mailbox_side.sv",
+  "hdl/sv/apb-verification-component/apb_mailbox.sv",
+]
+vhdl = [
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-verification-component/mailbox_side.vhd",
+  "hdl/vhdl/apb-verification-component/apb_mailbox.vhd",
+]
+test = "tb/apb-verification-component/test_mailbox.py"
+waivers = [
+  { check = "PINCONNECTEMPTY", reason = "nobody needs the number of words in a box" },
+]
+data = [
+  "tb/apb-verification-component/apb_vc/__init__.py",
+  "tb/apb-verification-component/apb_vc/config.py",
+  "tb/apb-verification-component/apb_vc/item.py",
+  "tb/apb-verification-component/apb_vc/parts.py",
+  "tb/apb-verification-component/apb_vc/checker.py",
+  "tb/apb-verification-component/apb_vc/agent.py",
+]
+bugs = [
+  { language = "sv", files = [
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/bugs/apb-verification-component/taken_twice.sv",
+  "hdl/sv/apb-verification-component/apb_mailbox.sv",
+] },
+  { language = "vhdl", files = [
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/bugs/apb-verification-component/taken_twice.vhd",
+  "hdl/vhdl/apb-verification-component/apb_mailbox.vhd",
+] },
+  { language = "sv", files = [
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/bugs/apb-verification-component/early_error.sv",
+  "hdl/sv/apb-verification-component/apb_mailbox.sv",
+] },
+  { language = "vhdl", files = [
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/bugs/apb-verification-component/early_error.vhd",
+  "hdl/vhdl/apb-verification-component/apb_mailbox.vhd",
+] },
+  { language = "sv", files = [
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/bugs/apb-verification-component/no_answer.sv",
+  "hdl/sv/apb-verification-component/apb_mailbox.sv",
+] },
+  { language = "vhdl", files = [
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/bugs/apb-verification-component/no_answer.vhd",
+  "hdl/vhdl/apb-verification-component/apb_mailbox.vhd",
+] },
+  { language = "sv", files = [
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/bugs/apb-verification-component/crossed_status.sv",
+  "hdl/sv/apb-verification-component/apb_mailbox.sv",
+] },
+  { language = "vhdl", files = [
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/bugs/apb-verification-component/crossed_status.vhd",
+  "hdl/vhdl/apb-verification-component/apb_mailbox.vhd",
+] },
+]
