@@ -6,7 +6,7 @@ from collections import Counter, deque
 import cocotb
 import pyuvm
 from cocotb.clock import Clock
-from cocotb.triggers import Combine, FallingEdge, RisingEdge
+from cocotb.triggers import FallingEdge, RisingEdge, gather
 from pyuvm import ConfigDB, uvm_factory
 
 DEPTH = 8
@@ -213,9 +213,9 @@ class RandomTest(pyuvm.uvm_test):
         for _ in range(2):
             await FallingEdge(self.dut.clk)
         self.dut.rst.value = 0
-        words = cocotb.start_soon(PacedSequence("words").start(self.env.before_it.sequencer))
-        pauses = cocotb.start_soon(PacedSequence("pauses").start(self.env.after_it.sequencer))
-        await Combine(words, pauses)
+        words = PacedSequence("words").start(self.env.before_it.sequencer)
+        pauses = PacedSequence("pauses").start(self.env.after_it.sequencer)
+        await gather(words, pauses)
         for _ in range(5):
             await FallingEdge(self.dut.clk)
         self.drop_objection()

@@ -9,7 +9,7 @@
     "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
     "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
     "labs/pyuvm/lab.toml": "15101789bdd0d5de6ae26f162ee161c8a6480b263b953d9a75823a913682212a",
-    "tb/pyuvm/test_fifo_uvm.py": "cf0c0a144b25bba0e9a6a685cefe1fa755c80e4198cc1e26040f05c21a700a0c"
+    "tb/pyuvm/test_fifo_uvm.py": "721e2c1a364698488ef7409f77b9f0d575d671fee583941123771ed0d9e5035a"
   },
   "tools": {
     "ghdl": "6.1.0",
