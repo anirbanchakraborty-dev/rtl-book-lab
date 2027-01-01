@@ -1,0 +1,36 @@
+{
+  "files": {
+    "hdl/bugs/capstone-build/silent_loss.sv": "b6f1c4bbb7ca5a47c94e1cc029ac95cd9f8de1dd7f200e2d8dbdc7a54bb9a59d",
+    "hdl/bugs/capstone-build/silent_loss.vhd": "c67debd1d18fa09260c99ff0bb6021ee2f644eb8a5600da5370e27f69dc80943",
+    "hdl/sv/apb-registers/apb_port.sv": "a88331e7a34f9ad01c06f504b0b604f5560827bee6bd9c91257bd6717b5dea01",
+    "hdl/sv/capstone-build/apb_uart.sv": "2c64871563cdd06b90d0aee5cf9825d11101838e6b5939bf4a55abbc9ab2b1fc",
+    "hdl/sv/capstone-build/uart_registers.sv": "11e993d9f891564374c887522d8eab7e34812ab6f3ee362054dc6a147538454d",
+    "hdl/sv/clock-domain-crossing/synchronizer.sv": "0250a0ca0e45316175f0c56eba36655575f39b82b235e26bce07a5a1e718e596",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/sv/uart/uart.sv": "58fee54e2182a1a35372615fea55a616b586d93817e11c9abb5c1da2d31b884c",
+    "hdl/sv/uart/uart_rx.sv": "21970439fc5b4d3e0140d0fb439355de507d10f8500754e3f4116580958bae52",
+    "hdl/sv/uart/uart_ticks.sv": "d2f249e9e5aed06999914853924d95e34baf0cc7d4e6b5ce0623717f44799648",
+    "hdl/sv/uart/uart_tx.sv": "47d4dddc65d2ed9a670c86ce1206a90568da35d6e13d8aa703167ef84d4c1f59",
+    "hdl/vhdl/apb-registers/apb_port.vhd": "1658ad40d2d49ac6eb23c7a7f906e926569756b5e88d9307201288ea947cdb41",
+    "hdl/vhdl/capstone-build/apb_uart.vhd": "366345a4828fc98d3153eb35c0c3e170fd826a21d910e80dc53f41348a25fbe7",
+    "hdl/vhdl/capstone-build/uart_registers.vhd": "f23343bb75fc3b9f576eb8e8c4cc99f16903d63a51997371628564f47607e965",
+    "hdl/vhdl/clock-domain-crossing/synchronizer.vhd": "a27c030106ec242de8f7fbbf0f036253ebb8e90d2f287c3589eb4cacb032fcab",
+    "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
+    "hdl/vhdl/uart/uart.vhd": "5a23600506bd85dcabe597103c874feccd2e1c5ec9fb7d070ad5e1f948458b65",
+    "hdl/vhdl/uart/uart_rx.vhd": "abb16ca01779a38058b7c021b5ad4b641654e751d439a1e5abebed199e0e5e63",
+    "hdl/vhdl/uart/uart_ticks.vhd": "72123a634f4121e710ef50e98e32afb9b7a65278833297e38a6adc821c2c98be",
+    "hdl/vhdl/uart/uart_tx.vhd": "c5a1d16d6149f264c9db9f60f9ed2b38a1db5d385daa5746fc92300c91f62fae",
+    "labs/coverage-guided-fuzzing/lab.toml": "e7d4d829a14ca397ec538ac107abe29fd94269e3a6879dbf13e34dc16c3b6ee3",
+    "tb/coverage-guided-fuzzing/fuzz_tb.sv": "8952701c04ccb445956e9af72114f6fedffa4c44977c0902aabefef1a840b413",
+    "tb/coverage-guided-fuzzing/fuzzer.cpp": "268f369e546609fc2775089430c1ca4729e8d508d5d03384299bb8f28b73dfc5",
+    "tb/coverage-guided-fuzzing/lists/silent_loss.txt": "860b03a94f7631a7cae3c9e1a46f5994d89fb23e63a7bd06c0d324d29b9bcaf0",
+    "tb/coverage-guided-fuzzing/test_lists.py": "dc245d2691e966999d114f3ff38a1e8faddd4d3cca72b45facedb3f8ae2b217f"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054"
+  },
+  "date": "2026-12-31"
+}

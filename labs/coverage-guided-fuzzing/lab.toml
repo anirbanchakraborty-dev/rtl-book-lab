@@ -1,0 +1,93 @@
+# Lists of random bytes, kept when they make the UART do something new, and the list that was found.
+
+[[testbench]]
+top = "fuzz_tb"
+tb = ["tb/coverage-guided-fuzzing/fuzz_tb.sv"]
+c = ["tb/coverage-guided-fuzzing/fuzzer.cpp"]
+points = true
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the strobes of a byte write, the upper bits of the registers and the outputs are left alone" },
+]
+
+[[testbench.bugs]]
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/bugs/capstone-build/silent_loss.sv",
+]
+
+[[design]]
+top = "apb_uart"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/vhdl/capstone-build/uart_registers.vhd",
+  "hdl/vhdl/capstone-build/apb_uart.vhd",
+]
+test = "tb/coverage-guided-fuzzing/test_lists.py"
+data = ["tb/coverage-guided-fuzzing/lists/silent_loss.txt"]
+synthesis = false
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the registers leave the upper bits of the data and some strobes unused" },
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/bugs/capstone-build/silent_loss.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/vhdl/capstone-build/uart_registers.vhd",
+  "hdl/bugs/capstone-build/silent_loss.vhd",
+]

@@ -231,6 +231,8 @@ def program(run, testbench, sources, folder, warnings_stop=True):
         command.append("--trace-vcd")
     if testbench.coverage:
         command.append("--coverage-user")
+    if testbench.points:
+        command += ["--coverage-line", "--coverage-toggle"]
     if testbench.uvm:
         fetched, output = uvm.fetch(run, folder)
         if not fetched:

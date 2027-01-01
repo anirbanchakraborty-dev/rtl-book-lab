@@ -70,6 +70,12 @@ def test_a_testbench_leaves_its_coverage_when_asked():
     assert not (ROOT / "build" / "bench" / "increment_tb" / "bench" / "coverage.dat").exists()
 
 
+def test_a_testbench_counts_the_points_of_its_design_when_asked():
+    assert run("bench_points").returncode == 0
+    header = (ROOT / "build" / "bench_points" / "increment_tb" / "bench" / "work" / "Vincrement_tb___024root.h").read_text()
+    assert "__Vcoverage" in header
+
+
 # Each of these builds UVM, which takes about half a minute on a laptop and several on GitHub's machines.
 slow = pytest.mark.skipif("CI" in os.environ, reason="UVM is built on the author's Mac, not on GitHub")
 

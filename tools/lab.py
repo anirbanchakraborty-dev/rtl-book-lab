@@ -39,6 +39,7 @@ class Design:
     block_rams: int = 0  # how many block RAMs the memories must fill on an iCE40, 0 for no check
     clock: float = 0  # the goal in MHz for the timing stage, 0 for none
     mutants: dict = field(default_factory=dict)  # number, seed, same (the comparison) and missed (how many)
+    judge: list[dict] = field(default_factory=list)  # proposals (a file), and sv or mutants and seed
     waivers: list[dict] = field(default_factory=list)
     data: list[str] = field(default_factory=list)
     coverage: dict = field(default_factory=dict)  # for each simulator, the goal in percent for each kind
@@ -121,6 +122,7 @@ class Design:
         names = [*self.sv, *self.vhdl, *self.proof, *self.data]
         names += [self.test] if self.test else []
         names += [self.mutants["same"]] if self.mutants else []
+        names += [name for entry in self.judge for name in (entry["proposals"], *entry.get("sv", []))]
         names += [name for bug in self.bugs for name in bug["files"]]
         names += [name for entry in self.converted for name in entry["vhdl"]]
         for proof in self.proof:
@@ -143,6 +145,7 @@ class Testbench:
     c: list = field(default_factory=list)
     link: list = field(default_factory=list)
     coverage: bool = False
+    points: bool = False  # count how often each line and signal edge of the design was reached
     uvm: list = field(default_factory=list)  # the names of its UVM tests, if it is one
 
     def __post_init__(self):
