@@ -23,6 +23,9 @@ ScoreboardPkg_slv ScoreboardPkg_int ScoreboardPkg_signed ScoreboardPkg_unsigned 
 MemoryPkg TranscriptPkg ReportPkg deprecated/RandomPkg2019_c ClockResetPkg OsvvmContext
 """
 
+# The components of UVVM that the labs use. Each is a VHDL library and names its files in its own compile_order.txt.
+UVVM = "uvvm_util uvvm_vvc_framework bitvis_vip_scoreboard bitvis_vip_axistream"
+
 
 @dataclass(frozen=True)
 class Library:
@@ -32,7 +35,10 @@ class Library:
     release: str
     commit: str
     sha256: str
-    files: tuple
+    files: tuple = ()  # for a release that is one VHDL library
+    components: tuple = ()  # for a release of several VHDL libraries, in the order in which they are compiled
+    nvc: tuple = ()  # what a program that uses the library needs besides the search path
+    ghdl: tuple = ()
 
     @property
     def folder(self):
@@ -42,6 +48,19 @@ class Library:
     def url(self):
         return f"https://codeload.github.com/{self.source}/tar.gz/{self.commit}"
 
+    def parts(self, name):
+        """Each VHDL library of the release with its source files. Call it after the release is fetched."""
+        sources = self.folder / "src"
+        if self.files:
+            return [(name, [sources / file for file in self.files])]
+        found = []
+        for component in self.components:
+            script = sources / component / "script"
+            lines = (script / "compile_order.txt").read_text().split("\n")
+            files = [(script / line.strip()).resolve() for line in lines if line.strip().endswith(".vhd")]
+            found.append((component, files))
+        return found
+
 
 LIBRARIES = {
     "osvvm": Library(
@@ -50,6 +69,15 @@ LIBRARIES = {
         commit="716d751566b4fb6479f69c38cc01790744c911b7",
         sha256="7b67f79ee497caeacc1439c729d64ef16352a24ef72b13045f6d3336bd646c9d",
         files=tuple(f"{name}.vhd" for name in OSVVM.split()),
+    ),
+    "uvvm": Library(
+        source="UVVM/UVVM",
+        release="2026.12.17",
+        commit="65748148aec26ac28ca72d8bb078201e0050935f",
+        sha256="778517ff6fb4133299a1ce1b7705e7bf653112762b43fbdb636ee544aa94f540",
+        components=tuple(UVVM.split()),
+        nvc=("-H", "1g"),  # its queues need more memory than NVC takes by itself
+        ghdl=("-frelaxed", "-Wno-hide", "-Wno-shared"),  # it has shared variables of ordinary types
     ),
 }
 
@@ -90,19 +118,25 @@ def provide(run, name, simulator, folder):
             return True, ""
         shutil.rmtree(place, ignore_errors=True)
         place.mkdir(parents=True)
-        sources = [library.folder / "src" / file for file in library.files]
-        if simulator == "nvc":
-            command = ["nvc", "--std=2008", f"--work={name}:{place / name}", "-a", "--relaxed", *sources]
-        else:
-            quiet = ["-Wno-hide", "-Wno-shared"]
-            command = ["ghdl", "-a", "--std=08", "-frelaxed", *quiet, f"--work={name}", f"--workdir={place}", *sources]
-        passed, output = run.tool(command, folder, cwd=place)
+        output = ""
+        for part, sources in library.parts(name):
+            if simulator == "nvc":
+                options = ["--std=2008", f"--work={part}:{place / part}", "-L", place]
+                command = ["nvc", *options, "-a", "--relaxed", *sources]
+            else:
+                options = ["-Wno-hide", "-Wno-shared", f"--work={part}", f"--workdir={place}", f"-P{place}"]
+                command = ["ghdl", "-a", "--std=08", "-frelaxed", *options, *sources]
+            passed, more = run.tool(command, folder, cwd=place)
+            output += more
+            if not passed:
+                break
         if passed:
             (place / "ready").touch()
         return passed, output
 
 
-def search_path(name, simulator):
-    """The option with which a simulator finds the compiled library."""
-    place = LIBRARIES[name].folder / simulator
-    return ["-L", str(place)] if simulator == "nvc" else [f"-P{place}"]
+def options(name, simulator):
+    """The options with which a simulator finds the compiled library and runs a program that uses it."""
+    library = LIBRARIES[name]
+    place = library.folder / simulator
+    return ["-L", str(place), *library.nvc] if simulator == "nvc" else [f"-P{place}", *library.ghdl]

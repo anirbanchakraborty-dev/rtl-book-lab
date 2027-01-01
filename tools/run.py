@@ -205,10 +205,14 @@ def bug(run, design):
 
 
 # What NVC and GHDL print for `report "pass"`, and for a report or an assertion of severity error or failure.
-# OSVVM writes its own lines, which begin with %%.
-REPORTED_PASS = re.compile(r"(\*\* Note: .*|\(report note\)): pass\b|^%% .* DONE +PASSED ", re.MULTILINE)
+# OSVVM writes its own lines, which begin with %%, and the lines of UVVM begin with UVVM:.
+REPORTED_PASS = re.compile(
+    r"(\*\* Note: .*|\(report note\)): pass\b|^%% .* DONE +PASSED |^UVVM: +>> Simulation SUCCESS: ", re.MULTILINE
+)
 VHDL_FAILURE = re.compile(
-    r"\*\* (Error|Failure|Fatal): \d+|\((report|assertion) (error|failure)\)|^%% .* Alert +(ERROR|FAILURE) ", re.MULTILINE
+    r"\*\* (Error|Failure|Fatal): \d+(?!.*out of memory)|\((report|assertion) (error|failure)\)"
+    r"|^%% .* Alert +(ERROR|FAILURE) |^UVVM: \*\*\* +(ERROR|FAILURE) #",
+    re.MULTILINE,
 )
 
 
@@ -264,7 +268,7 @@ def vhdl_program(run, testbench, simulator, sources, folder):
         ready, output = vhdl_library.provide(run, name, simulator, folder)
         if not ready:
             return False, False, output
-        found += vhdl_library.search_path(name, simulator)
+        found += vhdl_library.options(name, simulator)
     if simulator == "nvc":
         library = f"--work=work:{folder / 'work'}"
         steps = [["nvc", standard, library, *found, *step] for step in (["-a", *sources], ["-e", testbench.top])]

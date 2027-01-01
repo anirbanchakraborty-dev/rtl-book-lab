@@ -1,0 +1,5 @@
+[[vhdl_bench]]
+top = "plus_one_uvvm"
+libraries = ["uvvm"]
+vhdl = ["tests/fixtures/vhdl_bench/plus_one.vhd", "tests/fixtures/vhdl_bench_uvvm/plus_one_uvvm.vhd"]
+bugs = [{ files = ["tests/fixtures/vhdl_bench/plus_one_bug.vhd", "tests/fixtures/vhdl_bench_uvvm/plus_one_uvvm.vhd"] }]
