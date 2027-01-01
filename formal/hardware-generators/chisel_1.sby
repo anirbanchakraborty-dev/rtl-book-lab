@@ -1,0 +1,15 @@
+# The Chisel FIFO of 1 words keeps the rules, for all time.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal chisel_fifo_1x8.sv
+read -formal -DDUT=chisel_fifo_1x8 -DDEPTH=1 family_proof.sv
+prep -top family_proof
+
+[files]
+../../hdl/generated/hardware-generators/chisel_fifo_1x8.sv
+family_proof.sv

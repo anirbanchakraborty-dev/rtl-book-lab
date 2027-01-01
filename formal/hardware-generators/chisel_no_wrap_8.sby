@@ -1,0 +1,16 @@
+# Without the return to zero, eight words still keep the rules.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal mem_8x8.sv chisel_fifo_8x8.sv
+read -formal -DDUT=chisel_fifo_8x8 -DDEPTH=8 family_proof.sv
+prep -top family_proof
+
+[files]
+../../hdl/bugs/hardware-generators/mem_8x8.sv
+../../hdl/bugs/hardware-generators/chisel_fifo_8x8.sv
+family_proof.sv

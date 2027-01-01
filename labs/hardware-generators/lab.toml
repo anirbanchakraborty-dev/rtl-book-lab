@@ -1,0 +1,100 @@
+# The FIFO as Chisel and Amaranth write it, in three sizes, under the tests of the handwritten one.
+
+[[design]]
+top = "chisel_fifo_8x8"
+sv = ["hdl/generated/hardware-generators/mem_8x8.sv", "hdl/generated/hardware-generators/chisel_fifo_8x8.sv"]
+test = "tb/hardware-generators/test_family.py"
+simulators = ["verilator", "icarus"]
+proof = ["formal/hardware-generators/chisel_8.sby"]
+data = ["tb/synchronous-fifo/test_fifo.py", "hdl/chisel/hardware-generators/Fifo.scala", "tools/generate.py"]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the memory module has a clock for its read side, which a read without a clock does not use" },
+]
+
+[[design]]
+top = "chisel_fifo_6x8"
+sv = ["hdl/generated/hardware-generators/mem_6x8.sv", "hdl/generated/hardware-generators/chisel_fifo_6x8.sv"]
+test = "tb/hardware-generators/test_family.py"
+simulators = ["verilator", "icarus"]
+proof = ["formal/hardware-generators/chisel_6.sby", "formal/hardware-generators/chisel_no_wrap_6.sby"]
+data = ["tb/synchronous-fifo/test_fifo.py", "hdl/chisel/hardware-generators/Fifo.scala", "tools/generate.py"]
+bugs = [{ language = "sv", files = ["hdl/bugs/hardware-generators/mem_6x8.sv", "hdl/bugs/hardware-generators/chisel_fifo_6x8.sv"] }]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the memory module has a clock for its read side, which a read without a clock does not use" },
+]
+
+[[design]]
+top = "chisel_fifo_1x8"
+sv = ["hdl/generated/hardware-generators/chisel_fifo_1x8.sv"]
+test = "tb/hardware-generators/test_family.py"
+simulators = ["verilator", "icarus"]
+proof = ["formal/hardware-generators/chisel_1.sby"]
+data = ["tb/synchronous-fifo/test_fifo.py", "hdl/chisel/hardware-generators/Fifo.scala", "tools/generate.py"]
+
+
+# The faulty generator, asked for eight words. Nothing is wrong with what it writes.
+[[design]]
+top = "chisel_fifo_8x8"
+name = "chisel_no_wrap_8x8"
+sv = ["hdl/bugs/hardware-generators/mem_8x8.sv", "hdl/bugs/hardware-generators/chisel_fifo_8x8.sv"]
+test = "tb/hardware-generators/test_family.py"
+simulators = ["verilator", "icarus"]
+synthesis = false
+proof = ["formal/hardware-generators/chisel_no_wrap_8.sby"]
+data = ["tb/synchronous-fifo/test_fifo.py", "hdl/bugs/hardware-generators/Fifo.scala"]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the memory module has a clock for its read side, which a read without a clock does not use" },
+]
+
+[[design]]
+top = "amaranth_fifo_8x8"
+sv = ["hdl/generated/hardware-generators/amaranth_fifo_8x8.v"]
+test = "tb/hardware-generators/test_family.py"
+simulators = ["verilator", "icarus"]
+proof = ["formal/hardware-generators/amaranth_8.sby"]
+data = ["tb/synchronous-fifo/test_fifo.py", "hdl/amaranth/hardware-generators/fifo.py"]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the sums are written one bit wider than the registers, and spare names are left in" },
+  { check = "PROCASSINIT", reason = "every register is given its value for power up where it is declared" },
+]
+
+[[design]]
+top = "amaranth_fifo_6x8"
+sv = ["hdl/generated/hardware-generators/amaranth_fifo_6x8.v"]
+test = "tb/hardware-generators/test_family.py"
+simulators = ["verilator", "icarus"]
+proof = ["formal/hardware-generators/amaranth_6.sby", "formal/hardware-generators/amaranth_no_wrap_6.sby"]
+data = ["tb/synchronous-fifo/test_fifo.py", "hdl/amaranth/hardware-generators/fifo.py"]
+bugs = [{ language = "sv", files = ["hdl/bugs/hardware-generators/amaranth_fifo_6x8.v"] }]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the sums are written one bit wider than the registers, and spare names are left in" },
+  { check = "PROCASSINIT", reason = "every register is given its value for power up where it is declared" },
+]
+
+[[design]]
+top = "amaranth_fifo_1x8"
+sv = ["hdl/generated/hardware-generators/amaranth_fifo_1x8.v"]
+test = "tb/hardware-generators/test_family.py"
+simulators = ["verilator", "icarus"]
+proof = ["formal/hardware-generators/amaranth_1.sby"]
+data = ["tb/synchronous-fifo/test_fifo.py", "hdl/amaranth/hardware-generators/fifo.py"]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the sums are written one bit wider than the registers, and spare names are left in" },
+  { check = "PROCASSINIT", reason = "every register is given its value for power up where it is declared" },
+  { check = "ASCRANGE", reason = "the pointer of a FIFO with one word has no bits, and its range is written [-1:0]" },
+]
+
+# The faulty generator, asked for eight words. Nothing is wrong with what it writes.
+[[design]]
+top = "amaranth_fifo_8x8"
+name = "amaranth_no_wrap_8x8"
+sv = ["hdl/bugs/hardware-generators/amaranth_fifo_8x8.v"]
+test = "tb/hardware-generators/test_family.py"
+simulators = ["verilator", "icarus"]
+synthesis = false
+proof = ["formal/hardware-generators/amaranth_no_wrap_8.sby"]
+data = ["tb/synchronous-fifo/test_fifo.py", "hdl/bugs/hardware-generators/fifo.py"]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the sums are written one bit wider than the registers, and spare names are left in" },
+  { check = "PROCASSINIT", reason = "every register is given its value for power up where it is declared" },
+]

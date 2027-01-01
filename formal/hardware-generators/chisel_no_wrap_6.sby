@@ -1,0 +1,20 @@
+# Without the return to zero, six words are too many.
+[options]
+mode bmc
+depth 12
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal mem_6x8.sv chisel_fifo_6x8.sv
+read -formal -DDUT=chisel_fifo_6x8 -DDEPTH=6 family_proof.sv
+prep -top family_proof
+# Registers instead of a memory: the solver would give a memory of six rows eight of them.
+memory_map
+
+[files]
+../../hdl/bugs/hardware-generators/mem_6x8.sv
+../../hdl/bugs/hardware-generators/chisel_fifo_6x8.sv
+family_proof.sv

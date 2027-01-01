@@ -1,0 +1,15 @@
+# Without the return to zero, eight words still keep the rules.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal amaranth_fifo_8x8.v
+read -formal -DDUT=amaranth_fifo_8x8 -DDEPTH=8 family_proof.sv
+prep -top family_proof
+
+[files]
+../../hdl/bugs/hardware-generators/amaranth_fifo_8x8.v
+family_proof.sv

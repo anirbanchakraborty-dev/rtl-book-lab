@@ -1,0 +1,19 @@
+# Without the return to zero, six words are too many.
+[options]
+mode bmc
+depth 12
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal amaranth_fifo_6x8.v
+read -formal -DDUT=amaranth_fifo_6x8 -DDEPTH=6 family_proof.sv
+prep -top family_proof
+# Registers instead of a memory: the solver would give a memory of six rows eight of them.
+memory_map
+
+[files]
+../../hdl/bugs/hardware-generators/amaranth_fifo_6x8.v
+family_proof.sv
