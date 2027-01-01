@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import vhdl_library
+
 ROOT = Path(__file__).resolve().parent.parent
 STANDARDS = ("2008", "2019")
 LANGUAGE = {"verilator": "sv", "icarus": "sv", "nvc": "vhdl", "ghdl": "vhdl"}
@@ -156,6 +158,7 @@ class VhdlBench:
     vhdl: list = field(default_factory=list)  # in the order of analysis
     simulators: list = field(default_factory=lambda: ["nvc", "ghdl"])
     vhdl_standard: str = "2008"
+    libraries: list = field(default_factory=list)  # of tools/vhdl_library.py, such as osvvm
     bugs: list = field(default_factory=list)
     data: list = field(default_factory=list)
 
@@ -166,6 +169,8 @@ class VhdlBench:
             raise ValueError(f"{self.top}: the testbench names no file of its own")
         if self.vhdl_standard not in STANDARDS:
             raise ValueError(f"{self.top}: no VHDL standard {self.vhdl_standard}, only {' and '.join(STANDARDS)}")
+        if unknown := set(self.libraries) - set(vhdl_library.LIBRARIES):
+            raise ValueError(f"{self.top}: no library {', '.join(sorted(unknown))}")
         if not self.simulators or set(self.simulators) - {"nvc", "ghdl"}:
             raise ValueError(f"{self.top}: a testbench in VHDL runs in nvc, in ghdl or in both")
         if not all(bug.get("files") for bug in self.bugs):

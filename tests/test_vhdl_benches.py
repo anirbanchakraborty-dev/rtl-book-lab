@@ -20,3 +20,16 @@ def test_a_vhdl_testbench_that_never_says_pass_fails():
 
 def test_a_vhdl_testbench_that_misses_its_bug_fails():
     fails_with("vhdl_bench_missed", "bug not caught")
+
+
+def test_a_testbench_with_osvvm_passes_and_catches_its_bug():
+    r = run("vhdl_bench_osvvm")
+    assert r.returncode == 0, r.stdout
+    assert "plus_one_osvvm nvc plus_one_bug.vhd: caught" in r.stdout
+    assert "plus_one_osvvm ghdl plus_one_bug.vhd: caught" in r.stdout
+    record = json.loads((FIX / "vhdl_bench_osvvm" / "passed.json").read_text())
+    assert "osvvm" in record["tools"]
+
+
+def test_an_osvvm_testbench_without_a_check_fails():
+    fails_with("vhdl_bench_no_checks", "the program ended without reporting pass")

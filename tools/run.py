@@ -25,6 +25,7 @@ from pathlib import Path
 
 import lab
 import uvm
+import vhdl_library
 
 ROOT = lab.ROOT
 STAGES = ["lint", "sim", "bug", "bench", "coverage", "synth", "ram", "gates", "equiv", "proof", "timing"]
@@ -204,8 +205,11 @@ def bug(run, design):
 
 
 # What NVC and GHDL print for `report "pass"`, and for a report or an assertion of severity error or failure.
-REPORTED_PASS = re.compile(r"(\*\* Note: .*|\(report note\)): pass\b", re.MULTILINE)
-VHDL_FAILURE = re.compile(r"\*\* (Error|Failure|Fatal): \d+|\((report|assertion) (error|failure)\)")
+# OSVVM writes its own lines, which begin with %%.
+REPORTED_PASS = re.compile(r"(\*\* Note: .*|\(report note\)): pass\b|^%% .* DONE +PASSED ", re.MULTILINE)
+VHDL_FAILURE = re.compile(
+    r"\*\* (Error|Failure|Fatal): \d+|\((report|assertion) (error|failure)\)|^%% .* Alert +(ERROR|FAILURE) ", re.MULTILINE
+)
 
 
 def program(run, testbench, sources, folder, warnings_stop=True):
@@ -255,12 +259,18 @@ def vhdl_program(run, testbench, simulator, sources, folder):
     for name in testbench.data:
         shutil.copy(ROOT / name, folder)
     standard, sources = testbench.standard(simulator), absolute(sources)
+    found = []
+    for name in testbench.libraries:
+        ready, output = vhdl_library.provide(run, name, simulator, folder)
+        if not ready:
+            return False, False, output
+        found += vhdl_library.search_path(name, simulator)
     if simulator == "nvc":
         library = f"--work=work:{folder / 'work'}"
-        steps = [["nvc", standard, library, *step] for step in (["-a", *sources], ["-e", testbench.top])]
-        start = ["nvc", standard, library, "-r", testbench.top]
+        steps = [["nvc", standard, library, *found, *step] for step in (["-a", *sources], ["-e", testbench.top])]
+        start = ["nvc", standard, library, *found, "-r", testbench.top]
     else:
-        options = [standard, f"--workdir={folder}"]
+        options = [standard, f"--workdir={folder}", *found]
         steps = [["ghdl", "-a", *options, *sources], ["ghdl", "-e", *options, testbench.top]]
         start = ["ghdl", "-r", *options, testbench.top]
     for step in steps:
@@ -691,6 +701,8 @@ def record(run, files):
         tools[name] = found.group() if found else "unknown"
     if any(testbench.uvm for testbench in run.testbenches):
         tools["uvm"] = uvm.COMMIT[:7]
+    for name in {name for testbench in run.testbenches for name in getattr(testbench, "libraries", ())}:
+        tools[name] = vhdl_library.LIBRARIES[name].release
     return {
         "files": files,
         "tools": tools,
