@@ -1,0 +1,47 @@
+[[design]]
+top = "fifo"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd"]
+test = "tb/vhdl-methods-compared/test_methods.py"
+synthesis = false
+bugs = [
+  { language = "sv", files = ["hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/pyuvm/full_ignored.vhd"] },
+  { language = "sv", files = ["hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/pyuvm/stays_full.vhd"] },
+  { language = "sv", files = ["hdl/bugs/covergroups/long_streak.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/pyuvm/long_streak.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/vhdl-testbenches/overwritten.vhd"] },
+]
+
+[[vhdl_bench]]
+top = "plain"
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/vhdl-methods-compared/plain.vhd"]
+bugs = [
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/full_ignored.vhd", "tb/vhdl-methods-compared/plain.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/stays_full.vhd", "tb/vhdl-methods-compared/plain.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/long_streak.vhd", "tb/vhdl-methods-compared/plain.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/vhdl-testbenches/overwritten.vhd", "tb/vhdl-methods-compared/plain.vhd"] },
+]
+
+[[vhdl_bench]]
+top = "with_osvvm"
+libraries = ["osvvm"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/vhdl-methods-compared/with_osvvm.vhd"]
+bugs = [
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/full_ignored.vhd", "tb/vhdl-methods-compared/with_osvvm.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/stays_full.vhd", "tb/vhdl-methods-compared/with_osvvm.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/long_streak.vhd", "tb/vhdl-methods-compared/with_osvvm.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/vhdl-testbenches/overwritten.vhd", "tb/vhdl-methods-compared/with_osvvm.vhd"] },
+]
+
+[[vhdl_bench]]
+top = "with_uvvm"
+libraries = ["uvvm"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/vhdl-methods-compared/with_uvvm.vhd"]
+bugs = [
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/full_ignored.vhd", "tb/vhdl-methods-compared/with_uvvm.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/stays_full.vhd", "tb/vhdl-methods-compared/with_uvvm.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/long_streak.vhd", "tb/vhdl-methods-compared/with_uvvm.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/vhdl-testbenches/overwritten.vhd", "tb/vhdl-methods-compared/with_uvvm.vhd"] },
+]
