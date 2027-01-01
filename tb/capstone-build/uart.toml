@@ -1,0 +1,39 @@
+# The registers of the UART. `signal` is where a field is kept inside the design.
+# DATA is not here: a write to it sends a byte and a read takes one away, so it keeps no value.
+
+name = "uart"
+
+[[register]]
+name = "CONTROL"
+address = 0x00
+fields = [
+  { name = "irq_enable", bits = [2, 0], access = "RW", reset = 0, signal = "registers.irq_enable" },
+]
+
+[[register]]
+name = "SPEED"
+address = 0x04
+fields = [
+  { name = "divisor", bits = [15, 0], access = "RW", reset = 27, signal = "registers.divisor" },
+]
+
+# listing:status
+[[register]]
+name = "STATUS"
+address = 0x08
+fields = [
+  { name = "arrived", bits = [0, 0], access = "RO", reset = 0 },
+  { name = "empty", bits = [1, 1], access = "RO", reset = 1 },
+  { name = "lost", bits = [2, 2], access = "W1C", reset = 0, signal = "registers.lost" },
+  { name = "busy", bits = [3, 3], access = "RO", reset = 0 },
+  { name = "received", bits = [12, 8], access = "RO", reset = 0 },
+  { name = "to_send", bits = [20, 16], access = "RO", reset = 0 },
+]
+# end:status
+
+[[register]]
+name = "IDENT"
+address = 0x10
+fields = [
+  { name = "ident", bits = [31, 0], access = "RO", reset = 0x55415254 },
+]

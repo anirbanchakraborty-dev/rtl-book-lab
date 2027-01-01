@@ -1,0 +1,153 @@
+[[design]]
+top = "apb_uart"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/vhdl/capstone-build/uart_registers.vhd",
+  "hdl/vhdl/capstone-build/apb_uart.vhd",
+]
+test = "tb/capstone-build/test_apb_uart.py"
+equivalence = true
+data = [
+  "tb/capstone-build/uart.toml",
+  "tb/capstone-build/uart_agent.py",
+  "tb/capstone-build/uart_env.py",
+  "tb/apb-verification-component/apb_vc/__init__.py",
+  "tb/apb-verification-component/apb_vc/config.py",
+  "tb/apb-verification-component/apb_vc/item.py",
+  "tb/apb-verification-component/apb_vc/parts.py",
+  "tb/apb-verification-component/apb_vc/checker.py",
+  "tb/apb-verification-component/apb_vc/agent.py",
+  "tb/register-models/register_model.py",
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the registers use only the lower bits of the write data and two strobes" },
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/bugs/capstone-build/lost_by_write.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/bugs/capstone-build/lost_by_write.vhd",
+  "hdl/vhdl/capstone-build/apb_uart.vhd",
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/bugs/capstone-build/taken_twice.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/bugs/capstone-build/taken_twice.vhd",
+  "hdl/vhdl/capstone-build/apb_uart.vhd",
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/bugs/capstone-build/silent_loss.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/vhdl/capstone-build/uart_registers.vhd",
+  "hdl/bugs/capstone-build/silent_loss.vhd",
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/bugs/capstone-build/error_dropped.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/vhdl/capstone-build/uart_registers.vhd",
+  "hdl/bugs/capstone-build/error_dropped.vhd",
+]
