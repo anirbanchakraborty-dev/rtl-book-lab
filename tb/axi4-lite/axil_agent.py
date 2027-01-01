@@ -93,7 +93,7 @@ class AxilDriver(pyuvm.uvm_driver):
             willing = random.random() < self.rate
             ready.value = int(willing)
             await FallingEdge(clk)
-            if willing and valid.value == 1:
+            if willing and valid.value == 1 and self.dut.aresetn.value == 1:
                 item = waiting.popleft()
                 if channel == "r":
                     item.data = int(self.dut.rdata.value)

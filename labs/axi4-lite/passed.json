@@ -29,7 +29,7 @@
     "tb/apb-verification-component/apb_vc/config.py": "2d80c632db09ce2ffd9f923473f2815ce0fc60d90c9f38800506b04e983d1493",
     "tb/apb-verification-component/apb_vc/item.py": "41bd8e03a43f8a88dcfca54c58f55fd9402929116c0c35753b0795df6ffebf96",
     "tb/apb-verification-component/apb_vc/parts.py": "affeb3a1847780f76059e86a06da7e05072a3034bd70fcf77825f8db047f4b53",
-    "tb/axi4-lite/axil_agent.py": "3a615c0588465097c08a70e3837789a77713f6c3b7b56d3694c2b608f78c7871",
+    "tb/axi4-lite/axil_agent.py": "cb13ad028881248706317acefafb877c8fdfcaee6d738b4e0de685ce06e48f9c",
     "tb/axi4-lite/test_axil_timer.py": "2aba41cf4fe1497e0fd69fb88372a8a6c17a427a59bad193b2e3e7f0e85a92a0",
     "tb/register-models/timer.toml": "d871cdee32c2c3568449ecbd5106c8bd2ed6fa8184862d05b5cf23e44a0864a3",
     "tb/uvm-register-layer/register_layer.py": "c2ac2ccf76d82532ccc902dfe3ce30e18a3ec2f1b5b4adeb2d391a23cd634f2a",
@@ -43,5 +43,5 @@
     "verilator": "5.054",
     "yosys": "0.72"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }
