@@ -1,0 +1,5 @@
+`verilator_config
+// The registers that the back door reaches must keep their names in the finished program.
+public_flat_rw -module "timer_registers" -var "enable"
+public_flat_rw -module "timer_registers" -var "irq_enable"
+public_flat_rw -module "timer_registers" -var "period"
