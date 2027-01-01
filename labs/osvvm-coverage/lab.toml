@@ -1,0 +1,20 @@
+[[vhdl_bench]]
+top = "steered_bench"
+libraries = ["osvvm"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/osvvm-coverage/steered_bench.vhd"]
+bugs = [
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/full_ignored.vhd", "tb/osvvm-coverage/steered_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/stays_full.vhd", "tb/osvvm-coverage/steered_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/long_streak.vhd", "tb/osvvm-coverage/steered_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/vhdl-testbenches/overwritten.vhd", "tb/osvvm-coverage/steered_bench.vhd"] },
+]
+
+[[vhdl_bench]]
+top = "gaps_demo"
+libraries = ["osvvm"]
+vhdl = ["tb/osvvm-coverage/gaps_demo.vhd"]
+
+[[vhdl_bench]]
+top = "tags_demo"
+libraries = ["osvvm"]
+vhdl = ["tb/osvvm-coverage/tags_demo.vhd"]
