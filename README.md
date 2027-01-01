@@ -6,7 +6,7 @@
 
 </div>
 
-This repository holds the code for *RTL Design and Verification*, the online book at [dranirbanchakraborty.com/learn/rtl-design-and-verification](https://dranirbanchakraborty.com/learn/rtl-design-and-verification). The book teaches SystemVerilog and VHDL side by side, so each design is written in both languages, tested by one shared testbench and, where a proof is practical, shown to behave identically in the two. Every tool is open source and runs on a Mac with Apple silicon or on Linux. The book is still being written, and each chapter's lab is added here as the chapter is finished.
+This repository holds the code for *RTL Design and Verification*, the online book at [dranirbanchakraborty.com/learn/rtl-design-and-verification](https://dranirbanchakraborty.com/learn/rtl-design-and-verification). The book teaches SystemVerilog and VHDL side by side, so each design is written in both languages, tested by one shared testbench and, where a proof is practical, shown to behave identically in the two. Every tool is open source and runs on a Mac with Apple silicon or on Linux. Each chapter with code has one lab here.
 
 ```mermaid
 flowchart LR
@@ -26,6 +26,12 @@ flowchart LR
   equiv --> record
   synth --> timing["timing report from nextpnr, for a design with a clock goal"]
   timing --> record
+  vhdl --> vbench["a testbench in VHDL, run by NVC and GHDL, and its planted bugs"]
+  vbench --> record
+  sim --> mutants["many small faults planted by Yosys, for a lab that counts them"]
+  mutants --> record
+  equiv --> judge["rules that a language model proposed, checked by a solver"]
+  judge --> record
 ```
 
 ## Checking the tools
@@ -44,7 +50,7 @@ A reader working through a single Part needs fewer tools, and `tools/check-env.s
 uv run tools/run.py <slug>
 ```
 
-The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, builds and runs each testbench written in SystemVerilog, measures the code coverage where a lab sets a goal, synthesizes both languages, counts the block RAMs where a lab names a number, runs the test again on the gates where a lab asks for it, runs the proofs, and checks each clock goal against the timing report of nextpnr. A bug that neither the test nor an assertion inside the design catches is a failure, and so are a test file in which no test ran and an assertion inside the design that fires while the test passes. A proof file that looks only a number of steps ahead prints `no failure in 40 steps` where a complete proof prints `proved`. Two options shorten the wait: `--fast` leaves out the proofs, the equivalence checks, the timing report and the UVM testbenches, which take a minute or more to compile, and `--stage sim` runs one stage alone.
+The name is that of the lab's folder in `labs/`. A full run checks the code with Verilator, NVC and GHDL, simulates it on Verilator, Icarus Verilog, NVC and GHDL, runs the same test on each planted bug, builds and runs each testbench written in SystemVerilog or in VHDL, measures the code coverage where a lab sets a goal, synthesizes both languages, counts the block RAMs where a lab names a number, runs the test again on the gates where a lab asks for it, runs the proofs, checks each clock goal against the timing report of nextpnr, counts the small faults that a test finds where a lab asks for it, and judges the rules that a language model has proposed. A bug that neither the test nor an assertion inside the design catches is a failure, and so are a test file in which no test ran and an assertion inside the design that fires while the test passes. A proof file that looks only a number of steps ahead prints `no failure in 40 steps` where a complete proof prints `proved`. Two options shorten the wait: `--fast` leaves out the proofs, the equivalence checks, the timing report, the mutants, the proposed rules and the UVM testbenches, which take a minute or more to compile, and `--stage sim` runs one stage alone.
 
 When every stage has passed, the run writes `passed.json` beside the lab, with the hash of each file it used and the version of each tool. The book takes its listings only from files that match that record. The hashes are taken before the first stage, and a file that changes while the run is under way fails it. A failed run removes the record and leaves its logs in `build/`.
 
@@ -87,6 +93,8 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `proof` | SymbiYosys files to run |
 | `block_rams` | how many block RAMs the memories must take on an iCE40 |
 | `clock` | the clock goal in MHz, which nextpnr must meet on an iCE40 HX8K |
+| `mutants` | how many small faults to plant with Yosys and what the test must make of them, such as `{ number = 200, seed = 1, same = 5, missed = 35 }`. `same` counts those that change nothing at the ports, and `missed` those that the test doesn't notice |
+| `judge` | files of proposed rules, one rule in each line as `name: expression`. Each `[[design.judge]]` has the `proposals`, the number of `mutants` with their `seed`, the `result` it must come to, and optionally another source in `sv` |
 | `waivers` | Verilator warnings to silence, each with its reason |
 | `data` | files that the design or its test reads, such as the contents of a ROM. Each tool finds a copy in the folder it runs from, and a change in one of them asks for a new run |
 
@@ -103,6 +111,31 @@ A testbench written in SystemVerilog has a `[[testbench]]` table of its own, and
 | `coverage` | `true` makes the program write what its covergroups have counted to `coverage.dat` |
 | `points` | `true` makes the program count how often each line, branch and signal edge was reached, for a testbench that reads those counters itself |
 | `uvm` | the names of the UVM tests to run, for a testbench built on UVM. The first run downloads the copy of the UVM library that Verilator's authors maintain, at one fixed commit, into `build/`. The testbench is then judged by UVM's own report instead of the `pass` line: a test fails on any `UVM_ERROR` or `UVM_FATAL`, and each planted bug has to be caught by at least one of the named tests |
+
+A testbench written in VHDL has a `[[vhdl_bench]]` table. NVC and GHDL both run it, and it must report a line that begins with `pass`, or end with the closing report of its library.
+
+| Key | Meaning |
+| --- | --- |
+| `top` | name of the testbench entity |
+| `vhdl` | all files, the design's first, in the order they compile |
+| `simulators`, `vhdl_standard` | as for a design |
+| `libraries` | `["osvvm"]` or `["uvvm"]`. The first run downloads the library at one fixed commit and compiles it into `build/` |
+| `bugs` | planted bugs, each with all its `files` |
+| `data` | files that the testbench reads |
+
+## Other tools
+
+Some chapters come with a small program of their own.
+
+| Tool | What it does |
+| --- | --- |
+| `tools/crossings.py <lab>` | lists the places where a signal passes from one clock to another |
+| `tools/mutants.py` | plants small faults and counts how many a test finds |
+| `tools/taint.py` | adds a second wire to each wire of a netlist, which says whether a secret can change it |
+| `tools/judge.py` | checks proposed rules, and counts the mutants that each of them sees |
+| `tools/signoff.py` | collects what is known about a finished design in one report |
+| `tools/compare_methods.py` | compares four testbenches for one FIFO by length and speed |
+| `tools/generate.py`, `tools/pssc.py` | write the generated sources again, and say with `--check` whether they are up to date |
 
 ## Layout
 
