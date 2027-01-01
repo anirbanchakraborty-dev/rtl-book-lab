@@ -233,6 +233,24 @@ def test_the_gates_of_both_languages_run_the_test():
     assert "pass  gates  third vhdl: 1 of 1 tests passed" in r.stdout
 
 
+def test_the_cells_of_an_fpga_run_the_test_too():
+    r = run("gates")
+    assert "pass  gates  third sv ice40: 1 of 1 tests passed" in r.stdout
+    assert "pass  gates  third vhdl ice40: 1 of 1 tests passed" in r.stdout
+
+
+def test_gate_cells_have_to_be_known():
+    r = run("gates_unknown")
+    assert r.returncode == 2
+    assert "unknown gate cells xilinx" in r.stdout + r.stderr
+
+
+def test_a_bug_names_cells_the_lab_builds():
+    r = run("gates_unlisted")
+    assert r.returncode == 2
+    assert "names cells that `gates` doesn't list: ice40" in r.stdout + r.stderr
+
+
 def test_a_bug_only_the_gates_show():
     r = run("gates")
     assert "pass  gates  third sv third_promise.sv: passes as source, caught in the gates" in r.stdout

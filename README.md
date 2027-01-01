@@ -80,7 +80,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `parameters` | the settings to try, such as `[{ WIDTH = 8 }, { WIDTH = 1 }]`. Every stage but the proof runs at each of them |
 | `bugs` | versions with a planted bug, each with its language and files, with the setting that shows the bug where that is not the first one, and with `simulators` where only some of them can show it |
 | `synthesis` | `false` for code that only a simulator can run |
-| `gates` | whether to run the test again on the gates that Yosys makes. A bug marked `found = "gates"` has to pass as source and fail there |
+| `gates` | whether to run the test again on the gates that Yosys makes. `true` uses Yosys's own gates, and a list such as `["generic", "ice40"]` also builds the design from the cells of an iCE40 FPGA. A bug marked `found = "gates"` has to pass as source and fail there, in the first set of the list or in the one that its `cells` names |
 | `coverage` | the least code coverage in percent that the test must reach, for each simulator and kind, as in `{ verilator = { line = 100, branch = 100 }, nvc = { statement = 100 } }`. Verilator measures `line`, `toggle`, `branch` and `expr`, NVC `statement`, `branch`, `toggle` and `expression`. The marked source is written to `coverage-verilator/annotated/` in the design's build folder, and NVC's pages to `coverage-nvc/report/` |
 | `equivalence` | whether to prove that the two languages agree. Registers are paired by name, so a generate block carries the same label in both languages |
 | `proof` | SymbiYosys files to run |

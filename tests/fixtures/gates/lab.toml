@@ -3,7 +3,8 @@ top = "third"
 sv = ["tests/fixtures/gates/third.sv"]
 vhdl = ["tests/fixtures/gates/third.vhd"]
 test = "tests/fixtures/gates/test_third.py"
-gates = true
+gates = ["generic", "ice40"]
 bugs = [
   { language = "sv", files = ["tests/fixtures/gates/third_promise.sv"], found = "gates" },
+  { language = "sv", files = ["tests/fixtures/gates/third_promise.sv"], found = "gates", cells = "ice40" },
 ]

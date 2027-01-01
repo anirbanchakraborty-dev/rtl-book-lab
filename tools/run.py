@@ -14,6 +14,7 @@ import argparse
 import dataclasses
 import datetime
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -512,39 +513,46 @@ def ram(run, design):
         yield f"{design.label} {language}", job
 
 
-def gate_simulation(run, design, language, folder):
+def gate_simulation(run, design, language, folder, cells):
     """Run the test on the gates made from one language: (did it build, its results, its output)."""
-    passed, output = netlist(run, design, language, folder)
+    # An FPGA has block RAMs, so its netlist is made from whole memories.
+    passed, output = netlist(run, design, language, folder, memories=cells == "ice40")
     if not passed:
         return False, lab.Results(), output
     gates = folder / "gates.v"
-    script = f"read_rtlil {folder / 'design.il'}; synth -top {design.top}; write_verilog -noattr {gates}"
+    command = {"generic": "synth", "ice40": "synth_ice40"}[cells]
+    script = f"read_rtlil {folder / 'design.il'}; {command} -top {design.top}; write_verilog -noattr {gates}"
     passed, output = run.tool(["yosys", "-q", "-p", script], folder)
     if not passed:
         return False, lab.Results(), output
     # The gates have their final size, and no parameter is left to set.
     fixed = dataclasses.replace(design, parameters={})
-    return simulation(run, fixed, "icarus", [str(gates)], folder)
+    sources = [str(gates)]
+    if cells == "ice40":
+        found, output = run.tool(["yosys-config", "--datdir/ice40/cells_sim.v"], folder)
+        if not found:
+            return False, lab.Results(), output
+        sources.append(output.strip())
+    return simulation(run, fixed, "icarus", sources, folder)
 
 
 def gates(run, design):
     """Run the design's test on its gates, and find the bugs that only the gates show."""
-    if not design.gates:
-        return
-    for language in ("sv", "vhdl"):
+    for cells, language in itertools.product(design.cell_sets, ("sv", "vhdl")):
         if not design.sources(language):
             continue
+        name = language if cells == "generic" else f"{language} {cells}"
 
-        def job(language=language):
-            folder = run.workspace(design.folder, f"gates-{language}")
-            built, results, output = gate_simulation(run, design, language, folder)
+        def job(language=language, cells=cells, name=name):
+            folder = run.workspace(design.folder, f"gates-{name.replace(' ', '-')}")
+            built, results, output = gate_simulation(run, design, language, folder, cells)
             if not built or results.ran == 0:
                 return False, output + "\nthe gates did not run"
             return results.failed == 0, f"{results.passed} of {results.ran} tests passed\n" + (
                 output if results.failed else ""
             )
 
-        yield f"{design.label} {language}", job
+        yield f"{design.label} {name}", job
 
     for index, entry in enumerate(design.bugs):
         if "found" not in entry:
@@ -563,7 +571,8 @@ def gates(run, design):
                     return False, output + "\nthe source already fails its test"
             planted = dataclasses.replace(design, bugs=[], **{language: entry["files"]})
             folder = run.workspace(design.folder, f"gates-bug-{index}")
-            built, results, output = gate_simulation(run, planted, language, folder)
+            cells = entry.get("cells", design.cell_sets[0])
+            built, results, output = gate_simulation(run, planted, language, folder, cells)
             if not built or results.ran == 0:
                 return False, output + "\nthe gates did not run"
             if results.failed == 0:
@@ -572,7 +581,8 @@ def gates(run, design):
                 return False, output + "\nthe test broke on the bug without an assertion failing"
             return True, "passes as source, caught in the gates"
 
-        yield f"{design.label} {entry['language']} {design.bug_name(entry)}", bug_job
+        kind = " ".join(filter(None, (entry["language"], entry.get("cells"), design.bug_name(entry))))
+        yield f"{design.label} {kind}", bug_job
 
 
 def same_names(run, design, side):
@@ -736,7 +746,7 @@ def main():
 
     stages = [options.stage] if options.stage else [s for s in STAGES if not (options.fast and s in SLOW)]
     benches = [testbench for testbench in run.testbenches if not (options.fast and testbench.uvm)]
-    failed = 0
+    failed, results = 0, []
     # Hashed before the first stage, so the record names the files the tools read.
     before = hashes(run)
     for design in run.designs:
@@ -756,7 +766,9 @@ def main():
         for stage, label, future in waiting:
             passed, detail = future.result()
             first = detail.splitlines()[0] if passed and stage != "lint" else ""
-            print(f"{'pass' if passed else 'FAIL'}  {stage:<6} {label}" + (f": {first}" if first else ""), flush=True)
+            result = f"{stage:<6} {label}" + (f": {first}" if first else "")
+            print(f"{'pass' if passed else 'FAIL'}  {result}", flush=True)
+            results.append(result)
             if not passed:
                 print(tail(detail))
                 failed += 1
@@ -774,6 +786,8 @@ def main():
         return 1
     if stages == STAGES:
         passed_file.write_text(json.dumps(record(run, before), indent=2) + "\n")
+        # The lines of the run, for the report that tools/signoff.py makes.
+        (run.build / "results.json").write_text(json.dumps({"files": before, "results": results}, indent=2) + "\n")
     return 0
 
 

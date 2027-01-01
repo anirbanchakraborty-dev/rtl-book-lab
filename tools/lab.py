@@ -17,6 +17,7 @@ import vhdl_library
 ROOT = Path(__file__).resolve().parent.parent
 STANDARDS = ("2008", "2019")
 LANGUAGE = {"verilator": "sv", "icarus": "sv", "nvc": "vhdl", "ghdl": "vhdl"}
+GATE_CELLS = ("generic", "ice40")  # Yosys's own gates, and the cells of an iCE40 FPGA
 MEASURES = ("verilator", "nvc")  # the simulators that record code coverage
 
 
@@ -31,7 +32,8 @@ class Design:
     bugs: list[dict] = field(default_factory=list)
     simulators: list[str] = field(default_factory=lambda: list(LANGUAGE))
     synthesis: bool = True
-    gates: bool = False  # run the test again on the gates Yosys makes
+    # Run the test again on the gates Yosys makes: true, or a list of cell sets from GATE_CELLS.
+    gates: bool | list = False
     equivalence: bool = False
     proof: list[str] = field(default_factory=list)
     block_rams: int = 0  # how many block RAMs the memories must fill on an iCE40, 0 for no check
@@ -68,13 +70,18 @@ class Design:
         for waiver in self.waivers:
             if not waiver.get("check") or not waiver.get("reason"):
                 raise ValueError(f"{self.top}: a waiver needs a check and a reason")
+        for cells in self.cell_sets:
+            if cells not in GATE_CELLS:
+                raise ValueError(f"{self.top}: unknown gate cells {cells}, expected one of {', '.join(GATE_CELLS)}")
         for bug in self.bugs:
             if bug.get("language") not in ("sv", "vhdl") or not bug.get("files"):
                 raise ValueError(f"{self.top}: a bug needs a language and its files")
             if bug.get("found", "gates") != "gates":
                 raise ValueError(f"{self.top}: a bug is found in the simulation, or found = \"gates\"")
-            if "found" in bug and not self.gates:
+            if "found" in bug and not self.cell_sets:
                 raise ValueError(f"{self.top}: a bug found in the gates needs gates = true")
+            if "cells" in bug and bug["cells"] not in self.cell_sets:
+                raise ValueError(f"{self.top}: a bug names cells that `gates` doesn't list: {bug['cells']}")
             if not self.simulators_for(bug["language"]):
                 raise ValueError(f"{self.top}: no simulator runs the {bug['language']} bug")
             wrong = set(bug.get("simulators", [])) - set(self.simulators_for(bug["language"]))
@@ -98,6 +105,13 @@ class Design:
 
     def simulators_for(self, language):
         return [s for s in self.simulators if LANGUAGE[s] == language and self.sources(language)]
+
+    @property
+    def cell_sets(self):
+        """The cells the gates stage builds the design from."""
+        if isinstance(self.gates, list):
+            return tuple(self.gates)
+        return ("generic",) if self.gates else ()
 
     def simulators_for_bug(self, bug):
         return [s for s in self.simulators_for(bug["language"]) if s in bug.get("simulators", [s])]
