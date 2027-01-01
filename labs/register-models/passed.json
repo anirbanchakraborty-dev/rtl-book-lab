@@ -18,7 +18,7 @@
     "hdl/vhdl/apb-registers/timer_registers.vhd": "ccf65a58124a7452d9251210687470ac46fa0c9fd27232e6cc5e41796181949b",
     "labs/register-models/lab.toml": "26c62ff38f418ff505f3a70d16b51b5c6c5b5cd5f0a19435b6e8584c601d43e8",
     "tb/apb-registers/apb_agent.py": "95a7271dad822b8f3c3689724017076bb12589e2994838f88535a777635a2b42",
-    "tb/register-models/export.py": "b667b5224a31887c3ca27ef8ff38f8d8916c02e4213a3999aba02bb3b92204df",
+    "tb/register-models/export.py": "4bdfbfdf1c738e7af1bddee7e905f1385c81e63ecb43444817eb5f98d4097727",
     "tb/register-models/register_model.py": "73bee75587b3886975aceaf0df4d4ea95883a6e05eab5ccaa2757057ed4fe524",
     "tb/register-models/test_timer_registers.py": "f463000217b7c6183cac34a854f2fb169f17768ced13a6e4c0456e9562e8df07",
     "tb/register-models/timer.toml": "d871cdee32c2c3568449ecbd5106c8bd2ed6fa8184862d05b5cf23e44a0864a3"
@@ -29,5 +29,5 @@
     "nvc": "1.23.1",
     "verilator": "5.054"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }

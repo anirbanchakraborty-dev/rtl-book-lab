@@ -1,7 +1,7 @@
 """Print the description of a register block as a C header or as a table in Markdown.
 
-python3 tb/register-models/export.py tb/register-models/timer.toml c
-python3 tb/register-models/export.py tb/register-models/timer.toml table
+uv run tb/register-models/export.py tb/register-models/timer.toml c
+uv run tb/register-models/export.py tb/register-models/timer.toml table
 """
 
 import sys
