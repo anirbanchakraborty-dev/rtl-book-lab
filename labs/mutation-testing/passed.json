@@ -1,0 +1,25 @@
+{
+  "files": {
+    "formal/mutation-testing/same_fifo.sv": "b5fa444d82d00a30527db7c81ec1c11ca2a4501ade8ecb891d08378c08048cb0",
+    "hdl/bugs/covergroups/long_streak.sv": "351c71a377522a83d2a3362393095b9248e92ee836840f69fc961b6821cfc18a",
+    "hdl/bugs/pyuvm/full_ignored.vhd": "d582683b898062101508d663a440a3f2d78f008842ea0ef41c298d9835b22c06",
+    "hdl/bugs/pyuvm/stays_full.vhd": "375a764eaec616c30a529c4deac6bfd227a6cc51dd28d7bc27b8fca5392a021a",
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/bugs/threads-and-mailboxes/stays_full.sv": "5e78e54f2e6ccca2e05e539ea1d13015d3a34ad045159cd0fb4b2557048149cb",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
+    "labs/mutation-testing/lab.toml": "38cf2ff87a576040579bcbbe6672aaf3a1c745dfdb3ee79466ae57dcd614d366",
+    "tb/mutation-testing/test_first.py": "be776610e20aacd43cf2d7b46788a429316c5ff258868247042bfec2299489a5",
+    "tb/mutation-testing/test_second.py": "d50324df378d65c85d67e11ab39e3931d2889ccce5e950e5d73c792add89ff8b",
+    "tb/synchronous-fifo/test_fifo.py": "d545e34426bf71e4e45ded7296ebc2f91aa64a306c2238d30a1a3d1556a0bf0a",
+    "tools/mutants.py": "d253dc671414b60ea4b237746ccf1dd14a8cbe5474ddf30c7d11811ccfd99e6b"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-31"
+}

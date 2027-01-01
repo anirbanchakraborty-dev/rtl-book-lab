@@ -1,7 +1,7 @@
 """Run a lab through its checks, and record what passed.
 
     uv run tools/run.py <slug>                 every stage, then the record
-    uv run tools/run.py <slug> --fast          leave out equiv, proof, timing and UVM
+    uv run tools/run.py <slug> --fast          leave out equiv, proof, timing, mutants and UVM
     uv run tools/run.py <slug> --stage lint    one stage only
 
 A lab is a folder in labs/ holding a lab.toml; a path to such a folder works
@@ -29,8 +29,8 @@ import uvm
 import vhdl_library
 
 ROOT = lab.ROOT
-STAGES = ["lint", "sim", "bug", "bench", "coverage", "synth", "ram", "gates", "equiv", "proof", "timing"]
-SLOW = {"equiv", "proof", "timing"}
+STAGES = ["lint", "sim", "bug", "bench", "coverage", "synth", "ram", "gates", "equiv", "proof", "timing", "mutants"]
+SLOW = {"equiv", "proof", "timing", "mutants"}
 LIMIT = 900  # seconds before one tool is given up on
 VERSION = {
     "verilator": ["verilator", "--version"],
@@ -707,6 +707,25 @@ def timing(run, design):
         yield f"{design.label} {language}", job
 
 
+def mutants(run, design):
+    """Plant many small faults, and hold the test to the number it is known to miss."""
+    if not design.mutants:
+        return
+
+    def job():
+        folder = run.workspace(design.folder, "mutants")
+        passed, output = run.tool([sys.executable, ROOT / "tools" / "mutants.py", run.folder, design.label, folder], folder)
+        counts = re.search(r"^\d+ mutants: \d+ found, (\d+) missed, .*$", output, re.MULTILINE)
+        if not passed or not counts:
+            return False, output
+        wanted = design.mutants["missed"]
+        if int(counts[1]) != wanted:
+            return False, output + f"\nthe lab expects {wanted} missed"
+        return True, counts[0]
+
+    yield design.label, job
+
+
 def hashes(run):
     """The hash of every file the lab names."""
     names = {str((run.folder / "lab.toml").relative_to(ROOT))}
@@ -740,7 +759,7 @@ def record(run, files):
 def main():
     parser = argparse.ArgumentParser(description="Run a lab through its checks.")
     parser.add_argument("lab", help="a lab's name in labs/, or the path of its folder")
-    parser.add_argument("--fast", action="store_true", help="leave out equiv, proof, timing and UVM")
+    parser.add_argument("--fast", action="store_true", help="leave out equiv, proof, timing, mutants and UVM")
     parser.add_argument("--stage", choices=STAGES, help="run one stage only")
     options = parser.parse_args()
 

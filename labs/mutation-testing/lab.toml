@@ -1,0 +1,42 @@
+# The same small faults in the synchronous FIFO, held against three tests of it.
+# `missed` is the number of mutants that a test is known to miss.
+[[design]]
+name = "first test"
+top = "fifo"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd"]
+test = "tb/mutation-testing/test_first.py"
+data = ["tools/mutants.py"]
+mutants = { number = 200, seed = 1, same = "formal/mutation-testing/same_fifo.sv", missed = 35 }
+
+[[design]]
+name = "second test"
+top = "fifo"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+test = "tb/mutation-testing/test_second.py"
+data = ["tb/mutation-testing/test_first.py"]
+mutants = { number = 200, seed = 1, same = "formal/mutation-testing/same_fifo.sv", missed = 2 }
+bugs = [
+  { language = "sv", files = ["hdl/bugs/queues-and-arrays/full_ignored.sv"] },
+  { language = "sv", files = ["hdl/bugs/threads-and-mailboxes/stays_full.sv"] },
+]
+
+[[design]]
+name = "second test vhdl"
+top = "fifo"
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo.vhd"]
+test = "tb/mutation-testing/test_second.py"
+data = ["tb/mutation-testing/test_first.py"]
+mutants = { number = 200, seed = 1, language = "vhdl", same = "formal/mutation-testing/same_fifo.sv", missed = 0 }
+bugs = [
+  { language = "vhdl", files = ["hdl/bugs/pyuvm/full_ignored.vhd"] },
+  { language = "vhdl", files = ["hdl/bugs/pyuvm/stays_full.vhd"] },
+]
+
+[[design]]
+name = "random test"
+top = "fifo"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+test = "tb/synchronous-fifo/test_fifo.py"
+mutants = { number = 200, seed = 1, same = "formal/mutation-testing/same_fifo.sv", missed = 0 }
+bugs = [{ language = "sv", files = ["hdl/bugs/covergroups/long_streak.sv"] }]
