@@ -1,0 +1,15 @@
+[[vhdl_bench]]
+top = "uvvm_bench"
+libraries = ["uvvm"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/uvvm/uvvm_bench.vhd"]
+bugs = [
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/full_ignored.vhd", "tb/uvvm/uvvm_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/stays_full.vhd", "tb/uvvm/uvvm_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/long_streak.vhd", "tb/uvvm/uvvm_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/vhdl-testbenches/overwritten.vhd", "tb/uvvm/uvvm_bench.vhd"] },
+]
+
+[[vhdl_bench]]
+top = "bfm_demo"
+libraries = ["uvvm"]
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/uvvm/bfm_demo.vhd"]
