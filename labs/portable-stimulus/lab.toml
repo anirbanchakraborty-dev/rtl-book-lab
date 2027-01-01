@@ -1,0 +1,179 @@
+# One description of a test for the UART, run by three different programs. The line of the UART is tied back to itself.
+[[design]]
+top = "apb_uart"
+synthesis = false
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/vhdl/capstone-build/uart_registers.vhd",
+  "hdl/vhdl/capstone-build/apb_uart.vhd",
+]
+test = "tb/portable-stimulus/test_scenario.py"
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the registers use only the lower bits of the write data and two strobes" },
+]
+data = [
+  "tb/portable-stimulus/uart.pss",
+  "tb/portable-stimulus/address_map.pss",
+  "tb/portable-stimulus/engine_bus.py",
+  "tb/portable-stimulus/pssc-requirements.txt",
+  "tb/portable-stimulus/echo.pss",
+  "tb/portable-stimulus/loop_bench.py",
+  "tools/pssc.py",
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/bugs/capstone-build/taken_twice.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/bugs/capstone-build/taken_twice.vhd",
+  "hdl/vhdl/capstone-build/apb_uart.vhd",
+]
+
+[[design]]
+top = "apb_uart"
+name = "apb_uart_firmware"
+synthesis = false
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/vhdl/capstone-build/uart_registers.vhd",
+  "hdl/vhdl/capstone-build/apb_uart.vhd",
+]
+test = "tb/portable-stimulus/test_firmware.py"
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the registers use only the lower bits of the write data and two strobes" },
+]
+data = [
+  "tb/portable-stimulus/loop_bench.py",
+  "tb/portable-stimulus/firmware.c",
+  "tb/portable-stimulus/generated/c/uart.c",
+  "tb/portable-stimulus/generated/c/uart.h",
+  "tb/portable-stimulus/generated/c/uart_regs.h",
+  "tb/portable-stimulus/generated/c/pssc_mem.h",
+  "tb/portable-stimulus/generated/c/pssc_mem_fn.h",
+  "tb/portable-stimulus/generated/c/pssc_mem_reg.h",
+  "tb/portable-stimulus/generated/c/pssc_env.h",
+  "tb/portable-stimulus/generated/c/pssc_chan.h",
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/bugs/capstone-build/taken_twice.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/synchronous-fifo/fifo.vhd",
+  "hdl/vhdl/apb-registers/apb_port.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+  "hdl/bugs/capstone-build/taken_twice.vhd",
+  "hdl/vhdl/capstone-build/apb_uart.vhd",
+]
+
+[[testbench]]
+top = "scenario_tb"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/sv/capstone-build/uart_registers.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]
+tb = [
+  "tb/portable-stimulus/generated/sv/zsp_rt_pkg.sv",
+  "tb/portable-stimulus/generated/sv/pssc_reg_pkg.sv",
+  "tb/portable-stimulus/generated/sv/zsp_gen_pkg.sv",
+  "tb/portable-stimulus/scenario_tb.sv",
+]
+waivers = [
+  { check = "VARHIDDEN", reason = "pssc wrote these packages" },
+  { check = "WIDTHEXPAND", reason = "pssc wrote these packages" },
+  { check = "WIDTHTRUNC", reason = "pssc wrote these packages" },
+  { check = "UNUSEDSIGNAL", reason = "pssc wrote these packages" },
+  { check = "UNUSEDPARAM", reason = "pssc wrote these packages" },
+  { check = "UNDRIVEN", reason = "pssc wrote these packages" },
+]
+
+[[testbench.bugs]]
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/synchronous-fifo/fifo.sv",
+  "hdl/sv/apb-registers/apb_port.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+  "hdl/bugs/capstone-build/taken_twice.sv",
+  "hdl/sv/capstone-build/apb_uart.sv",
+]

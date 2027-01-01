@@ -1,0 +1,47 @@
+// A byte that is received must have been sent. The scenario names the receiving only.
+import std_pkg::*;
+import addr_reg_pkg::*;
+
+extend component uart_c {
+    // listing:flow
+    buffer byte_b {
+        rand bit[8] value;
+    }
+
+    pool byte_b bytes;
+    bind bytes *;
+
+    action send_a {
+        output byte_b sent;
+        exec body {
+            comp.send(sent.value);
+        }
+    }
+
+    action receive_a {
+        input byte_b expected;
+        exec body {
+            int data;
+            data = comp.receive();
+            if (data != expected.value) {
+                error("received %x, expected %x", data, expected.value);
+            }
+        }
+    }
+
+    action echo_a {
+        activity {
+            do receive_a;
+        }
+    }
+    // end:flow
+}
+
+extend component pss_top {
+    action echo {
+        activity {
+            do uart_c::set_speed_a;
+            do uart_c::echo_a;
+        }
+    }
+}

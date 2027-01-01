@@ -1,0 +1,28 @@
+// Where the UART sits in the address space of the platform. The registers begin at address 0.
+import std_pkg::*;
+import addr_reg_pkg::*;
+
+extend component uart_c {
+    solve function void ctor(addr_handle_t base) {
+        regs.set_handle(base);
+    }
+}
+
+extend component pss_top {
+    transparent_addr_space_c<> bus;
+
+    exec init_down {
+        transparent_addr_region_s<> region;
+        addr_handle_t base;
+        region.addr = 0x0;
+        region.size = 0x1000;
+        base = bus.add_nonallocatable_region(region);
+        uart.ctor(base);
+    }
+
+    action conversation {
+        activity {
+            do uart_c::conversation_a;
+        }
+    }
+}

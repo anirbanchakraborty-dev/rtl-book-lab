@@ -1,0 +1,120 @@
+// One description of the UART from the capstone: its registers, what can be done with it, and a scenario.
+import std_pkg::*;
+import addr_reg_pkg::*;
+
+// listing:registers
+struct status_s : packed_s<> {
+    bit     received;    // a byte is waiting to be read
+    bit     all_sent;    // no byte waits to be sent
+    bit     lost;
+    bit     busy;
+    bit[4]  unused_1;
+    bit[5]  to_send;
+    bit[3]  unused_2;
+    bit[5]  waiting;
+    bit[11] unused_3;
+}
+
+pure component uart_regs_c : reg_group_c {
+    reg_c<bit[32], READWRITE, 32> CONTROL;
+    reg_c<bit[32], READWRITE, 32> SPEED;
+    reg_c<status_s, READWRITE, 32> STATUS;
+    reg_c<bit[32], READWRITE, 32> DATA;
+
+    function bit[64] get_offset_of_instance(string name) {
+        match (name) {
+            ["CONTROL"]: return 0x00;
+            ["SPEED"]:   return 0x04;
+            ["STATUS"]:  return 0x08;
+            ["DATA"]:    return 0x0c;
+            default:     return -1;
+        }
+    }
+}
+// end:registers
+
+component uart_c {
+    uart_regs_c regs;
+
+    // listing:operations
+    target function void set_speed(bit[16] divisor) {
+        regs.SPEED.write_val(divisor);
+    }
+
+    target function void send(bit[8] value) {
+        regs.DATA.write_val(value);
+    }
+
+    target function int receive() {
+        status_s status;
+        bit[32] data;
+        repeat {
+            status = regs.STATUS.read();
+        } while (status.received == 0);
+        data = regs.DATA.read_val();
+        return data[7:0];
+    }
+    // end:operations
+
+    export target function set_speed;
+    export target function send;
+    export target function receive;
+
+    // listing:actions
+    action set_speed_a {
+        rand bit[16] divisor;
+        constraint divisor in [1..4];
+        exec body {
+            comp.set_speed(divisor);
+        }
+    }
+
+    action one_a {
+        rand bit[8] value;
+        exec body {
+            int data;
+            comp.send(value);
+            data = comp.receive();
+            if (data != value) {
+                error("received %x, expected %x", data, value);
+            }
+        }
+    }
+
+    action two_a {
+        rand bit[8] first;
+        rand bit[8] second;
+        exec body {
+            int data;
+            comp.send(first);
+            comp.send(second);
+            data = comp.receive();
+            if (data != first) {
+                error("received %x, expected %x", data, first);
+            }
+            data = comp.receive();
+            if (data != second) {
+                error("received %x, expected %x", data, second);
+            }
+        }
+    }
+    // end:actions
+
+    // listing:scenario
+    action conversation_a {
+        activity {
+            do set_speed_a;
+            repeat (8) {
+                select {
+                    do one_a;
+                    do two_a;
+                }
+            }
+        }
+    }
+    // end:scenario
+}
+
+component pss_top {
+    uart_c uart;
+}

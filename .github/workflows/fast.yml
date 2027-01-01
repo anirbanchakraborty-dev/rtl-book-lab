@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-15
+          - os: macos-26
             ghdl: ghdl-llvm-6.1.0-macos15-aarch64
             sha256: 9defba7b07521294246e0623f63b7c68400c20043522f0521caa11cd55098db0
           - os: ubuntu-24.04
