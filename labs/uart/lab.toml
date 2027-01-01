@@ -1,0 +1,79 @@
+# A serial transmitter and receiver, with no clock between the two ends.
+
+[[design]]
+top = "uart"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/uart/uart_ticks.sv",
+  "hdl/sv/uart/uart_tx.sv",
+  "hdl/sv/uart/uart_rx.sv",
+  "hdl/sv/uart/uart.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/uart/uart_ticks.vhd",
+  "hdl/vhdl/uart/uart_tx.vhd",
+  "hdl/vhdl/uart/uart_rx.vhd",
+  "hdl/vhdl/uart/uart.vhd",
+]
+equivalence = true
+test = "tb/uart/test_uart.py"
+data = ["tb/uart/uart_line.py"]
+bugs = [
+  { language = "sv", files = [
+    "hdl/sv/clock-domain-crossing/synchronizer.sv",
+    "hdl/sv/uart/uart_ticks.sv",
+    "hdl/bugs/uart/short_stop.sv",
+    "hdl/sv/uart/uart_rx.sv",
+    "hdl/sv/uart/uart.sv",
+  ] },
+  { language = "sv", files = [
+    "hdl/sv/clock-domain-crossing/synchronizer.sv",
+    "hdl/sv/uart/uart_ticks.sv",
+    "hdl/sv/uart/uart_tx.sv",
+    "hdl/bugs/uart/early_sample.sv",
+    "hdl/sv/uart/uart.sv",
+  ] },
+  { language = "sv", files = [
+    "hdl/sv/clock-domain-crossing/synchronizer.sv",
+    "hdl/sv/uart/uart_ticks.sv",
+    "hdl/sv/uart/uart_tx.sv",
+    "hdl/bugs/uart/no_second_look.sv",
+    "hdl/sv/uart/uart.sv",
+  ] },
+  { language = "sv", files = [
+    "hdl/sv/clock-domain-crossing/synchronizer.sv",
+    "hdl/sv/uart/uart_ticks.sv",
+    "hdl/sv/uart/uart_tx.sv",
+    "hdl/bugs/uart/no_recovery.sv",
+    "hdl/sv/uart/uart.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+    "hdl/vhdl/uart/uart_ticks.vhd",
+    "hdl/bugs/uart/short_stop.vhd",
+    "hdl/vhdl/uart/uart_rx.vhd",
+    "hdl/vhdl/uart/uart.vhd",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+    "hdl/vhdl/uart/uart_ticks.vhd",
+    "hdl/vhdl/uart/uart_tx.vhd",
+    "hdl/bugs/uart/early_sample.vhd",
+    "hdl/vhdl/uart/uart.vhd",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+    "hdl/vhdl/uart/uart_ticks.vhd",
+    "hdl/vhdl/uart/uart_tx.vhd",
+    "hdl/bugs/uart/no_second_look.vhd",
+    "hdl/vhdl/uart/uart.vhd",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+    "hdl/vhdl/uart/uart_ticks.vhd",
+    "hdl/vhdl/uart/uart_tx.vhd",
+    "hdl/bugs/uart/no_recovery.vhd",
+    "hdl/vhdl/uart/uart.vhd",
+  ] },
+]
