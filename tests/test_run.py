@@ -336,3 +336,9 @@ def test_an_error_in_the_log_of_a_passing_test_is_reported():
     r = run("logged_error")
     assert r.returncode != 0, r.stdout + r.stderr
     assert "a passing test logged an error" in r.stdout, r.stdout
+
+
+def test_a_call_that_a_library_is_going_to_remove_is_reported():
+    r = run("deprecated_call")
+    assert r.returncode != 0, r.stdout + r.stderr
+    assert "a passing test used a deprecated call" in r.stdout, r.stdout

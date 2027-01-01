@@ -45,6 +45,8 @@ VERSION = {
 # with the others the test goes on and can pass.
 # A library may log an error and go on, and the test still passes.
 LOGGED = re.compile(r"\bERROR\b")
+# A call that works today and is gone in a later version of the library.
+DEPRECATED = re.compile(r"\bDeprecationWarning\b")
 FIRED = {
     "verilator": re.compile(r"Assertion failed in"),
     "icarus": re.compile(r"^(ERROR|FATAL): \S+:\d+:", re.MULTILINE),
@@ -173,6 +175,8 @@ def sim(run, design):
                     return False, output + "\na check in the design fired"
                 if results.failed == 0 and LOGGED.search(output):
                     return False, output + "\na passing test logged an error"
+                if results.failed == 0 and DEPRECATED.search(output):
+                    return False, output + "\na passing test used a deprecated call"
                 return results.failed == 0, f"{results.passed} of {results.ran} tests passed\n" + (
                     output if results.failed else ""
                 )
