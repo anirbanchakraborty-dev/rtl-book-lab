@@ -138,6 +138,8 @@ class Testbench:
     bugs: list = field(default_factory=list)
     waivers: list = field(default_factory=list)
     data: list = field(default_factory=list)
+    c: list = field(default_factory=list)
+    link: list = field(default_factory=list)
     coverage: bool = False
     uvm: list = field(default_factory=list)  # the names of its UVM tests, if it is one
 
@@ -161,7 +163,7 @@ class Testbench:
         return Path(next((f for f in entry["files"] if f not in self.sv), entry["files"][0])).name
 
     def files(self):
-        return sorted({*self.tb, *self.sv, *self.data, *(name for bug in self.bugs for name in bug["files"])})
+        return sorted({*self.tb, *self.sv, *self.c, *self.data, *(name for bug in self.bugs for name in bug["files"])})
 
 
 @dataclass
@@ -175,6 +177,8 @@ class VhdlBench:
     libraries: list = field(default_factory=list)  # of tools/vhdl_library.py, such as osvvm
     bugs: list = field(default_factory=list)
     data: list = field(default_factory=list)
+    c: list = field(default_factory=list)
+    link: list = field(default_factory=list)
 
     uvm = ()  # it has no UVM tests
 
@@ -201,7 +205,7 @@ class VhdlBench:
         return Path(next((f for f in entry["files"] if f not in self.vhdl), entry["files"][0])).name
 
     def files(self):
-        return sorted({*self.vhdl, *self.data, *(name for bug in self.bugs for name in bug["files"])})
+        return sorted({*self.vhdl, *self.c, *self.data, *(name for bug in self.bugs for name in bug["files"])})
 
 
 def sby_files(path):

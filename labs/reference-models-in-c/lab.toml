@@ -1,0 +1,60 @@
+[[design]]
+top = "crc32"
+sv = ["hdl/sv/reference-models-in-c/crc32.sv"]
+vhdl = ["hdl/vhdl/reference-models-in-c/crc32.vhd"]
+test = "tb/reference-models-in-c/test_crc32.py"
+equivalence = true
+bugs = [
+  { language = "sv", files = ["hdl/bugs/reference-models-in-c/not_inverted.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/reference-models-in-c/not_inverted.vhd"] },
+  { language = "sv", files = ["hdl/bugs/reference-models-in-c/start_missed.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/reference-models-in-c/start_missed.vhd"] },
+]
+
+# listing:bench
+[[testbench]]
+top = "crc_tb"
+sv = ["hdl/sv/reference-models-in-c/crc32.sv"]
+tb = ["tb/reference-models-in-c/crc_tb.sv", "tb/reference-models-in-c/crc_tester.sv"]
+c = ["tb/reference-models-in-c/crc_model.cpp"]
+link = ["z"]
+# end:bench
+
+[[testbench.bugs]]
+files = ["hdl/bugs/reference-models-in-c/not_inverted.sv"]
+
+[[testbench.bugs]]
+files = ["hdl/bugs/reference-models-in-c/start_missed.sv"]
+
+[[testbench]]
+top = "crossing_tb"
+tb = ["tb/reference-models-in-c/crossing_tb.sv"]
+c = ["tb/reference-models-in-c/crossing.cpp"]
+link = ["z"]
+
+[[vhdl_bench]]
+top = "crc_bench"
+vhdl = [
+  "hdl/vhdl/reference-models-in-c/crc32.vhd",
+  "tb/reference-models-in-c/crc_model.vhd",
+  "tb/reference-models-in-c/crc_tester.vhd",
+  "tb/reference-models-in-c/crc_bench.vhd",
+]
+c = ["tb/reference-models-in-c/crc_model.cpp"]
+link = ["z"]
+
+[[vhdl_bench.bugs]]
+files = [
+  "hdl/bugs/reference-models-in-c/not_inverted.vhd",
+  "tb/reference-models-in-c/crc_model.vhd",
+  "tb/reference-models-in-c/crc_tester.vhd",
+  "tb/reference-models-in-c/crc_bench.vhd",
+]
+
+[[vhdl_bench.bugs]]
+files = [
+  "hdl/bugs/reference-models-in-c/start_missed.vhd",
+  "tb/reference-models-in-c/crc_model.vhd",
+  "tb/reference-models-in-c/crc_tester.vhd",
+  "tb/reference-models-in-c/crc_bench.vhd",
+]

@@ -1,0 +1,18 @@
+[[testbench]]
+top = "plus_one_c_tb"
+sv = ["tests/fixtures/c_model/plus_one.sv"]
+tb = ["tests/fixtures/c_model/plus_one_c_tb.sv"]
+c = ["tests/fixtures/c_model/model.cpp"]
+link = ["z"]
+
+[[testbench.bugs]]
+files = ["tests/fixtures/c_model/plus_one_bug.sv"]
+
+[[vhdl_bench]]
+top = "plus_one_c_bench"
+vhdl = ["tests/fixtures/c_model/plus_one.vhd", "tests/fixtures/c_model/plus_one_c_bench.vhd"]
+c = ["tests/fixtures/c_model/model.cpp"]
+link = ["z"]
+
+[[vhdl_bench.bugs]]
+files = ["tests/fixtures/c_model/plus_one_bug.vhd", "tests/fixtures/c_model/plus_one_c_bench.vhd"]

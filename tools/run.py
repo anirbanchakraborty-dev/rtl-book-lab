@@ -238,7 +238,9 @@ def program(run, testbench, sources, folder, warnings_stop=True):
         command += uvm.build_options()
     for name in testbench.data:
         shutil.copy(ROOT / name, folder)
-    built, output = run.tool([*command, *absolute([*sources, *testbench.tb])], folder)
+    for name in testbench.link:
+        command += ["-LDFLAGS", f"-l{name}"]
+    built, output = run.tool([*command, *absolute([*sources, *testbench.tb, *testbench.c])], folder)
     if not built:
         return False, False, output
     if testbench.uvm:
@@ -268,7 +270,14 @@ def vhdl_program(run, testbench, simulator, sources, folder):
     for name in testbench.data:
         shutil.copy(ROOT / name, folder)
     standard, sources = testbench.standard(simulator), absolute(sources)
-    found = []
+    found, loaded = [], []
+    if testbench.c:
+        libraries = [f"-l{name}" for name in testbench.link]
+        command = ["c++", "-std=c++17", "-Wall", "-shared", "-fPIC", "-o", folder / "model.so", *absolute(testbench.c), *libraries]
+        built, output = run.tool(command, folder)
+        if not built:
+            return False, False, output
+        loaded = ["--load=./model.so"]
     for name in testbench.libraries:
         ready, output = vhdl_library.provide(run, name, simulator, folder)
         if not ready:
@@ -277,7 +286,7 @@ def vhdl_program(run, testbench, simulator, sources, folder):
     if simulator == "nvc":
         library = f"--work=work:{folder / 'work'}"
         steps = [["nvc", standard, library, *found, *step] for step in (["-a", *sources], ["-e", testbench.top])]
-        start = ["nvc", standard, library, *found, "-r", testbench.top]
+        start = ["nvc", standard, library, *found, *loaded, "-r", testbench.top]
     else:
         options = [standard, f"--workdir={folder}", *found]
         steps = [["ghdl", "-a", *options, *sources], ["ghdl", "-e", *options, testbench.top]]

@@ -1,0 +1,29 @@
+{
+  "files": {
+    "hdl/bugs/reference-models-in-c/not_inverted.sv": "89d6117384acc94c5fe492e45abd77158c17fb0fc8327590ebb76b7d8ab1071d",
+    "hdl/bugs/reference-models-in-c/not_inverted.vhd": "49a5bef65fa753a2ecfac12bccc2dbbb860422fe4ae319996bfa0043920302df",
+    "hdl/bugs/reference-models-in-c/start_missed.sv": "9569e10f1464d354d6cd5e4e356c6fa58db699ea55bd3a9af9f99ba8f69113d3",
+    "hdl/bugs/reference-models-in-c/start_missed.vhd": "b1c6fcc7019ee39ff795704ffcc0345a42fc64ed9cbc7f0c3a575d78d221271d",
+    "hdl/sv/reference-models-in-c/crc32.sv": "459e68064a38d9ad2219bd9d0c918ca64ca9b1ca211a4f833f9e49f99acfcbba",
+    "hdl/vhdl/reference-models-in-c/crc32.vhd": "6057fff304daa94a835ee1b2b99b342f244afec0ef3b1526fe815172722dcac7",
+    "labs/reference-models-in-c/lab.toml": "979bcaada81670c32149739652b142084100acb1115653343b94ab21a87b7a47",
+    "tb/reference-models-in-c/crc_bench.vhd": "2b2ddc2a1445bac76a65d639c7110842d151a0ae4faeee48db36414f80d4fd39",
+    "tb/reference-models-in-c/crc_model.cpp": "803416bd87ed80e15e76e079bb592a8d0055046b12a3a6603f4de8b71b290e8d",
+    "tb/reference-models-in-c/crc_model.vhd": "88fdae4442bc81ac3fd018ee4492bdf2b3a330ffc6ffda5dbedc3e07d39aba60",
+    "tb/reference-models-in-c/crc_tb.sv": "855112e179e3d4320d360552117d926ff7f3cff95144d22bb071fd9468fc51c7",
+    "tb/reference-models-in-c/crc_tester.sv": "00c5287d7c19d40e9088cc72136813daab3b99a05aa14dd06966fc5497cf5ebd",
+    "tb/reference-models-in-c/crc_tester.vhd": "548ae6f8e26997c5b89d5f21cdb30566d7177acfb6cd2b7d1f65b854d3cef597",
+    "tb/reference-models-in-c/crossing.cpp": "8973e16ed41d7a44e5940b8da8fd52a77b259adf59dab1784e1f2dd7d18dfccf",
+    "tb/reference-models-in-c/crossing_tb.sv": "eb080a271d67f99550585981c4bba420093e3bd76d46224963e5ba36a60cdcf1",
+    "tb/reference-models-in-c/test_crc32.py": "277e7f270483b66caf58e094a6111bb619dbc8b9bef0e25943c374b7c3158efa"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "sv2v": "0.0.13",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2026-12-31"
+}

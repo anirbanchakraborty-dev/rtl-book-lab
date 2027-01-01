@@ -82,6 +82,7 @@ Each `labs/<slug>/lab.toml` has one `[[design]]` table per design.
 | `synthesis` | `false` for code that only a simulator can run |
 | `gates` | whether to run the test again on the gates that Yosys makes. `true` uses Yosys's own gates, and a list such as `["generic", "ice40"]` also builds the design from the cells of an iCE40 FPGA. A bug marked `found = "gates"` has to pass as source and fail there, in the first set of the list or in the one that its `cells` names |
 | `coverage` | the least code coverage in percent that the test must reach, for each simulator and kind, as in `{ verilator = { line = 100, branch = 100 }, nvc = { statement = 100 } }`. Verilator measures `line`, `toggle`, `branch` and `expr`, NVC `statement`, `branch`, `toggle` and `expression`. The marked source is written to `coverage-verilator/annotated/` in the design's build folder, and NVC's pages to `coverage-nvc/report/` |
+| `c`, `link` | C or C++ files that the testbench calls, and the libraries they need, such as `["z"]` for zlib. They work in `[[testbench]]` and in `[[vhdl_bench]]`, where the files are built into `model.so` and the VHDL code names `./model.so` in its `foreign` attribute |
 | `equivalence` | whether to prove that the two languages agree. Registers are paired by name, so a generate block carries the same label in both languages |
 | `proof` | SymbiYosys files to run |
 | `block_rams` | how many block RAMs the memories must take on an iCE40 |
