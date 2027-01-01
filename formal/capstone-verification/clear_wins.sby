@@ -1,0 +1,17 @@
+# A loss in the same cycle as the write that clears its sign: the proof must find the fault.
+[options]
+mode prove
+expect fail
+
+[engines]
+abc pdr
+
+[script]
+read -formal apb_port.sv clear_wins.sv apb_contract.sv port_proof.sv
+prep -top port_proof
+
+[files]
+../../hdl/sv/apb-registers/apb_port.sv
+../../hdl/bugs/capstone-verification/clear_wins.sv
+../apb-registers/apb_contract.sv
+port_proof.sv

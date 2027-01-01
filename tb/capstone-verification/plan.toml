@@ -1,0 +1,77 @@
+# The verification plan of the UART behind its APB port. Every item names a statement of the
+# specification, the places that check it, and the bins that show it was put to the test.
+
+[[item]]
+statement = "Every register has its reset value and keeps what is written to it."
+checked_by = ["capstone-build: RegistersTest"]
+
+[[item]]
+statement = "A byte written to DATA leaves on the line once, in order, at the speed of SPEED."
+checked_by = ["capstone-build: SendTest", "RandomTest", "receive_queue.sby"]
+bins = ["divisor: 0", "divisor: 1", "divisor: 2", "divisor: more"]
+
+# listing:items
+[[item]]
+statement = "A write to DATA is refused when, and only when, the send queue is full."
+checked_by = ["RandomTest", "port.sby: stored_or_refused"]
+bins = ["write to DATA: stored", "write to DATA: refused"]
+
+[[item]]
+statement = "A read of DATA takes one byte with its error bit, or says that there is none."
+checked_by = ["RandomTest", "port.sby: one_byte_per_read, the_byte_is_the_answer"]
+bins = ["read of DATA: nothing", "read of DATA: good", "read of DATA: broken"]
+
+# end:items
+[[item]]
+statement = "STATUS gives the levels of both queues, whatever the other one holds."
+checked_by = ["RandomTest", "LevelsTest"]
+bins = [
+  "to send x waiting: empty, empty", "to send x waiting: empty, in between",
+  "to send x waiting: empty, full", "to send x waiting: in between, empty",
+  "to send x waiting: in between, in between", "to send x waiting: in between, full",
+  "to send x waiting: full, empty", "to send x waiting: full, in between",
+  "to send x waiting: full, full",
+]
+
+[[item]]
+statement = "Bytes arrive undisturbed while the transmitter works."
+checked_by = ["capstone-build: BothWaysTest", "RandomTest"]
+bins = [
+  "frame x transmitter: good, idle", "frame x transmitter: good, at work",
+  "frame x transmitter: broken, idle", "frame x transmitter: broken, at work",
+]
+
+[[item]]
+statement = "A byte that finds the receive queue full is lost, and STATUS says so."
+checked_by = ["RandomTest", "LevelsTest"]
+bins = [
+  "queue at arrival x transmitter: empty, idle", "queue at arrival x transmitter: empty, at work",
+  "queue at arrival x transmitter: in between, idle",
+  "queue at arrival x transmitter: in between, at work",
+  "queue at arrival x transmitter: full, idle", "queue at arrival x transmitter: full, at work",
+]
+
+[[item]]
+statement = "A byte isn't lost when the program reads DATA in the cycle of its arrival."
+checked_by = ["MeetingTest"]
+bins = ["read meets arrival: empty", "read meets arrival: in between", "read meets arrival: full"]
+
+[[item]]
+statement = "The sign of a loss stays until it is cleared, and a new loss wins over the clearing."
+checked_by = ["RandomTest", "port.sby: a_loss_is_kept"]
+bins = ["loss: alone", "loss: meets a clearing write"]
+
+[[item]]
+statement = "A write of 0 to STATUS leaves the sign of a loss alone, and a write of 1 clears it."
+checked_by = ["RandomTest", "LevelsTest"]
+bins = ["write to STATUS after a loss: 0", "write to STATUS after a loss: 1"]
+
+[[item]]
+statement = "The interrupt is on while an enabled event is present."
+checked_by = ["capstone-build: InterruptTest"]
+
+# listing:waiver
+[[waiver]]
+bins = ["loss: meets a clearing write"]
+reason = "The proof of a_loss_is_kept covers this cycle for every state of the registers."
+# end:waiver

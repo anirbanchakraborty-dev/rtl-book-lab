@@ -1,0 +1,19 @@
+# The FIFO with the 16 places of the receive queue. The words have one bit, because the FIFO never
+# looks at a word and all nine bits of the real queue follow the same two addresses.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal fifo.sv
+read -formal stream_contract.sv fifo_rules.sv fifo_proof.sv
+chparam -set ADDR_BITS 4 -set WIDTH 1 fifo_proof
+prep -top fifo_proof
+
+[files]
+../../hdl/sv/synchronous-fifo/fifo.sv
+../interface-contracts/stream_contract.sv
+../proving-a-fifo/fifo_rules.sv
+../proving-a-fifo/fifo_proof.sv

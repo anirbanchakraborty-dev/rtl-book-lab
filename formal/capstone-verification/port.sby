@@ -1,0 +1,16 @@
+# The registers of the UART against copies that are kept from the bus alone.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal apb_port.sv uart_registers.sv apb_contract.sv port_proof.sv
+prep -top port_proof
+
+[files]
+../../hdl/sv/apb-registers/apb_port.sv
+../../hdl/sv/capstone-build/uart_registers.sv
+../apb-registers/apb_contract.sv
+port_proof.sv
