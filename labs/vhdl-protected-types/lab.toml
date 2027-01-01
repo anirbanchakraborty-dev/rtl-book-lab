@@ -1,0 +1,17 @@
+[[vhdl_bench]]
+top = "random_bench"
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/vhdl-protected-types/shared_parts.vhd", "tb/vhdl-protected-types/random_bench.vhd"]
+bugs = [
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/full_ignored.vhd", "tb/vhdl-protected-types/shared_parts.vhd", "tb/vhdl-protected-types/random_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/stays_full.vhd", "tb/vhdl-protected-types/shared_parts.vhd", "tb/vhdl-protected-types/random_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/long_streak.vhd", "tb/vhdl-protected-types/shared_parts.vhd", "tb/vhdl-protected-types/random_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/vhdl-testbenches/overwritten.vhd", "tb/vhdl-protected-types/shared_parts.vhd", "tb/vhdl-protected-types/random_bench.vhd"] },
+]
+
+[[vhdl_bench]]
+top = "one_source"
+vhdl = ["tb/vhdl-protected-types/shared_parts.vhd", "tb/vhdl-protected-types/one_source.vhd"]
+
+[[vhdl_bench]]
+top = "uniform_demo"
+vhdl = ["tb/vhdl-protected-types/uniform_demo.vhd"]
