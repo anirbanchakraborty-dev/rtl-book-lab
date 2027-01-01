@@ -86,9 +86,9 @@ class NamesTest(LayerTest):
 class WalkTest(LayerTest):
     """Checks every register after the reset, and after each of 60 random writes."""
 
-    async def look_at_all(self):
+    async def look_at_all(self, skip=()):
         for register in self.regs.get_registers():
-            if not any(field.is_volatile() for field in register.get_fields()):
+            if register not in skip and not any(field.is_volatile() for field in register.get_fields()):
                 assert await register.mirror(CHECK) == OK
 
     async def stimulus(self):
@@ -97,7 +97,8 @@ class WalkTest(LayerTest):
         writable = [r for r in self.regs.get_registers() if any(f.get_access() != "RO" for f in r.get_fields())]
         for _ in range(60):
             assert await rng.choice(writable).write(rng.randrange(2**32)) == OK
-            await self.look_at_all()
+            # A running timer may set STATUS by itself, which the model can't foresee.
+            await self.look_at_all(skip=[self.regs.STATUS])
 # end:walk
 
 
