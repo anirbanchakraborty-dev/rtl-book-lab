@@ -60,7 +60,7 @@ package timer_regs;
       CONTROL.configure(this);
       CONTROL.build();
       PERIOD = single("PERIOD", 16, "RW", 0, 'hffff);
-      COUNT = single("COUNT", 16, "RO", 1, 0);
+      COUNT = single("COUNT", 16, "RO", 1, 'hffff);
       STATUS = single("STATUS", 1, "W1C", 1, 0);
       IDENT = single("IDENT", 32, "RO", 0, 'h5449_4d31);
 
