@@ -1,0 +1,25 @@
+# In the lock that answers early, it does.
+[options]
+mode bmc
+depth 12
+expect fail
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -sv early_answer.sv
+prep -top lock
+techmap; dffunmap; simplemap
+abc -g AND,OR,XOR,MUX
+opt_clean
+write_json lock.json
+exec -expect-return 0 -- python3 taint.py lock.json lock_taint.v
+design -reset
+read -formal lock_taint.v taint_proof.sv
+prep -top taint_proof
+
+[files]
+../../hdl/bugs/information-flow/early_answer.sv
+../../tools/taint.py
+taint_proof.sv

@@ -1,0 +1,18 @@
+# A lock whose answer must not say more than right or wrong.
+[[design]]
+top = "lock"
+sv = ["hdl/sv/information-flow/lock.sv"]
+vhdl = ["hdl/vhdl/information-flow/lock.vhd"]
+test = "tb/information-flow/test_lock.py"
+equivalence = true
+proof = [
+  "formal/information-flow/two_locks.sby",
+  "formal/information-flow/two_early.sby",
+  "formal/information-flow/taint_lock.sby",
+  "formal/information-flow/taint_early.sby",
+  "formal/information-flow/taint_answer.sby",
+]
+bugs = [
+  { language = "sv", files = ["hdl/bugs/information-flow/early_answer.sv"] },
+  { language = "vhdl", files = ["hdl/bugs/information-flow/early_answer.vhd"] },
+]

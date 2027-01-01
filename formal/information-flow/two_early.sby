@@ -1,0 +1,19 @@
+# The lock that answers early tells two codes apart.
+[options]
+mode bmc
+depth 12
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal early_answer.sv
+hierarchy; proc
+expose lock/tried lock/digit lock/wrong
+read -formal two_locks.sv
+prep -top two_locks
+
+[files]
+../../hdl/bugs/information-flow/early_answer.sv
+two_locks.sv
