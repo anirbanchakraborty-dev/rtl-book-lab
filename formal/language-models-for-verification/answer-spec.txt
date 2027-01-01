@@ -1,0 +1,12 @@
+count_never_exceeds_8: count <= 4'd8
+in_ready_iff_not_full: in_ready == (count != 4'd8)
+out_valid_iff_not_empty: out_valid == (count != 4'd0)
+push_only_increments: !($past(in_valid && in_ready) && !$past(out_valid && out_ready)) || (count == $past(count) + 4'd1)
+pop_only_decrements: !($past(out_valid && out_ready) && !$past(in_valid && in_ready)) || (count == $past(count) - 4'd1)
+push_and_pop_keep_count: !($past(in_valid && in_ready) && $past(out_valid && out_ready)) || (count == $past(count))
+idle_keeps_count: !(!$past(in_valid && in_ready) && !$past(out_valid && out_ready)) || (count == $past(count))
+offered_word_keeps_valid: !($past(out_valid) && !$past(out_ready)) || out_valid
+offered_word_keeps_data: !($past(out_valid) && !$past(out_ready)) || $stable(out_data)
+first_word_passes_through: !($past(in_valid && in_ready) && $past(count) == 4'd0) || (out_data == $past(in_data))
+push_behind_head_keeps_head: !($past(in_valid && in_ready) && $past(count) != 4'd0 && !$past(out_valid && out_ready)) || $stable(out_data)
+push_and_pop_at_one_word: !($past(in_valid && in_ready) && $past(out_valid && out_ready) && $past(count) == 4'd1) || (out_data == $past(in_data))

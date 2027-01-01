@@ -1,0 +1,37 @@
+# The rules in the two answers were written by a language model and are kept as they came.
+# A solver judges each of them, and small faults in the FIFO show what each true rule sees.
+
+[[design]]
+top = "fifo"
+sv = ["hdl/sv/synchronous-fifo/fifo.sv"]
+test = "tb/synchronous-fifo/test_fifo.py"
+bugs = [{ language = "sv", files = ["hdl/bugs/language-models-for-verification/fifo.sv"] }]
+data = [
+  "formal/language-models-for-verification/question-spec.txt",
+  "formal/language-models-for-verification/question-source.txt",
+  "tools/judge.py",
+]
+
+[[design.judge]]
+proposals = "formal/language-models-for-verification/answer-spec.txt"
+mutants = 200
+seed = 1
+result = "12 rules, 12 true, which see 195 of 195 mutants"
+
+[[design.judge]]
+proposals = "formal/language-models-for-verification/answer-source.txt"
+mutants = 200
+seed = 1
+result = "12 rules, 1 false, 11 true, which see 195 of 195 mutants"
+
+# The same rules against the faulty source that the model was shown.
+[[design.judge]]
+proposals = "formal/language-models-for-verification/answer-source.txt"
+sv = ["hdl/bugs/queues-and-arrays/full_ignored.sv"]
+result = "12 rules, 5 false, 7 true"
+
+# The rules from the description against a fault that none of them sees.
+[[design.judge]]
+proposals = "formal/language-models-for-verification/answer-spec.txt"
+sv = ["hdl/bugs/language-models-for-verification/fifo.sv"]
+result = "12 rules, 12 true"

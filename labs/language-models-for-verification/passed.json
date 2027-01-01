@@ -1,0 +1,20 @@
+{
+  "files": {
+    "formal/language-models-for-verification/answer-source.txt": "7c0feacd0142f47e6f7a0094c87456d6bcf7b35595b68e714a8ca1215d5c6c30",
+    "formal/language-models-for-verification/answer-spec.txt": "67eb4e945d1a0085ddd36c886bbc291dfdb5abd059dda8da4039cab69833c5a0",
+    "formal/language-models-for-verification/question-source.txt": "711ff713fe8f6a2b5555d2e7788801bedf59fbf8c5fa5e4e06adf1a7918d06aa",
+    "formal/language-models-for-verification/question-spec.txt": "0399c8cc4630407b18af9d1d5f28c468c1693423fc816adc11da11dc551867e9",
+    "hdl/bugs/language-models-for-verification/fifo.sv": "8aeb6e7f7db3a9890357aa54e4dd2fc48e528e036427982647a544bdd48dc4f9",
+    "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
+    "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
+    "labs/language-models-for-verification/lab.toml": "57841c601c4657669409e66845a63d136634ffca7ea12c814f4d1946d97957be",
+    "tb/synchronous-fifo/test_fifo.py": "d545e34426bf71e4e45ded7296ebc2f91aa64a306c2238d30a1a3d1556a0bf0a",
+    "tools/judge.py": "6bc1c7b74220ac74292efefd620a4b3a796481e6d3ae2b9568a52414ced7c638"
+  },
+  "tools": {
+    "icarus": "13.0",
+    "verilator": "5.054",
+    "yosys": "0.72"
+  },
+  "date": "2027-01-01"
+}

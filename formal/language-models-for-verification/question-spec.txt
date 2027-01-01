@@ -1,0 +1,16 @@
+You help to verify a digital circuit. Propose rules that a formal tool will check.
+The circuit is a synchronous FIFO that holds up to 8 words of 8 bits. All signals belong to one clock.
+  rst        input, 1 bit: a synchronous reset, active high, that empties the FIFO
+  in_valid   input, 1 bit: the sender offers a word
+  in_ready   output, 1 bit: the FIFO can take a word
+  in_data    input, 8 bits: the word that is offered
+  out_valid  output, 1 bit: the FIFO offers a word
+  out_ready  input, 1 bit: the receiver takes a word
+  out_data   output, 8 bits: the oldest word, shown without an extra clock cycle of delay
+  count      output, 4 bits: how many words are inside
+A word moves at a rising clock edge at which valid and ready are both high. The FIFO is ready whenever it is not full, and it offers a word whenever it is not empty. Words leave in the order in which they came.
+
+Write 12 different rules, one in each line, in exactly this form and with nothing else in the answer:
+  name: expression
+The expression is a SystemVerilog expression of one bit that must be true at every rising clock edge. It is checked only when rst is low now and was low in the cycle before. Use the signal names above, the usual operators, and $past(x), $stable(x), $rose(x), $fell(x). Do not use implication arrows, delays, other functions, or names of anything inside the FIFO. Write "if a then b" as !(a) || (b).
+Every rule must be true for a correct FIFO. Together they should notice as many different mistakes as possible.

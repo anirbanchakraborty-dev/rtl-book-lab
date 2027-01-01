@@ -1,0 +1,12 @@
+ready_not_full: (count == 4'd8) || in_ready
+full_blocks_input: !(count == 4'd8) || !in_ready
+count_bound: count <= 4'd8
+out_valid_is_nonempty: out_valid == (count != 4'd0)
+count_update: count == 4'($past(count) + $past(in_valid) - ($past(out_valid) && $past(out_ready)))
+no_write_when_full: !(($past(count) == 4'd8) && $past(in_valid)) || (count == 4'($past(count) - ($past(out_valid) && $past(out_ready))))
+empty_write_makes_valid: !(($past(count) == 4'd0) && $past(in_valid)) || out_valid
+empty_write_data_visible: !(($past(count) == 4'd0) && $past(in_valid)) || (out_data == $past(in_data))
+single_item_pass_through: !(($past(count) == 4'd1) && $past(in_valid) && $past(out_ready)) || (out_data == $past(in_data))
+stalled_head_holds: !($past(out_valid) && !$past(out_ready)) || (out_valid && (out_data == $past(out_data)))
+valid_fall_needs_ready: !($past(out_valid) && !out_valid) || $past(out_ready)
+valid_rise_needs_write: !(!$past(out_valid) && out_valid) || $past(in_valid)
