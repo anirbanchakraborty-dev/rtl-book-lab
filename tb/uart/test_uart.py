@@ -63,7 +63,7 @@ async def transmitter_test(dut):
     for byte in sent:
         await transmit(dut, byte)
         if random.random() < 0.3:
-            await Timer(random.randrange(15 * BIT), "ns")
+            await Timer(random.randrange(15 * BIT) or 1, "ns")
     await Timer(11 * BIT, "ns")
     assert frames == [(byte, 1) for byte in sent]
     assert min(b - a for a, b in zip(changes, changes[1:], strict=False)) >= BIT

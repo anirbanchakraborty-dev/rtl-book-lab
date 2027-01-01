@@ -33,8 +33,9 @@ class UartDriver(pyuvm.uvm_driver):
         while True:
             item = await self.seq_item_port.get_next_item()
             bit = self.config.bit  # read for every frame, because a test may change the speed
-            if item.gap:
-                await Timer(round(item.gap * bit), "ns")
+            pause = round(item.gap * bit)
+            if pause:  # cocotb refuses to wait for a time of 0
+                await Timer(pause, "ns")
             for value in (0, *(item.data >> n & 1 for n in range(8)), item.stop):
                 line.value = value
                 await Timer(round(bit), "ns")

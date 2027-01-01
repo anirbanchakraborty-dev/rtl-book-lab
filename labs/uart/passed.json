@@ -19,7 +19,7 @@
     "hdl/vhdl/uart/uart_ticks.vhd": "72123a634f4121e710ef50e98e32afb9b7a65278833297e38a6adc821c2c98be",
     "hdl/vhdl/uart/uart_tx.vhd": "c5a1d16d6149f264c9db9f60f9ed2b38a1db5d385daa5746fc92300c91f62fae",
     "labs/uart/lab.toml": "ac68ef0c4577194442d54fb7b8304b518e7af2d25ecc4be79a9faeb0aeca86a1",
-    "tb/uart/test_uart.py": "75d948da71901c5d6cc5198ecba4ea857ab45a13c8779b413603c77aa69e8299",
+    "tb/uart/test_uart.py": "3af2ba8fa2be80c3db23d53404bb5118344d5113e8c3961a0d80900418caa0ff",
     "tb/uart/uart_line.py": "673aba578e757de2941161b324e21c1b428fb081a41ee674dd7f780de6dfbc69"
   },
   "tools": {
