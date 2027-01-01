@@ -7,7 +7,8 @@
     "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
     "hdl/vhdl/synchronous-fifo/fifo_count.vhd": "89eaecf8f633abbe2d1b0aec14114976b51bca1481c7045c8aeae6aa34aa213b",
     "hdl/vhdl/synchronous-fifo/fifo_ram.vhd": "2a5910092f3a7caa48d283726054b1d9457a4da61582b7d7a2229a2744f0d2a0",
-    "labs/osvvm-foundations/lab.toml": "11755f91ba075fb79a969b24babea647f54563611670589b767964ef95ccb738",
+    "labs/osvvm-foundations/lab.toml": "7d60107679390cf6cd39310afc4ff160c0958a9e480dd076d0829dd487826c36",
+    "tb/osvvm-foundations/first_draws.vhd": "eabdbdb97d0424ecafccabc04258351b012643866a0e0564c230d0fd0a19ca60",
     "tb/osvvm-foundations/osvvm_bench.vhd": "8c4c58d637621fac431feccfdef1a8373127effc44caab186b03b6b9b8627808",
     "tb/osvvm-foundations/random_tour.vhd": "4ae32b15b07e237d3638cee1b0274948197e234fe148790dab70a790ce627bef",
     "tb/vhdl-protected-types/shared_parts.vhd": "77416b518e0185f055955c20b8e8d9a9a4248c290ec163b00be0ce51fc03975d"

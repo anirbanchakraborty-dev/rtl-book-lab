@@ -13,3 +13,8 @@ bugs = [
 top = "random_tour"
 libraries = ["osvvm"]
 vhdl = ["tb/osvvm-foundations/random_tour.vhd"]
+
+[[vhdl_bench]]
+top = "first_draws"
+libraries = ["osvvm"]
+vhdl = ["tb/osvvm-foundations/first_draws.vhd"]
