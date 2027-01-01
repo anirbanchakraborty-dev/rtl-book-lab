@@ -1,0 +1,14 @@
+[[vhdl_bench]]
+top = "fifo_bench"
+vhdl = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/vhdl-testbenches/fifo_script.vhd", "tb/vhdl-testbenches/fifo_bench.vhd"]
+data = ["tb/vhdl-testbenches/script.txt"]
+bugs = [
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/full_ignored.vhd", "tb/vhdl-testbenches/fifo_script.vhd", "tb/vhdl-testbenches/fifo_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/pyuvm/stays_full.vhd", "tb/vhdl-testbenches/fifo_script.vhd", "tb/vhdl-testbenches/fifo_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/bugs/vhdl-testbenches/overwritten.vhd", "tb/vhdl-testbenches/fifo_script.vhd", "tb/vhdl-testbenches/fifo_bench.vhd"] },
+  { files = ["hdl/vhdl/synchronous-fifo/fifo_ram.vhd", "hdl/vhdl/synchronous-fifo/fifo_count.vhd", "hdl/vhdl/synchronous-fifo/fifo.vhd", "tb/vhdl-testbenches/fifo_script.vhd", "hdl/bugs/vhdl-testbenches/held_in_reset.vhd"] },
+]
+
+[[vhdl_bench]]
+top = "late_clock"
+vhdl = ["tb/vhdl-testbenches/late_clock.vhd"]

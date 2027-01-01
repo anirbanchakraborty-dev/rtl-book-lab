@@ -1,0 +1,29 @@
+# word, cycles before it goes in, cycles before it comes out
+# The reader sleeps first, so the FIFO fills up and the ninth word has to wait.
+11 0 20
+22 0 0
+33 0 0
+44 0 0
+55 0 0
+66 0 0
+77 0 0
+88 0 0
+99 0 0
+AA 0 0
+# Now the writer is slow, and the FIFO runs empty between the words.
+01 12 0
+02 3 0
+FF 3 0
+00 3 0
+# Both sides pause.
+5A 1 2
+A5 2 1
+C3 0 3
+3C 3 0
+# A last streak without pauses.
+F0 0 0
+0F 0 0
+E1 0 0
+1E 0 0
+D2 0 0
+2D 0 0

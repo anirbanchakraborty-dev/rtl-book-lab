@@ -1,0 +1,21 @@
+{
+  "files": {
+    "hdl/bugs/pyuvm/full_ignored.vhd": "d582683b898062101508d663a440a3f2d78f008842ea0ef41c298d9835b22c06",
+    "hdl/bugs/pyuvm/stays_full.vhd": "375a764eaec616c30a529c4deac6bfd227a6cc51dd28d7bc27b8fca5392a021a",
+    "hdl/bugs/vhdl-testbenches/held_in_reset.vhd": "8db154fd3a2429d9ed3cbc2371c39ce82432afcb2636138d5c52e8906a67d787",
+    "hdl/bugs/vhdl-testbenches/overwritten.vhd": "b187223ed7e69021d8da65e887b160c3b7a1eb80c1e5d19f018710cefb79bdf3",
+    "hdl/vhdl/synchronous-fifo/fifo.vhd": "7e5a8c204677ba4d3a48524e81f893d43dd4a6f7a034332eea3443e62b146e1c",
+    "hdl/vhdl/synchronous-fifo/fifo_count.vhd": "89eaecf8f633abbe2d1b0aec14114976b51bca1481c7045c8aeae6aa34aa213b",
+    "hdl/vhdl/synchronous-fifo/fifo_ram.vhd": "2a5910092f3a7caa48d283726054b1d9457a4da61582b7d7a2229a2744f0d2a0",
+    "labs/vhdl-testbenches/lab.toml": "1b67ae007658176af436d4ae92742f07a8b8f078bae7cc3770f9cd19782ea31e",
+    "tb/vhdl-testbenches/fifo_bench.vhd": "0cdcc7bd393da7806fe10706bf501daf90f4ff8e41b669526b2873fa20e9632f",
+    "tb/vhdl-testbenches/fifo_script.vhd": "6bbaac370f967da1e2c21662d57f2920c020d69e946c9e057dad7adf354202b9",
+    "tb/vhdl-testbenches/late_clock.vhd": "e46667179bb8751466b68e0f69030e3fd661fcec5981c6052c67ec4013cde063",
+    "tb/vhdl-testbenches/script.txt": "791e538535a46afede4c9b5a4b2bed45d42815d202b4f8f8d53cd79e08b34ca4"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "nvc": "1.23.1"
+  },
+  "date": "2026-12-31"
+}
