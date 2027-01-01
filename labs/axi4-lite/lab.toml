@@ -1,0 +1,84 @@
+[[design]]
+top = "axil_timer"
+sv = [
+  "hdl/sv/axi4-lite/axil_port.sv",
+  "hdl/sv/apb-registers/timer_registers.sv",
+  "hdl/sv/apb-registers/timer_core.sv",
+  "hdl/sv/axi4-lite/axil_timer.sv",
+]
+vhdl = [
+  "hdl/vhdl/axi4-lite/axil_port.vhd",
+  "hdl/vhdl/apb-registers/timer_registers.vhd",
+  "hdl/vhdl/apb-registers/timer_core.vhd",
+  "hdl/vhdl/axi4-lite/axil_timer.vhd",
+]
+equivalence = true
+test = "tb/axi4-lite/test_axil_timer.py"
+data = [
+  "tb/axi4-lite/axil_agent.py",
+  "tb/uvm-register-layer/register_layer.py",
+  "tb/register-models/timer.toml",
+  "tb/apb-verification-component/apb_vc/__init__.py",
+  "tb/apb-verification-component/apb_vc/agent.py",
+  "tb/apb-verification-component/apb_vc/checker.py",
+  "tb/apb-verification-component/apb_vc/config.py",
+  "tb/apb-verification-component/apb_vc/item.py",
+  "tb/apb-verification-component/apb_vc/parts.py",
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the protection bits and the upper bits of a write reach no register" },
+]
+bugs = [
+  { language = "sv", files = [
+    "hdl/bugs/axi4-lite/early_response.sv",
+    "hdl/sv/apb-registers/timer_registers.sv",
+    "hdl/sv/apb-registers/timer_core.sv",
+    "hdl/sv/axi4-lite/axil_timer.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/bugs/axi4-lite/early_response.vhd",
+    "hdl/vhdl/apb-registers/timer_registers.vhd",
+    "hdl/vhdl/apb-registers/timer_core.vhd",
+    "hdl/vhdl/axi4-lite/axil_timer.vhd",
+  ] },
+  { language = "sv", files = [
+    "hdl/bugs/axi4-lite/short_response.sv",
+    "hdl/sv/apb-registers/timer_registers.sv",
+    "hdl/sv/apb-registers/timer_core.sv",
+    "hdl/sv/axi4-lite/axil_timer.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/bugs/axi4-lite/short_response.vhd",
+    "hdl/vhdl/apb-registers/timer_registers.vhd",
+    "hdl/vhdl/apb-registers/timer_core.vhd",
+    "hdl/vhdl/axi4-lite/axil_timer.vhd",
+  ] },
+  { language = "sv", files = [
+    "hdl/bugs/axi4-lite/lost_address.sv",
+    "hdl/sv/apb-registers/timer_registers.sv",
+    "hdl/sv/apb-registers/timer_core.sv",
+    "hdl/sv/axi4-lite/axil_timer.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/bugs/axi4-lite/lost_address.vhd",
+    "hdl/vhdl/apb-registers/timer_registers.vhd",
+    "hdl/vhdl/apb-registers/timer_core.vhd",
+    "hdl/vhdl/axi4-lite/axil_timer.vhd",
+  ] },
+  { language = "sv", files = [
+    "hdl/bugs/axi4-lite/replaced_read.sv",
+    "hdl/sv/apb-registers/timer_registers.sv",
+    "hdl/sv/apb-registers/timer_core.sv",
+    "hdl/sv/axi4-lite/axil_timer.sv",
+  ] },
+  { language = "vhdl", files = [
+    "hdl/bugs/axi4-lite/replaced_read.vhd",
+    "hdl/vhdl/apb-registers/timer_registers.vhd",
+    "hdl/vhdl/apb-registers/timer_core.vhd",
+    "hdl/vhdl/axi4-lite/axil_timer.vhd",
+  ] },
+]
+proof = [
+  "formal/axi4-lite/port.sby",
+  "formal/axi4-lite/port_psl.sby",
+]

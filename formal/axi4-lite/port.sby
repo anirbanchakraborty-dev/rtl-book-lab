@@ -1,0 +1,15 @@
+# The port keeps the rules of the answer channels, and every request gets its own answer in turn.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal axil_port.sv axil_channel.sv port_proof.sv
+prep -top port_proof
+
+[files]
+../../hdl/sv/axi4-lite/axil_port.sv
+axil_channel.sv
+port_proof.sv

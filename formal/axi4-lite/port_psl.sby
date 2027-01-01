@@ -1,0 +1,17 @@
+# The VHDL port under the same rules, written in PSL.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+exec -expect-return 0 -- python3 psl_rules.py port_proof axil_port.vhd axil_channel.vhd port_proof.vhd
+read -formal port_proof.v
+prep -top port_proof
+
+[files]
+../../tools/psl_rules.py
+../../hdl/vhdl/axi4-lite/axil_port.vhd
+axil_channel.vhd
+port_proof.vhd
