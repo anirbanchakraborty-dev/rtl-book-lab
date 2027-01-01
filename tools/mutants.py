@@ -90,6 +90,8 @@ def plant(files, top, number, seed, folder):
     )
     mutants = []
     for line in (folder / "list.txt").read_text().splitlines():
+        if re.search(r"-port .?(RD_EN|RD_ARST|RD_SRST)\b", line):
+            continue  # the read port of this memory has no enable and no reset
         options, _, places = line.removeprefix("mutate ").partition(" -src ")
         mutants.append(Mutant(len(mutants) + 1, options, source_line(options, places)))
     script = ["read_rtlil good.il"]

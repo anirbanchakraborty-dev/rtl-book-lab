@@ -32,6 +32,7 @@ ROOT = lab.ROOT
 STAGES = ["lint", "sim", "bug", "bench", "coverage", "synth", "ram", "gates", "equiv", "proof", "timing", "mutants", "judge"]
 SLOW = {"equiv", "proof", "timing", "mutants", "judge"}
 LIMIT = 900  # seconds before one tool is given up on
+LONG = 7200  # for the mutants, whose number the reader may raise
 VERSION = {
     "verilator": ["verilator", "--version"],
     "icarus": ["iverilog", "-V"],
@@ -70,7 +71,7 @@ class Lab:
         path.mkdir(parents=True)
         return path
 
-    def tool(self, command, folder, cwd=ROOT):
+    def tool(self, command, folder, cwd=ROOT, limit=LIMIT):
         """Run one command, keep its output, and return (passed, output)."""
         self.used.add(command[0])
         try:
@@ -82,13 +83,13 @@ class Lab:
                 stderr=subprocess.STDOUT,
                 text=True,
                 errors="replace",
-                timeout=LIMIT,
+                timeout=limit,
             )
             passed, output = done.returncode == 0, done.stdout
         except FileNotFoundError:
             passed, output = False, f"{command[0]} is not installed\n"
         except subprocess.TimeoutExpired:
-            passed, output = False, f"{command[0]} ran for more than {LIMIT} s\n"
+            passed, output = False, f"{command[0]} ran for more than {limit} s\n"
         with open(folder / "log.txt", "a") as log:
             log.write("$ " + " ".join(str(part) for part in command) + "\n" + output)
         return passed, output
@@ -716,7 +717,7 @@ def mutants(run, design):
 
     def job():
         folder = run.workspace(design.folder, "mutants")
-        passed, output = run.tool([sys.executable, ROOT / "tools" / "mutants.py", run.folder, design.label, folder], folder)
+        passed, output = run.tool([sys.executable, ROOT / "tools" / "mutants.py", run.folder, design.label, folder], folder, limit=LONG)
         counts = re.search(r"^\d+ mutants: \d+ found, (\d+) missed, .*$", output, re.MULTILINE)
         if not passed or not counts:
             return False, output

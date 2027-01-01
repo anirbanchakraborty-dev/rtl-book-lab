@@ -12,7 +12,7 @@
     "tb/mutation-testing/test_first.py": "be776610e20aacd43cf2d7b46788a429316c5ff258868247042bfec2299489a5",
     "tb/mutation-testing/test_second.py": "d50324df378d65c85d67e11ab39e3931d2889ccce5e950e5d73c792add89ff8b",
     "tb/synchronous-fifo/test_fifo.py": "d545e34426bf71e4e45ded7296ebc2f91aa64a306c2238d30a1a3d1556a0bf0a",
-    "tools/mutants.py": "d253dc671414b60ea4b237746ccf1dd14a8cbe5474ddf30c7d11811ccfd99e6b"
+    "tools/mutants.py": "f35548b1932c14130b360af5919f351ab1a04d65701a11680f12273a37f1616a"
   },
   "tools": {
     "ghdl": "6.1.0",
@@ -21,5 +21,5 @@
     "verilator": "5.054",
     "yosys": "0.72"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }
