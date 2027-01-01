@@ -1,0 +1,46 @@
+title = "apb_uart: a UART behind an APB port, in SystemVerilog and VHDL"
+
+# listing:questions
+[[question]]
+text = "Is the source free of warnings?"
+needs = ["^lint .*apb_uart verilator", "^lint .*apb_uart nvc", "^lint .*apb_uart ghdl"]
+
+[[question]]
+text = "Do the tests pass, and is the plan complete?"
+needs = ["^sim .*apb_uart verilator", "^sim .*apb_uart icarus", "^sim .*apb_uart nvc", "^sim .*apb_uart ghdl"]
+
+[[question]]
+text = "Does it work at the speed that it has after the reset?"
+needs = ["^sim .*first_speed verilator", "^sim .*first_speed icarus", "^sim .*first_speed nvc", "^sim .*first_speed ghdl"]
+
+[[question]]
+text = "Do the tests still find a fault?"
+needs = ["^bug .* lost_on_read.sv", "^bug .* lost_on_read.vhd"]
+
+[[question]]
+text = "Do the proofs hold?"
+needs = ["^proof .* port.sby: proved", "^proof .* receive_queue.sby: proved", "^proof .* ticks.sby: proved"]
+
+[[question]]
+text = "Are the two languages the same circuit?"
+needs = ["^equiv "]
+
+[[question]]
+text = "Do the gates pass the tests?"
+lab = "gate-level-simulation"
+needs = ["^gates .* sv: ", "^gates .* vhdl: ", "^gates .* sv ice40: ", "^gates .* vhdl ice40: "]
+
+[[question]]
+text = "Is it fast enough?"
+needs = ["^timing .* sv", "^timing .* vhdl"]
+# end:questions
+
+# listing:open
+[[open]]
+what = "the time at which the inputs arrive"
+why = "The timing covers paths between flip-flops. What surrounds the block decides the rest."
+
+[[open]]
+what = "a change of speed while a byte is on the line"
+why = "No test does it. A program should wait until STATUS says that the line is quiet."
+# end:open

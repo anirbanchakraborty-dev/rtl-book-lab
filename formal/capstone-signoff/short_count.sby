@@ -1,0 +1,19 @@
+# A counter with four working bits: the search must find a divisor that it never reaches.
+[options]
+mode bmc
+depth 20
+expect fail
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal short_count.sv
+hierarchy; proc
+expose uart_ticks/count
+read -formal ticks_proof.sv
+prep -top ticks_proof
+
+[files]
+../../hdl/bugs/capstone-signoff/short_count.sv
+ticks_proof.sv

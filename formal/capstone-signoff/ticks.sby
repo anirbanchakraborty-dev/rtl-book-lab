@@ -1,0 +1,18 @@
+# The distance between two ticks, for every divisor.
+[options]
+mode prove
+depth 1
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal uart_ticks.sv
+hierarchy; proc
+expose uart_ticks/count
+read -formal ticks_proof.sv
+prep -top ticks_proof
+
+[files]
+../../hdl/sv/uart/uart_ticks.sv
+ticks_proof.sv
