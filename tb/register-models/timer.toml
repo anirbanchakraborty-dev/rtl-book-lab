@@ -1,0 +1,44 @@
+# The registers of the timer. `signal` is where a field is kept inside the design.
+
+name = "timer"
+
+# listing:control
+[[register]]
+name = "CONTROL"
+address = 0x00
+fields = [
+  { name = "enable", bits = [0, 0], access = "RW", reset = 0, signal = "registers.enable" },
+  { name = "irq_enable", bits = [1, 1], access = "RW", reset = 0, signal = "registers.irq_enable" },
+]
+# end:control
+
+[[register]]
+name = "PERIOD"
+address = 0x04
+fields = [
+  { name = "period", bits = [15, 0], access = "RW", reset = 0xffff, signal = "registers.period" },
+]
+
+# listing:count
+[[register]]
+name = "COUNT"
+address = 0x08
+changes = true # by the hardware, at any time
+fields = [
+  { name = "count", bits = [15, 0], access = "RO", reset = 0xffff },
+]
+
+[[register]]
+name = "STATUS"
+address = 0x0c
+fields = [
+  { name = "expired", bits = [0, 0], access = "W1C", reset = 0, signal = "registers.expired" },
+]
+# end:count
+
+[[register]]
+name = "IDENT"
+address = 0x10
+fields = [
+  { name = "ident", bits = [31, 0], access = "RO", reset = 0x54494d31 },
+]

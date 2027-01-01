@@ -1,0 +1,33 @@
+{
+  "files": {
+    "hdl/bugs/register-models/missing_bit.sv": "0ff0cddb0997d899d5cf570d5872cc89102d8c2c3b09704cc76b405bde41f649",
+    "hdl/bugs/register-models/missing_bit.vhd": "0f3d5c4a260ca29691ee5eb992907940d581410a550ade85f79aae3ee04ef97a",
+    "hdl/bugs/register-models/swapped_bytes.sv": "d84064a82d130fe2989f85fa42467d81222d47a944447fd20bb9bbe55ddb85b4",
+    "hdl/bugs/register-models/swapped_bytes.vhd": "a9ad073cef3bb509d82afb0ef01f061eab63e60a4833a32ca00b71994b510822",
+    "hdl/bugs/register-models/two_registers.sv": "f73d9d425c2c81c9745cce377d85db3d9469a8a9c02c4b4511f8f40bd0599ec7",
+    "hdl/bugs/register-models/two_registers.vhd": "595afe780200b1594f769205438a60237bd6c556f4098ecacd1ce681c403ba92",
+    "hdl/bugs/register-models/wrong_reset.sv": "a82731157a27a25047abcba52b1b435d87a048c786a21eb25029cb83c18f8748",
+    "hdl/bugs/register-models/wrong_reset.vhd": "f9baade13835377396526bcd732794a0cf69e9b18e526ed999e06e0b109490a5",
+    "hdl/sv/apb-registers/apb_port.sv": "a88331e7a34f9ad01c06f504b0b604f5560827bee6bd9c91257bd6717b5dea01",
+    "hdl/sv/apb-registers/apb_timer.sv": "730da1b931ccd2198e6e8b3164ffb266d295c4ff08ac41aa673586c1af43d168",
+    "hdl/sv/apb-registers/timer_core.sv": "971a66e8919957d37256d4f31e3ac02386906d2604e0191ce67870b7163f59ce",
+    "hdl/sv/apb-registers/timer_registers.sv": "ede0569456891b05f741aab7da3220c367c8e389926fed4f5f096e4a05f6c49a",
+    "hdl/vhdl/apb-registers/apb_port.vhd": "1658ad40d2d49ac6eb23c7a7f906e926569756b5e88d9307201288ea947cdb41",
+    "hdl/vhdl/apb-registers/apb_timer.vhd": "1ac97922bd7b944ad095c444af3c7b29fc86c92105e297339205aa82c2a9f8d2",
+    "hdl/vhdl/apb-registers/timer_core.vhd": "25eb0d1f31b4ca41ed847e93735d7f4487f7b771220f3e16ac89e30b9828af13",
+    "hdl/vhdl/apb-registers/timer_registers.vhd": "ccf65a58124a7452d9251210687470ac46fa0c9fd27232e6cc5e41796181949b",
+    "labs/register-models/lab.toml": "26c62ff38f418ff505f3a70d16b51b5c6c5b5cd5f0a19435b6e8584c601d43e8",
+    "tb/apb-registers/apb_agent.py": "95a7271dad822b8f3c3689724017076bb12589e2994838f88535a777635a2b42",
+    "tb/register-models/export.py": "b667b5224a31887c3ca27ef8ff38f8d8916c02e4213a3999aba02bb3b92204df",
+    "tb/register-models/register_model.py": "73bee75587b3886975aceaf0df4d4ea95883a6e05eab5ccaa2757057ed4fe524",
+    "tb/register-models/test_timer_registers.py": "f463000217b7c6183cac34a854f2fb169f17768ced13a6e4c0456e9562e8df07",
+    "tb/register-models/timer.toml": "d871cdee32c2c3568449ecbd5106c8bd2ed6fa8184862d05b5cf23e44a0864a3"
+  },
+  "tools": {
+    "ghdl": "6.1.0",
+    "icarus": "13.0",
+    "nvc": "1.23.1",
+    "verilator": "5.054"
+  },
+  "date": "2026-12-31"
+}
