@@ -1,6 +1,6 @@
 # An Arithmetic Logic Unit
 
-`alu8_separate` and `alu8` are two 8-bit arithmetic logic units with the same ports and the same behaviour. A 4-bit code chooses one of ten operations: add, subtract, AND, OR, XOR, three shifts and two comparisons. Both report whether the result is zero or negative, and an addition or a subtraction also reports its carry and its signed overflow. A code that names no operation gives 0. `alu8_separate` writes each operation on its own, and `alu8` uses one adder for the sum, the difference and both comparisons.
+`alu8_separate` and `alu8` are two 8-bit arithmetic logic units with the same ports and the same behavior. A 4-bit code chooses one of ten operations: add, subtract, AND, OR, XOR, three shifts and two comparisons. Both report whether the result is zero or negative, and an addition or a subtraction also reports its carry and its signed overflow. A code that names no operation gives 0. `alu8_separate` writes each operation on its own, and `alu8` uses one adder for the sum, the difference and both comparisons.
 
 One test serves both units. It first tries 2,000 random inputs, which finds most mistakes at once, and then all 1,048,576 combinations of the code and the two numbers.
 

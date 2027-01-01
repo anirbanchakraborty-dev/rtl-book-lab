@@ -6,7 +6,7 @@ The lab calculates with signed numbers and with fractions, in SystemVerilog and 
 | --- | --- |
 | `average` | gives the average of two signed numbers, rounded down, without losing the carry of their sum |
 | `round_saturate` | takes a number with 14 fraction bits to the nearest one with 7, and holds it at the limits of eight bits |
-| `library_round` | does the same with the VHDL package `fixed_pkg`, which rounds a tie to the even neighbour |
+| `library_round` | does the same with the VHDL package `fixed_pkg`, which rounds a tie to the even neighbor |
 | `fixed_mac` | adds up products of two numbers with 7 fraction bits, keeps the exact sum and gives its rounded value |
 
 `library_round` is there for the comparison, so the lab simulates it and does not synthesize it.
