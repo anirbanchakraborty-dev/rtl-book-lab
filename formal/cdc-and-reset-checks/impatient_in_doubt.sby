@@ -1,0 +1,28 @@
+# With doubt, the impatient clear breaks them.
+[options]
+mode bmc
+multiclock on
+depth 16
+expect fail
+
+[engines]
+abc bmc3
+
+[script]
+read -formal synchronizer.sv
+read -formal bitwise_crossing.sv
+read -formal gray_counter.sv
+read -formal async_fifo.sv
+read -formal impatient.sv
+read -formal reset_time.sv
+read -formal old_words.sv
+prep -top old_words
+
+[files]
+synchronizer.sv
+../../hdl/sv/clock-domain-crossing/bitwise_crossing.sv
+../../hdl/sv/asynchronous-fifo/gray_counter.sv
+../../hdl/sv/asynchronous-fifo/async_fifo.sv
+../../hdl/bugs/cdc-and-reset-checks/impatient.sv
+reset_time.sv
+old_words.sv

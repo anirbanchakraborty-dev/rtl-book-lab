@@ -1,0 +1,15 @@
+# The code changes in at most one bit.
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal gray_counter.sv
+read -formal gray_steps.sv
+prep -top gray_steps
+
+[files]
+../../hdl/sv/asynchronous-fifo/gray_counter.sv
+gray_steps.sv

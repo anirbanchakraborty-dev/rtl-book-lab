@@ -1,0 +1,23 @@
+# With doubt, a binary number breaks them.
+[options]
+mode prove
+multiclock on
+expect fail
+
+[engines]
+abc pdr
+
+[script]
+read -formal synchronizer.sv
+read -formal bitwise_crossing.sv
+read -formal binary_count.sv
+read -formal reset_time.sv
+read -formal total_shown.sv
+prep -top total_shown
+
+[files]
+synchronizer.sv
+../../hdl/sv/clock-domain-crossing/bitwise_crossing.sv
+../../hdl/bugs/cdc-and-reset-checks/binary_count.sv
+reset_time.sv
+total_shown.sv

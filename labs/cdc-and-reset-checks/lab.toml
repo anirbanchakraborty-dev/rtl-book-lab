@@ -1,0 +1,248 @@
+[[design]]
+top = "clearable_fifo"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/asynchronous-fifo/async_fifo.sv",
+  "hdl/sv/cdc-and-reset-checks/clearable_fifo.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/asynchronous-fifo/async_fifo.vhd",
+  "hdl/vhdl/cdc-and-reset-checks/clearable_fifo.vhd",
+]
+test = "tb/cdc-and-reset-checks/test_clear.py"
+equivalence = true
+proof = [
+  "formal/cdc-and-reset-checks/gray_steps.sby",
+  "formal/cdc-and-reset-checks/binary_steps.sby",
+  "formal/cdc-and-reset-checks/short_reset.sby",
+  "formal/cdc-and-reset-checks/binary_unnoticed.sby",
+  "formal/cdc-and-reset-checks/binary_in_doubt.sby",
+  "formal/cdc-and-reset-checks/total_in_doubt.sby",
+  "formal/cdc-and-reset-checks/fifo_in_doubt.sby",
+  "formal/cdc-and-reset-checks/binary_fifo.sby",
+  "formal/cdc-and-reset-checks/impatient_unnoticed.sby",
+  "formal/cdc-and-reset-checks/impatient_in_doubt.sby",
+  "formal/cdc-and-reset-checks/clear_in_doubt.sby",
+]
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the top bit of each pointer is used only in its Gray code" },
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/asynchronous-fifo/async_fifo.sv",
+  "hdl/bugs/cdc-and-reset-checks/one_side.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/asynchronous-fifo/async_fifo.vhd",
+  "hdl/bugs/cdc-and-reset-checks/one_side.vhd",
+]
+
+[[design]]
+top = "count_crossing"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/cdc-and-reset-checks/count_crossing.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/cdc-and-reset-checks/count_crossing.vhd",
+]
+test = "tb/cdc-and-reset-checks/test_count.py"
+equivalence = true
+waivers = [{ check = "PINCONNECTEMPTY", reason = "the binary number of the counter isn't needed" }]
+
+# Both designs pass the ordinary tests, although they are not safe.
+[[design]]
+name = "binary count"
+top = "count_crossing"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/bugs/cdc-and-reset-checks/binary_count.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/bugs/cdc-and-reset-checks/binary_count.vhd",
+]
+test = "tb/cdc-and-reset-checks/test_count.py"
+synthesis = false
+waivers = [
+  { check = "DECLFILENAME", reason = "the planted fault keeps the module's name in a file of its own" },
+]
+
+[[design]]
+name = "impatient clear"
+top = "clearable_fifo"
+sv = [
+  "hdl/sv/clock-domain-crossing/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/asynchronous-fifo/async_fifo.sv",
+  "hdl/bugs/cdc-and-reset-checks/impatient.sv",
+]
+vhdl = [
+  "hdl/vhdl/clock-domain-crossing/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/asynchronous-fifo/async_fifo.vhd",
+  "hdl/bugs/cdc-and-reset-checks/impatient.vhd",
+]
+test = "tb/cdc-and-reset-checks/test_clear.py"
+synthesis = false
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the top bit of each pointer is used only in its Gray code" },
+  { check = "DECLFILENAME", reason = "the planted fault keeps the module's name in a file of its own" },
+]
+
+# The same designs again, with a synchronizer that is sometimes in doubt.
+# listing:doubt
+[[design]]
+name = "count in doubt"
+top = "count_crossing"
+sv = [
+  "tb/cdc-and-reset-checks/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/cdc-and-reset-checks/count_crossing.sv",
+]
+vhdl = [
+  "tb/cdc-and-reset-checks/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/cdc-and-reset-checks/count_crossing.vhd",
+]
+test = "tb/cdc-and-reset-checks/test_count.py"
+synthesis = false
+# end:doubt
+waivers = [
+  { check = "PINCONNECTEMPTY", reason = "the binary number of the counter isn't needed" },
+  { check = "BLKSEQ", reason = "the doubt is worked out within one clock edge, for simulation only" },
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "tb/cdc-and-reset-checks/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/bugs/cdc-and-reset-checks/binary_count.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "tb/cdc-and-reset-checks/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/bugs/cdc-and-reset-checks/binary_count.vhd",
+]
+
+[[design]]
+name = "clear in doubt"
+top = "clearable_fifo"
+sv = [
+  "tb/cdc-and-reset-checks/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/asynchronous-fifo/async_fifo.sv",
+  "hdl/sv/cdc-and-reset-checks/clearable_fifo.sv",
+]
+vhdl = [
+  "tb/cdc-and-reset-checks/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/asynchronous-fifo/async_fifo.vhd",
+  "hdl/vhdl/cdc-and-reset-checks/clearable_fifo.vhd",
+]
+test = "tb/cdc-and-reset-checks/test_clear.py"
+synthesis = false
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the top bit of each pointer is used only in its Gray code" },
+  { check = "BLKSEQ", reason = "the doubt is worked out within one clock edge, for simulation only" },
+]
+
+[[design.bugs]]
+language = "sv"
+files = [
+  "tb/cdc-and-reset-checks/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/asynchronous-fifo/async_fifo.sv",
+  "hdl/bugs/cdc-and-reset-checks/impatient.sv",
+]
+
+[[design.bugs]]
+language = "vhdl"
+files = [
+  "tb/cdc-and-reset-checks/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/asynchronous-fifo/async_fifo.vhd",
+  "hdl/bugs/cdc-and-reset-checks/impatient.vhd",
+]
+
+[[design]]
+name = "fifo in doubt"
+top = "async_fifo"
+sv = [
+  "tb/cdc-and-reset-checks/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/sv/asynchronous-fifo/gray_counter.sv",
+  "hdl/sv/asynchronous-fifo/async_fifo.sv",
+]
+vhdl = [
+  "tb/cdc-and-reset-checks/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/vhdl/asynchronous-fifo/gray_counter.vhd",
+  "hdl/vhdl/asynchronous-fifo/async_fifo.vhd",
+]
+test = "tb/cdc-and-reset-checks/test_order.py"
+data = ["tb/asynchronous-fifo/test_async_fifo.py", "tools/crossings.py"]
+synthesis = false
+waivers = [
+  { check = "UNUSEDSIGNAL", reason = "the top bit of each pointer is used only in its Gray code" },
+  { check = "BLKSEQ", reason = "the doubt is worked out within one clock edge, for simulation only" },
+]
+
+# Binary pointers, and still nothing is lost.
+[[design]]
+name = "binary fifo in doubt"
+top = "async_fifo"
+sv = [
+  "tb/cdc-and-reset-checks/synchronizer.sv",
+  "hdl/sv/clock-domain-crossing/bitwise_crossing.sv",
+  "hdl/bugs/asynchronous-fifo/gray_counter.sv",
+  "hdl/bugs/asynchronous-fifo/async_fifo.sv",
+]
+vhdl = [
+  "tb/cdc-and-reset-checks/synchronizer.vhd",
+  "hdl/vhdl/clock-domain-crossing/bitwise_crossing.vhd",
+  "hdl/bugs/asynchronous-fifo/gray_counter.vhd",
+  "hdl/bugs/asynchronous-fifo/async_fifo.vhd",
+]
+test = "tb/cdc-and-reset-checks/test_order.py"
+data = ["tb/asynchronous-fifo/test_async_fifo.py"]
+synthesis = false
+waivers = [
+  { check = "BLKSEQ", reason = "the doubt is worked out within one clock edge, for simulation only" },
+  { check = "UNUSEDSIGNAL", reason = "the planted fault leaves the top bit of the binary pointers unread" },
+]

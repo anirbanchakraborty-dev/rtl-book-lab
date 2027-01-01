@@ -1,0 +1,24 @@
+# The total is right although every crossing bit may be late.
+[options]
+mode prove
+multiclock on
+
+[engines]
+abc pdr
+
+[script]
+read -formal synchronizer.sv
+read -formal bitwise_crossing.sv
+read -formal gray_counter.sv
+read -formal count_crossing.sv
+read -formal reset_time.sv
+read -formal total_shown.sv
+prep -top total_shown
+
+[files]
+synchronizer.sv
+../../hdl/sv/clock-domain-crossing/bitwise_crossing.sv
+../../hdl/sv/asynchronous-fifo/gray_counter.sv
+../../hdl/sv/cdc-and-reset-checks/count_crossing.sv
+reset_time.sv
+total_shown.sv

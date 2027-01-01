@@ -1,0 +1,16 @@
+# A counter that hands out its binary number breaks the rule.
+[options]
+mode prove
+expect fail
+
+[engines]
+abc pdr
+
+[script]
+read -formal gray_counter.sv
+read -formal gray_steps.sv
+prep -top gray_steps
+
+[files]
+../../hdl/bugs/asynchronous-fifo/gray_counter.sv
+gray_steps.sv

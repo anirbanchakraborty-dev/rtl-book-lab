@@ -1,0 +1,25 @@
+# The FIFO compares its pointers only for being equal, so it bears binary ones.
+[options]
+mode bmc
+multiclock on
+depth 24
+
+[engines]
+abc bmc3
+
+[script]
+read -formal synchronizer.sv
+read -formal bitwise_crossing.sv
+read -formal gray_counter.sv
+read -formal async_fifo.sv
+read -formal reset_time.sv
+read -formal long_reset.sv
+prep -top long_reset
+
+[files]
+synchronizer.sv
+../../hdl/sv/clock-domain-crossing/bitwise_crossing.sv
+../../hdl/bugs/asynchronous-fifo/gray_counter.sv
+../../hdl/bugs/asynchronous-fifo/async_fifo.sv
+reset_time.sv
+long_reset.sv

@@ -1,0 +1,27 @@
+# Clearing the FIFO is safe although every crossing bit may be late.
+[options]
+mode bmc
+multiclock on
+depth 16
+
+[engines]
+abc bmc3
+
+[script]
+read -formal synchronizer.sv
+read -formal bitwise_crossing.sv
+read -formal gray_counter.sv
+read -formal async_fifo.sv
+read -formal clearable_fifo.sv
+read -formal reset_time.sv
+read -formal old_words.sv
+prep -top old_words
+
+[files]
+synchronizer.sv
+../../hdl/sv/clock-domain-crossing/bitwise_crossing.sv
+../../hdl/sv/asynchronous-fifo/gray_counter.sv
+../../hdl/sv/asynchronous-fifo/async_fifo.sv
+../../hdl/sv/cdc-and-reset-checks/clearable_fifo.sv
+reset_time.sv
+old_words.sv
