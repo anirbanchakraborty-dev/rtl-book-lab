@@ -3,6 +3,9 @@
 #include <chrono>
 #include <zlib.h>
 
+// With the block the compiler compares each function with its prototype in the header.
+extern "C" {
+
 // listing:message
 int crc_of(const svOpenArrayHandle message) {
   const auto bytes = static_cast<const Bytef*>(svGetArrayPtr(message));
@@ -19,3 +22,5 @@ int microseconds() {
   const auto now = std::chrono::steady_clock::now().time_since_epoch();
   return int(std::chrono::duration_cast<std::chrono::microseconds>(now).count());
 }
+
+}  // extern "C"

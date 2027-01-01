@@ -13,7 +13,7 @@
     "tb/reference-models-in-c/crc_tb.sv": "855112e179e3d4320d360552117d926ff7f3cff95144d22bb071fd9468fc51c7",
     "tb/reference-models-in-c/crc_tester.sv": "00c5287d7c19d40e9088cc72136813daab3b99a05aa14dd06966fc5497cf5ebd",
     "tb/reference-models-in-c/crc_tester.vhd": "548ae6f8e26997c5b89d5f21cdb30566d7177acfb6cd2b7d1f65b854d3cef597",
-    "tb/reference-models-in-c/crossing.cpp": "8973e16ed41d7a44e5940b8da8fd52a77b259adf59dab1784e1f2dd7d18dfccf",
+    "tb/reference-models-in-c/crossing.cpp": "68cf66e2c6c5b44c9c855e527c8a66d15fe3b585668663fe9f422e2da07887c0",
     "tb/reference-models-in-c/crossing_tb.sv": "eb080a271d67f99550585981c4bba420093e3bd76d46224963e5ba36a60cdcf1",
     "tb/reference-models-in-c/test_crc32.py": "277e7f270483b66caf58e094a6111bb619dbc8b9bef0e25943c374b7c3158efa"
   },
@@ -25,5 +25,5 @@
     "verilator": "5.054",
     "yosys": "0.72"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }
