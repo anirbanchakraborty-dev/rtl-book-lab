@@ -20,6 +20,7 @@ module fifo #(
   logic [WIDTH-1:0] mem[DEPTH];
   logic [ADDR_BITS:0] wr_ptr, rd_ptr;
   logic write, read;
+  logic [7:0] alone;
 
   assign count     = wr_ptr - rd_ptr;
   assign in_ready  = !count[ADDR_BITS];
@@ -30,7 +31,6 @@ module fifo #(
   assign read      = out_valid && out_ready;
 
   // How long a single word has been waiting for company, up to 128 cycles.
-  logic [7:0] alone;
   always_ff @(posedge clk) begin
     if (rst || count != 1 || read) alone <= '0;
     else if (!alone[7]) alone <= alone + 1'b1;

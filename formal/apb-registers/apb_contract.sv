@@ -16,6 +16,9 @@ module apb_contract #(
     input logic        pslverr
 );
 
+  // The register `waited` counts to 255 and then starts again.
+  if (LIMIT > 255) $error("LIMIT has to be 255 or less");
+
   // listing:rules
   logic        after_reset = 1'b0;
   logic        unfinished = 1'b0;

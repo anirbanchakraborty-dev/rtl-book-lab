@@ -30,7 +30,9 @@ module fuzz_tb;
     pstrb  = '1;
     @(negedge clk);
     penable = 1'b1;
-    do @(negedge clk); while (!pready);
+    #1;
+    while (!pready) @(negedge clk) #1;
+    @(negedge clk);
     psel    = 1'b0;
     penable = 1'b0;
   endtask

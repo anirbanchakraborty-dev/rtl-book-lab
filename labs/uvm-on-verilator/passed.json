@@ -8,7 +8,7 @@
     "hdl/sv/synchronous-fifo/fifo_ram.sv": "67e6e7d804d1d33ef845812f4d51cee185bfc23b90a8c283a779d1e3056fa4af",
     "labs/uvm-on-verilator/lab.toml": "cac6335e8fbdeb9f2396c02af460570f8268bce2008827413ed0eaffa1c849fd",
     "tb/layered-testbench/stream_if.sv": "7bd19fda94e327ef0fd736e6fefbd5555b140aba9931e492e8a21e2808bd4c19",
-    "tb/uvm-on-verilator/fifo_tests.sv": "7bb4d5b074153a0a8de9894c72e4a68e25cf417266f2e1560b4bf66ac8e33c43",
+    "tb/uvm-on-verilator/fifo_tests.sv": "4ab36adcb777507b6b6da32af62572a7b4c58d6cceff645ef325031f074d6da0",
     "tb/uvm-on-verilator/fifo_uvm_tb.sv": "4e99fe548de24cf608ddd49941a1f381051f63c1ce80cdcb1fb7d8c1145c748a",
     "tb/uvm-on-verilator/hello_tb.sv": "54f97b03a21e2c13ec89941cb206b98b0a6cc40c72c9bdaeeb2f7329ea0c4827"
   },
@@ -16,5 +16,5 @@
     "verilator": "5.054",
     "uvm": "656f20d"
   },
-  "date": "2026-12-25"
+  "date": "2027-01-01"
 }

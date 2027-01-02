@@ -22,7 +22,8 @@ architecture rtl of round_robin is
   signal streak                             : unsigned(3 downto 0);
 begin
 
-  -- The planted fault: after 16 words in a row an input is left out, even if it asks alone.
+  -- The planted fault: after 16 words in a row an input is left out. If it asks alone, there is
+  -- no grant, and the arbiter sends a word of 0 that no input has sent.
   allowed <= unsigned(req) and not last when streak = 15 else unsigned(req);
 
   -- Lines above the last winner come first. If none of them asks, all may.

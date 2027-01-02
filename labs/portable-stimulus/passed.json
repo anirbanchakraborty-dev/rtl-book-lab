@@ -32,16 +32,16 @@
     "tb/portable-stimulus/generated/c/pssc_mem_reg.h": "49cfe190e72c870c0a10bb3a61f493474831b004918f99272d0a0ab4a7c65dc2",
     "tb/portable-stimulus/generated/c/uart.c": "26e734991e88f61ecfd357b883ae411de346d1572fef8857820205cc7cf4336a",
     "tb/portable-stimulus/generated/c/uart.h": "c4a5c2fafa2fdd1eb503ddaad28b44b7189f516df43d4e1d0b7db52d69e59424",
-    "tb/portable-stimulus/generated/c/uart_regs.h": "cf8c9842867d01acec68eab99f6894e39a5e453f22bf0df8a393d3b07b173263",
+    "tb/portable-stimulus/generated/c/uart_regs.h": "8bf5a6897290ebc6ba363692ef48449b0ad78d8cd6a6d4c9e21ce31697f3f52d",
     "tb/portable-stimulus/generated/sv/pssc_reg_pkg.sv": "08a60055be9a1d7b3a647da07151a850358c2170cd5d9c0cfc808dbeef052742",
-    "tb/portable-stimulus/generated/sv/zsp_gen_pkg.sv": "1bcaac97eb51db964967b9e092cd85b5139a0221a9a57f015d802ede8e38ed00",
+    "tb/portable-stimulus/generated/sv/zsp_gen_pkg.sv": "13e316d0fc10e4db815127a5613030313eb05b67e0b54c4561d30fa8803aab15",
     "tb/portable-stimulus/generated/sv/zsp_rt_pkg.sv": "991c45238486ad5d5d1ae72bf4da8a1cc5ae29ef6b106e30476f9a64c9b2f9be",
     "tb/portable-stimulus/loop_bench.py": "7e7daa5c24896458c2df6e9b8ac1b7845aac9b6572402b15a2577f4465dd33d8",
     "tb/portable-stimulus/pssc-requirements.txt": "4fb7de28bae328036b4054080a3b3fd2c0dcf14c40aa597aa13422d4d63ea279",
     "tb/portable-stimulus/scenario_tb.sv": "16aed416fbb74dc894c6a4eebe2832f37d5834ba442cf239c6966bf551effe88",
     "tb/portable-stimulus/test_firmware.py": "d9b8bccb70fad1c4092fc882295fed1e67853967c4579d68eb25a56c587ea2e3",
     "tb/portable-stimulus/test_scenario.py": "b21b37cc2ea9aa10d4f1a6372195675b3f22b67d3ffb12e83907fd863180ec97",
-    "tb/portable-stimulus/uart.pss": "011e4f65ad4b479a0455a6d3d7d1b2efa3450667b60c5e7c6ef54da8bc3e6861",
+    "tb/portable-stimulus/uart.pss": "a907318dff804689795fadcb4efee5bf6c84636e4643f849e737adb52ccdc1c8",
     "tools/pssc.py": "50823af655a951a5e20e8e000242352ccd65ceb1b4a51b2ad48a7cd98a8620b8"
   },
   "tools": {
@@ -50,5 +50,5 @@
     "nvc": "1.23.1",
     "verilator": "5.054"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }

@@ -14,9 +14,9 @@ typedef union { uint32_t raw; struct {
     uint32_t lost         :  1;   /* [2:2] */
     uint32_t busy         :  1;   /* [3:3] */
     uint32_t unused_1     :  4;   /* [7:4] */
-    uint32_t to_send      :  5;   /* [12:8] */
+    uint32_t waiting      :  5;   /* [12:8] */
     uint32_t unused_2     :  3;   /* [15:13] */
-    uint32_t waiting      :  5;   /* [20:16] */
+    uint32_t to_send      :  5;   /* [20:16] */
     uint32_t unused_3     : 11;   /* [31:21] */
 }; } status_s;
 

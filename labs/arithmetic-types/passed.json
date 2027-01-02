@@ -15,7 +15,7 @@
     "hdl/sv/arithmetic-types/round_saturate.sv": "57864e368a05370bdd37cbe2a3045b39e382e9e2449b7a764a2339ddc02fc168",
     "hdl/vhdl/arithmetic-types/average.vhd": "c65cd88c62c47d6c01e6e6b7924e8fe5538f90dff88e9e30bbc2def73ef13185",
     "hdl/vhdl/arithmetic-types/fixed_mac.vhd": "5ff1bcf05b896b6592cf9a31135006fd06253f5b5f3acd137c744f832eafa245",
-    "hdl/vhdl/arithmetic-types/library_round.vhd": "9484135c785087280a9288dc09c7871fc41b4e2e82e0143043b2481a4b770ce3",
+    "hdl/vhdl/arithmetic-types/library_round.vhd": "b81590c0c8522594d571cf936ab17e550a9d0ed8e5dbc1449a4a21c9436eeeb5",
     "hdl/vhdl/arithmetic-types/round_saturate.vhd": "31d3180d886011a6c236602d8c07ac0478a6ea7b791e804537f11af37685b5b3",
     "labs/arithmetic-types/lab.toml": "bd443effe7b16052d9c700bafe0651d9b4458e1718524e560c12ca4543ba0ba9",
     "tb/arithmetic-types/test_average.py": "89959d731d05042ef98c8f6c4e5ad2ce53ab0c94091f85554d11ab42e265aa86",
@@ -31,5 +31,5 @@
     "verilator": "5.054",
     "yosys": "0.72"
   },
-  "date": "2026-12-24"
+  "date": "2027-01-01"
 }

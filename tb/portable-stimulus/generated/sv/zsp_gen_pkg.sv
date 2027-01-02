@@ -83,9 +83,9 @@ package zsp_gen_pkg;
     // ----- Register value layouts (packed structs). -----
     typedef struct packed {
       bit [10:0] unused_3;
-      bit [4:0] waiting;
-      bit [2:0] unused_2;
       bit [4:0] to_send;
+      bit [2:0] unused_2;
+      bit [4:0] waiting;
       bit [3:0] unused_1;
       bit busy;
       bit lost;
@@ -98,9 +98,9 @@ package zsp_gen_pkg;
     localparam reg_field_t STATUS_lost     = '{mask:64'h0000000000000004, shift:2};
     localparam reg_field_t STATUS_busy     = '{mask:64'h0000000000000008, shift:3};
     localparam reg_field_t STATUS_unused_1 = '{mask:64'h00000000000000f0, shift:4};
-    localparam reg_field_t STATUS_to_send  = '{mask:64'h0000000000001f00, shift:8};
+    localparam reg_field_t STATUS_waiting  = '{mask:64'h0000000000001f00, shift:8};
     localparam reg_field_t STATUS_unused_2 = '{mask:64'h000000000000e000, shift:13};
-    localparam reg_field_t STATUS_waiting  = '{mask:64'h00000000001f0000, shift:16};
+    localparam reg_field_t STATUS_to_send  = '{mask:64'h00000000001f0000, shift:16};
     localparam reg_field_t STATUS_unused_3 = '{mask:64'h00000000ffe00000, shift:21};
 
     // ----- Register-group classes. -----

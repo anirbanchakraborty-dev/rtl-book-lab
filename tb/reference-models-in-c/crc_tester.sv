@@ -37,7 +37,7 @@ module crc_tester #(
       if (in_valid) void'(crc_byte(model, int'(in_byte)));
       @(posedge clk);
       #1;
-      if (crc != crc_value(model)) begin
+      if (crc !== crc_value(model)) begin
         $fatal(1, "crc is %h, the model has %h", crc, crc_value(model));
       end
     end

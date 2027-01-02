@@ -3,7 +3,7 @@
     "hdl/bugs/queues-and-arrays/full_ignored.sv": "097cae6569b063dfe74d0d7b154cd40ed9dcdc252d07ea6f284c851c8c441a27",
     "hdl/bugs/uvm-config-factory/built_with_new.sv": "5e0c63cfbcaa90bbed9659fada7f9de10bcdacfb87f26c855bb689d0dac1aa39",
     "hdl/bugs/uvm-config-factory/silent_rule.sv": "4cfcdcc7099b5f3a30cecf2b808a3ece7f0509cb0351e4adfd4d04bf954f7779",
-    "hdl/bugs/uvm-config-factory/waits_for_company.sv": "b9f82ecb8f141d01c1fe1e97a6bf3cb3cb40b7441d2bbab4def2c0cc51b5f2ca",
+    "hdl/bugs/uvm-config-factory/waits_for_company.sv": "568633c5f9bc4e920c7a8727d46d90a0f41b122cc7913f74028612e172919f42",
     "hdl/bugs/uvm-config-factory/wrong_instance.sv": "400e43dddb806df7aea14f2479560aba1fde784cb8a0c3d357ae9069ae9f6a40",
     "hdl/bugs/uvm-config-factory/wrong_path.sv": "55b130e0e54a5466f9da3e72c78366148ab38900f9335d780f9fe8b5313a7864",
     "hdl/sv/synchronous-fifo/fifo.sv": "686d394c7b69d6c4ed506366adeafca1f5237e9ccc6e27fedeacef9b21e0f57e",
@@ -30,5 +30,5 @@
     "verilator": "5.054",
     "uvm": "656f20d"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }

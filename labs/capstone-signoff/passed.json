@@ -1,6 +1,6 @@
 {
   "files": {
-    "formal/apb-registers/apb_contract.sv": "6aab2d6c5671726549162a14395af073e884ef621d62feddc3e5ee83f69c975f",
+    "formal/apb-registers/apb_contract.sv": "6c3b8eec32a78b747f4c972203b4ceb44cf40a6af9c6b443d32854055797a1d0",
     "formal/capstone-signoff/short_count.sby": "9cd2438925323d34dcc28db90671e6d17b880bf24c839f3aa54b8b11bb65cac5",
     "formal/capstone-signoff/ticks.sby": "49f402aedcc11e91db3aceee226aa38d55a3c31d372fec471104800a7e458938",
     "formal/capstone-signoff/ticks_proof.sv": "713739b8a571dbd1072f46240410ff7df01d0e25ad79043c8bd80d74cbf27816",
@@ -65,5 +65,5 @@
     "verilator": "5.054",
     "yosys": "0.72"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }

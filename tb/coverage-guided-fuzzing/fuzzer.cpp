@@ -114,7 +114,7 @@ static long setting(const char* name, long normal) {
 
 extern "C" int next_list() {
   if (lists == 0) {
-    dice.seed(setting("SEED", 8));
+    dice.seed(setting("SEED", 7));
     limit = setting("LISTS", 3000);
     guided = !setting("BLIND", 0);
   }

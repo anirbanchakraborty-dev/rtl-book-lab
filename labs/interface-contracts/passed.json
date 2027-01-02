@@ -27,8 +27,8 @@
     "formal/interface-contracts/whole_proof.sv": "387c006a5656b3cfa4235e4b308ca8b6d250bd258c17b30c2863e2bbc886827c",
     "hdl/bugs/interface-contracts/offer_exchanged.sv": "38c620cc4e1e218f24b3a8d9718711cc3939dd51a07769a91ed54bdc0ccb7114",
     "hdl/bugs/interface-contracts/offer_exchanged.vhd": "e422d91b618880b3cd61f4abc1d9cb4d94f53f44278e90022d5a27a802e6c547",
-    "hdl/bugs/interface-contracts/slow_counter.sv": "237ec4f49683e27b3695ee6498e5541c886d79fe13bae06df00558940d38b116",
-    "hdl/bugs/interface-contracts/slow_counter.vhd": "3dc30367d770e0a89895926460efeb77a1e315c445edbdb6e1fa97d91df7b8f1",
+    "hdl/bugs/interface-contracts/slow_counter.sv": "6cfaf604251e88b5e38c6ddddffcd62e24745e735baec062209e972ce500ba7b",
+    "hdl/bugs/interface-contracts/slow_counter.vhd": "2ee17c86be916df12008a21ad9775249673e67ce3980092d535ddb7754f532ea",
     "hdl/sv/interface-contracts/merge_two.sv": "83e9590c282cbd36df7e8a05243f6b35fa687e06bed35d2d5ca28e60de431404",
     "hdl/sv/interface-contracts/merged_ones.sv": "bbd6d08d6aecf5f6e167863f2fac27259efe12e2d97c46ac4c4c65e1dfe54a6f",
     "hdl/sv/interface-contracts/ones_in_place.sv": "aceb3e99dee22fdb3986df18dcdafab967b452e5595211a3a6f394eca1f3fe1c",
@@ -47,5 +47,5 @@
     "verilator": "5.054",
     "yosys": "0.72"
   },
-  "date": "2026-12-25"
+  "date": "2027-01-01"
 }

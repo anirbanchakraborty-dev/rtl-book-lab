@@ -10,9 +10,9 @@
     "hdl/bugs/debugging/short_mask.vhd": "6d9ac3d4aa94dc7515f59c81875109893e9ffe131ee5751963ee9ee377d596d3",
     "hdl/bugs/functional-coverage/turn_slept.sv": "fed992e1cbab8de057a95d217c89a07b070e046a78b1f21680deac1aefef1bc7",
     "hdl/bugs/functional-coverage/turn_slept.vhd": "a7620d721cba0d76ef403e66d589967b6767e26ed75f7c491a669e6f7b3de2a6",
-    "hdl/bugs/regressions/long_run.sv": "c132f79f16259f353ba8304cbd4afa1769e42ac482bb97ea29a82ac5ba459116",
-    "hdl/bugs/regressions/long_run.vhd": "f7e809c619f9730d3bac7e2be92a0cb148566ac59ebff6b5d08940f300c2ef49",
-    "hdl/bugs/verification-plans/counted_turn.sv": "150bd6a46a1a0fc44729beeb2a55b7dc72a5a45ae090f07cff8eadc2bef40471",
+    "hdl/bugs/regressions/long_run.sv": "fd1e9c7168a4b4af79fe7782b8c1f03b0cd9c6759800fcf0353b1bd1a495f037",
+    "hdl/bugs/regressions/long_run.vhd": "c3c8cf62400d5cbeda0a3db0f0e7b8638667e3d72f91e2d112e428468c8467d9",
+    "hdl/bugs/verification-plans/counted_turn.sv": "f7edc0f91354fc77f13de523a262e3fe7201792888155055ec598b2b9d393753",
     "hdl/bugs/verification-plans/counted_turn.vhd": "7934f6c88233890dad73c8c1eccb0c6d41430c294eefb6889f7e6916c13db071",
     "hdl/bugs/verification-plans/lost_word.sv": "fc8eff0b456a6f9e448ea52c26435d6be0a6a36b71d74be23bf3bf043464b3a1",
     "hdl/bugs/verification-plans/lost_word.vhd": "e5692501ee202907ab6f1b1ec2acd7ef76d4545a63d965adbbf4a282edb89da3",
@@ -48,5 +48,5 @@
     "nvc": "1.23.1",
     "verilator": "5.054"
   },
-  "date": "2026-12-24"
+  "date": "2027-01-01"
 }

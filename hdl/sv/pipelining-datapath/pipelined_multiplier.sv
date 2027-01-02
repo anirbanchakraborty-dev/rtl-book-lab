@@ -15,6 +15,10 @@ module pipelined_multiplier #(
     output logic               out_last
 );
 
+  if (STAGES < 1 || WIDTH % STAGES != 0) begin : g_check
+    $error("STAGES must divide WIDTH");
+  end
+
   // listing:signals
   localparam int BITS = WIDTH / STAGES;
 

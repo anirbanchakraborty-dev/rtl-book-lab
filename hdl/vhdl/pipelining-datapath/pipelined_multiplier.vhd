@@ -46,6 +46,8 @@ begin
   low(0)   <= unsigned(in_b);
   -- end:signals
 
+  assert WIDTH mod STAGES = 0 report "STAGES must divide WIDTH" severity failure;
+
   -- listing:stages
   stage : for i in 0 to STAGES - 1 generate
     signal sum : unsigned(WIDTH + BITS - 1 downto 0);

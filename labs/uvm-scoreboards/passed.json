@@ -2,7 +2,7 @@
   "files": {
     "hdl/bugs/multiply-divide/serial_multiplier.sv": "8a942a75de4361b156d542d5f28c342455fdfeb2324b38dbede478b8553be915",
     "hdl/bugs/uvm-scoreboards/lost_carry.sv": "3c3871fcfc59570df5263113a0d3091e8880a2261a75c29f5383cf7918ce5025",
-    "hdl/bugs/uvm-scoreboards/question_first.sv": "be89e4604bc6949d27e6d9ad30f97a1c47e27cb330673e5859cc3aa861e78049",
+    "hdl/bugs/uvm-scoreboards/question_first.sv": "f295cf2cda1fd005de082fee4951c12cbc8854b6d8d2e8d35129dc5878d257a0",
     "hdl/bugs/uvm-scoreboards/steals_output.sv": "196c85b1e14cd92605ffa9c4ab2467040a0f728e54b2aeee41136c70b1092b77",
     "hdl/bugs/uvm-scoreboards/wrong_label.sv": "30f1b20f61bf1803b4951890f013b1ee7b0383a1dd7e211a87466ea5f3238f4b",
     "hdl/bugs/uvm-scoreboards/wrong_scoreboard.sv": "f80b90bea9d46dfcc20e893e015fca93f8f989fb4f0f82b67af9478767c1772d",
@@ -11,7 +11,7 @@
     "hdl/vhdl/multiply-divide/serial_multiplier.vhd": "82f84460b31ac022423b3d0c8da89cba080f3eb4afa5a3aee8c57ae0fb0b4b95",
     "hdl/vhdl/uvm-scoreboards/calculator.vhd": "83691c2760e7663e0332fdbf64d07c97f8797d83ca43069bd47d20298dac6820",
     "labs/uvm-scoreboards/lab.toml": "25da9040dfa280edc66315a10a1e273f7ce7f1b8881c76f1c921cf50129328bd",
-    "tb/uvm-scoreboards/calc_checks.sv": "e411d061722f1097ca42c13118ab584f493ecb75fb2fa4c24303bb35337868cd",
+    "tb/uvm-scoreboards/calc_checks.sv": "49603ced11b73eebf39befb0625c1756d882079076dc44aba45a0d8633390716",
     "tb/uvm-scoreboards/calc_envs.sv": "0e2d70cd618457ba11da5112146510e648bf838572001e708ddffde88d062355",
     "tb/uvm-scoreboards/calc_if.sv": "9c01b63d274cc330c4b4f8f91b97594bc89b120b2e837907f434c25f22be7f17",
     "tb/uvm-scoreboards/calc_items.sv": "e9d76bc13db9010139c8df44130dc8e7f83a4696619424310bbd50ef642e74f9",
@@ -28,5 +28,5 @@
     "yosys": "0.72",
     "uvm": "656f20d"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }

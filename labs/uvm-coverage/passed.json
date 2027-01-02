@@ -1,7 +1,7 @@
 {
   "files": {
     "hdl/bugs/uvm-coverage/clipped_product.sv": "e0f5a81f379c2d7f12fe2362e88fce2c51cfae2a087022329a6ab137acacc4f3",
-    "hdl/bugs/uvm-coverage/short_count.sv": "eb78d675349220cb0e69c4334c86c2535eceebf78d2ff9bb46f3a80421e0dfc6",
+    "hdl/bugs/uvm-coverage/short_count.sv": "000d57b71918618e74bbe504858b06b60d2c6679c098574b39957ef1e46a85c4",
     "hdl/bugs/uvm-scoreboards/lost_carry.sv": "3c3871fcfc59570df5263113a0d3091e8880a2261a75c29f5383cf7918ce5025",
     "hdl/sv/multiply-divide/serial_multiplier.sv": "2ad138dbd26b5eeb856e90d9873a7d18d193e0c58518e1cb44e36fc4fe090798",
     "hdl/sv/uvm-scoreboards/calculator.sv": "c4a726cb8945336d0fd42d698da04ba69f5622cd79ddd3121d493391bdbbb9df",
@@ -14,7 +14,7 @@
     "tb/uvm-coverage/covered_tb.sv": "e734af08a9eac4db858ad8f8cce5b85dae524ad4b8ceaee619b08b40b4bc8d0a",
     "tb/uvm-coverage/covered_tests.sv": "4d499842f1466480337a8493dd32cd0cd324e81a6e3aa7236f1e9f44d8bf5912",
     "tb/uvm-coverage/steered_parts.sv": "f27bcf8400ba4eb6d08ee0b8a3c8c18a18d4a1c12c1c8fad7f6f921750371d75",
-    "tb/uvm-scoreboards/calc_checks.sv": "e411d061722f1097ca42c13118ab584f493ecb75fb2fa4c24303bb35337868cd",
+    "tb/uvm-scoreboards/calc_checks.sv": "49603ced11b73eebf39befb0625c1756d882079076dc44aba45a0d8633390716",
     "tb/uvm-scoreboards/calc_envs.sv": "0e2d70cd618457ba11da5112146510e648bf838572001e708ddffde88d062355",
     "tb/uvm-scoreboards/calc_if.sv": "9c01b63d274cc330c4b4f8f91b97594bc89b120b2e837907f434c25f22be7f17",
     "tb/uvm-scoreboards/calc_items.sv": "e9d76bc13db9010139c8df44130dc8e7f83a4696619424310bbd50ef642e74f9",
@@ -27,5 +27,5 @@
     "verilator": "5.054",
     "uvm": "656f20d"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }

@@ -1,4 +1,4 @@
-// The planted fault: the counter rests for one clock after each result.
+// The planted fault: the counter rests for one clock after each result and after a reset.
 module ones_in_place (
     input  logic       clk,
     input  logic       rst,

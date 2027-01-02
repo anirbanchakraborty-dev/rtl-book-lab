@@ -30,7 +30,7 @@ module products (
     else if (in_ready) begin
       valid   <= {valid[STAGES-1:1], in_valid};
       last    <= {last[STAGES-1:1], in_last};
-      product <= {product[STAGES-1:1], 8'(in_a * in_b)};
+      product <= {product[STAGES-1:1], 8'(in_a) * 8'(in_b)};
     end
   end
 

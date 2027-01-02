@@ -9,9 +9,9 @@ struct status_s : packed_s<> {
     bit     lost;
     bit     busy;
     bit[4]  unused_1;
-    bit[5]  to_send;
-    bit[3]  unused_2;
     bit[5]  waiting;
+    bit[3]  unused_2;
+    bit[5]  to_send;
     bit[11] unused_3;
 }
 

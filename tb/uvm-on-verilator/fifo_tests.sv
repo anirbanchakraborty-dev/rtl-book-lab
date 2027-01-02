@@ -46,7 +46,7 @@ package fifo_tests;
       do @(after_it.watch); while (!after_it.watch.valid);
       after_it.ready <= 1'b0;
       compared++;
-      if (after_it.watch.data != expected)
+      if (after_it.watch.data !== expected)
         `uvm_error("WORD", $sformatf("%h came out, expected %h", after_it.watch.data, expected))
     endtask
   endclass

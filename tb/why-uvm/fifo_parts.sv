@@ -121,7 +121,7 @@ package fifo_parts;
           expected = inside_it.pop_front();
           busy--;
           compared++;
-          if (word != expected) say(ERROR, $sformatf("%h came out, expected %h", word, expected));
+          if (word !== expected) say(ERROR, $sformatf("%h came out, expected %h", word, expected));
         end
       end
     endtask

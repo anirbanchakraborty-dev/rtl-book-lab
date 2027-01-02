@@ -12,7 +12,8 @@ module round_robin #(
   logic [N-1:0] above, last, allowed, later, first;
   logic [3:0] streak;
 
-  // The planted fault: after 16 words in a row an input is left out, even if it asks alone.
+  // The planted fault: after 16 words in a row an input is left out. If it asks alone, there is
+  // no grant, and the arbiter sends a word of 0 that no input has sent.
   assign allowed = streak == 15 ? req & ~last : req;
 
   // Lines above the last winner come first. If none of them asks, all may.

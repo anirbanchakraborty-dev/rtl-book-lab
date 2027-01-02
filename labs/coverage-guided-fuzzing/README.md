@@ -10,4 +10,4 @@ A program in C++ makes up lists of bytes, and a testbench plays each list into t
 | `tb/coverage-guided-fuzzing/test_lists.py` | a test that plays the stored list in every simulator |
 | `hdl/bugs/capstone-build/silent_loss.sv`, `.vhd` | the faulty UART |
 
-In the planted bug, a byte that is lost while the transmitter is at work leaves no sign in the register STATUS. The fuzzer has to find it without a hint, with the seed 8 and at most 3,000 lists. `SEED`, `LISTS` and `CLOCKS` (in millions) in the environment change this, and `BLIND=1` makes every list afresh, without a look at the counters. The stored list then catches the same fault in all four simulators, in SystemVerilog and in VHDL.
+In the planted bug, a byte that is lost while the transmitter is at work leaves no sign in the register STATUS. The fuzzer has to find it without a hint, with the seed 7 and at most 3,000 lists. `SEED`, `LISTS` and `CLOCKS` (in millions) in the environment change this, and `BLIND=1` makes every list afresh, without a look at the counters. The stored list then catches the same fault in all four simulators, in SystemVerilog and in VHDL.

@@ -1,4 +1,4 @@
--- The planted fault: the counter rests for one clock after each result.
+-- The planted fault: the counter rests for one clock after each result and after a reset.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;

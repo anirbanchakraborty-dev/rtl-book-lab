@@ -4,7 +4,7 @@
     "hdl/bugs/drivers-and-monitors/word_repeated.vhd": "5a816b383ca0a4e1eedeb8b9c85cfa7b46fa05fe406c518537406ef33f5d2eb5",
     "hdl/bugs/scoreboards/late_word.sv": "14a3ff913bf82df8956f9715b6a50a02c3f13e773737e5996a82741623219f80",
     "hdl/bugs/scoreboards/late_word.vhd": "962e4ee689fbf60b93dab9e7f7d527b0de5ba59bbe92a7a87605bd616001cd2d",
-    "hdl/bugs/verification-plans/counted_turn.sv": "150bd6a46a1a0fc44729beeb2a55b7dc72a5a45ae090f07cff8eadc2bef40471",
+    "hdl/bugs/verification-plans/counted_turn.sv": "f7edc0f91354fc77f13de523a262e3fe7201792888155055ec598b2b9d393753",
     "hdl/bugs/verification-plans/counted_turn.vhd": "7934f6c88233890dad73c8c1eccb0c6d41430c294eefb6889f7e6916c13db071",
     "hdl/bugs/verification-plans/lost_word.sv": "fc8eff0b456a6f9e448ea52c26435d6be0a6a36b71d74be23bf3bf043464b3a1",
     "hdl/bugs/verification-plans/lost_word.vhd": "e5692501ee202907ab6f1b1ec2acd7ef76d4545a63d965adbbf4a282edb89da3",
@@ -30,5 +30,5 @@
     "verilator": "5.054",
     "yosys": "0.72"
   },
-  "date": "2026-12-24"
+  "date": "2027-01-01"
 }

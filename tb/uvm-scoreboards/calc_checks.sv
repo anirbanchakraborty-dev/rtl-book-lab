@@ -58,7 +58,7 @@ package calc_checks;
       forever begin
         expected.get(due);
         actual.get(came);
-        if (came.tag != due.tag || came.value != due.value)
+        if (came.tag !== due.tag || came.value !== due.value)
           `uvm_error("ANSWER", {"expected ", due.convert2string(), ", but got ", came.convert2string()})
         due = null;
         compared++;
@@ -152,7 +152,7 @@ package calc_checks;
     // end:look_back
 
     function void compare_answers(answer wanted, answer came);
-      if (came.value != wanted.value)
+      if (came.value !== wanted.value)
         `uvm_error("ANSWER", {"expected ", wanted.convert2string(), ", but got ", came.convert2string()})
       compared++;
     endfunction

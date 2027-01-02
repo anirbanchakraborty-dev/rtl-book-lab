@@ -19,7 +19,7 @@ module round_robin #(
 
   always_ff @(posedge clk) begin
     if (rst) turn <= '0;
-    else if (accept && req != 0) turn <= turn + 1'b1;
+    else if (accept && req != 0) turn <= turn == $clog2(N)'(N - 1) ? '0 : turn + 1'b1;
   end
   // end:counted
 

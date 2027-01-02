@@ -1,4 +1,5 @@
 // Planted bug: the sums that overtake a product are counted with three bits, so eight count as none.
+// The label of a product is worked out from that count, which also needs labels given in order.
 module calculator (
     input  logic        clk,
     input  logic        rst,

@@ -21,8 +21,8 @@
     "hdl/vhdl/uart/uart_ticks.vhd": "72123a634f4121e710ef50e98e32afb9b7a65278833297e38a6adc821c2c98be",
     "hdl/vhdl/uart/uart_tx.vhd": "c5a1d16d6149f264c9db9f60f9ed2b38a1db5d385daa5746fc92300c91f62fae",
     "labs/coverage-guided-fuzzing/lab.toml": "e7d4d829a14ca397ec538ac107abe29fd94269e3a6879dbf13e34dc16c3b6ee3",
-    "tb/coverage-guided-fuzzing/fuzz_tb.sv": "8952701c04ccb445956e9af72114f6fedffa4c44977c0902aabefef1a840b413",
-    "tb/coverage-guided-fuzzing/fuzzer.cpp": "268f369e546609fc2775089430c1ca4729e8d508d5d03384299bb8f28b73dfc5",
+    "tb/coverage-guided-fuzzing/fuzz_tb.sv": "bbc9e3679fdc601cc63401f14a57a9a707437b9d38e7eaccaea4f40dbd11de90",
+    "tb/coverage-guided-fuzzing/fuzzer.cpp": "23d2668bf0b7f9a4dd1ef861f4af3c81c90b7483de9d23c408b2f447c1a45529",
     "tb/coverage-guided-fuzzing/lists/silent_loss.txt": "860b03a94f7631a7cae3c9e1a46f5994d89fb23e63a7bd06c0d324d29b9bcaf0",
     "tb/coverage-guided-fuzzing/test_lists.py": "dc245d2691e966999d114f3ff38a1e8faddd4d3cca72b45facedb3f8ae2b217f"
   },
@@ -32,5 +32,5 @@
     "nvc": "1.23.1",
     "verilator": "5.054"
   },
-  "date": "2026-12-31"
+  "date": "2027-01-01"
 }

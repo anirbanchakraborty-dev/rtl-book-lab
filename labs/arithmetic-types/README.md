@@ -15,4 +15,4 @@ The lab calculates with signed numbers and with fractions, in SystemVerilog and 
 uv run tools/run.py arithmetic-types
 ```
 
-The tests try all 65,536 pairs of `average` and compare the other designs with exact fractions in Python. The proof in `formal/arithmetic-types` shows for all 1,048,576 inputs of `round_saturate` that no other eight-bit result lies nearer. The faulty versions in `hdl/bugs/arithmetic-types` lose the carry of a sum, wrap around at the limits, cut the fraction off, or read a negative factor as a positive one.
+The tests try all 65,536 pairs of `average` and compare the other designs with exact fractions in Python. The proof in `formal/arithmetic-types` shows for all 1,048,576 inputs of `round_saturate` that no other eight-bit result lies nearer. The faulty versions in `hdl/bugs/arithmetic-types` lose the carry of a sum, wrap around at the limits, cut the fraction off, or read a negative factor or a negative product as a positive one.
